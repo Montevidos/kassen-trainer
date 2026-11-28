@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ageOn, type BasketItem, type Customer } from '../engine/customer'
-import { describePieces, formatEuro, generateCashPayment, optimalChange, sum, type CashPayment, type Rng } from '../engine/money'
+import { bestChange, COINS, describePieces, DRAWER_DENOMS, formatEuro, generateCashPayment, optimalChange, smallestAsk, sum, type CashPayment, type Rng } from '../engine/money'
 import { euroToGerman, intToGerman } from '../engine/germanNumbers'
 import { AISLE_NAMES, PLU_LIST, TUETE, type Product } from '../data/products'
 import { CASHIER } from '../data/phrases'
@@ -31,7 +31,7 @@ type Step =
   | 'ageAsk' | 'ageDecide' | 'ageRefuse' | 'storno' | 'stornoSay'
   | 'total' | 'payMethod' | 'forgot' | 'cashbackAsk' | 'cashbackEnter'
   | 'card' | 'terminal' | 'declined' | 'cashbackGive'
-  | 'cash' | 'change' | 'changeSay' | 'passt' | 'bon' | 'bonReply' | 'bye' | 'done'
+  | 'cash' | 'change' | 'askCoins' | 'askCoinsSay' | 'changeSay' | 'passt' | 'bon' | 'bonReply' | 'bye' | 'done'
 
 interface Line { de: string; ru: string }
 
@@ -86,6 +86,9 @@ export function CustomerSession({ customer, level, rng, forced, onFinish }: {
   const [changeOk, setChangeOk] = useState(false)
   const [lateNotice, setLateNotice] = useState(false)
   const [terminalMsg, setTerminalMsg] = useState('')
+  const [emptyDenoms, setEmptyDenoms] = useState<number[]>([])
+  const [askCents, setAskCents] = useState(0)
+  const available = DRAWER_DENOMS.filter((d) => !emptyDenoms.includes(d))
 
   const score = useRef({ points: 0, max: 0, mistakes: [] as CustomerResult['mistakes'], cashDiff: 0, changeAttempted: false })
   const timers = useRef<number[]>([])
@@ -207,6 +210,27 @@ export function CustomerSession({ customer, level, rng, forced, onFinish }: {
       const want = forced === 'bigNote' ? 'bigNote' : 'roundCoins'
       for (let i = 0; i < 60 && (pay.style !== want || (forced === 'coins' && !pay.lateCoins.length)); i++) pay = generateCashPayment(total, rng, 3)
     }
+    if (customer.shortCoins) {
+      // кончились мелкие монеты, нужные для этой сдачи
+      const shortFor = (pieces: number[]) => {
+        const ch = sum(pieces) - total
+        if (ch <= 0) return []
+        const coinsUsed = optimalChange(ch).filter((d) => d <= 20)
+        if (!coinsUsed.length) return []
+        // убираем мелкие монеты (от 1 ct вверх), пока сдачу нельзя собрать — не дальше 20 ct
+        const min = Math.min(...coinsUsed)
+        const empty: number[] = []
+        for (const d of [1, 2, 5, 10, 20]) {
+          empty.push(d)
+          if (d >= min && !bestChange(ch, DRAWER_DENOMS.filter((x) => !empty.includes(x)))) return empty
+        }
+        return []
+      }
+      if (forced === 'shortCoins') {
+        for (let i = 0; i < 60 && (pay.lateCoins.length || !shortFor(pay.pieces).length); i++) pay = generateCashPayment(total, rng, 1)
+      }
+      setEmptyDenoms(pay.lateCoins.length ? [] : shortFor(pay.pieces))
+    }
     setPayment(pay)
     setCounter(pay.pieces)
     setEntered(null)
@@ -260,7 +284,7 @@ export function CustomerSession({ customer, level, rng, forced, onFinish }: {
     const expected = counterSum - amountDue
     if (given === expected) {
       sfx.ok()
-      const opt = optimalChange(expected)
+      const opt = bestChange(expected, available) ?? optimalChange(expected)
       if (!score.current.changeAttempted) award(true, 20)
       score.current.changeAttempted = true
       setChangeOk(true)
@@ -576,9 +600,47 @@ export function CustomerSession({ customer, level, rng, forced, onFinish }: {
             <MoneyRow pieces={counter} small />
           </div>
           {feedback && <Feedback kind={feedback.kind}>{feedback.text}</Feedback>}
-          {!changeOk && <CashDrawer onGive={onGiveChange} showTraySum={level === 1} />}
+          {!changeOk && emptyDenoms.length > 0 && !askCents && (
+            <button onClick={() => go('askCoins')} className="w-full rounded-xl bg-sun border border-amber-400 py-2.5 font-semibold active:brightness-95">
+              🪙 Не хватает мелочи — попросить у покупателя
+            </button>
+          )}
+          {!changeOk && <CashDrawer onGive={onGiveChange} showTraySum={level === 1} empty={emptyDenoms} />}
         </>
       )}
+
+      {step === 'askCoins' && (() => {
+        const ch = counterSum - amountDue
+        const hintAsk = smallestAsk(ch, available)
+        return (
+          <>
+            <Feedback kind="info">
+              В кассе закончились монеты: <b>{emptyDenoms.map((d) => `${d} ct`).join(', ')}</b>. Сдача сейчас {formatEuro(ch)} — её не собрать.
+              Сколько центов попросить у покупателя, чтобы сдача стала «удобной»?
+              {level === 1 && hintAsk && <> Подсказка: <b>{hintAsk} ct</b> → сдача {formatEuro(ch + hintAsk)}.</>}
+            </Feedback>
+            <Keypad label="Попросить" confirm="Попросить" onConfirm={(v) => {
+              if (v < 1 || v > 99) { sfx.error(); setWarn('Проси только мелочь: от 1 до 99 центов.'); return }
+              if (!bestChange(ch + v, available)) {
+                sfx.error()
+                setWarn(`С ${v} ct сдача будет ${formatEuro(ch + v)} — её тоже не собрать без ${emptyDenoms.map((d) => `${d} ct`).join('/')}. Подумай ещё.`)
+                return
+              }
+              setAskCents(v)
+              go('askCoinsSay')
+            }} />
+            <Btn variant="ghost" className="w-full" onClick={() => go('change')}>Назад к ящику</Btn>
+          </>
+        )
+      })()}
+
+      {step === 'askCoinsSay' && task('centsBitte', () => {
+        const coins = optimalChange(askCents, COINS)
+        sfx.coin()
+        setCounter((c) => [...c, ...coins])
+        setEntered(counterSum + askCents)
+        go('change', { de: `Ja, Moment… hier, ${euroToGerman(askCents)}.`, ru: `Да, минутку… вот, ${askCents} ct.` })
+      }, { amount: askCents })}
 
       {step === 'changeSay' && task('rueckgeld', () => go('bon', { de: 'Danke!', ru: 'Спасибо!' }), { amount: expectedChange })}
 

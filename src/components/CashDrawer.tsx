@@ -7,10 +7,11 @@ interface Props {
   onGive: (pieces: number[]) => void
   showTraySum?: boolean
   giveLabel?: string
+  empty?: number[] // номиналы, которых в кассе нет
 }
 
 /** Кассовый ящик: тап по ячейке — взять купюру/монету, тап по лотку — вернуть. */
-export function CashDrawer({ onGive, showTraySum = false, giveLabel = 'Отдать сдачу' }: Props) {
+export function CashDrawer({ onGive, showTraySum = false, giveLabel = 'Отдать сдачу', empty = [] }: Props) {
   const [tray, setTray] = useState<number[]>([])
   const take = (d: number) => {
     d >= 500 ? sfx.key() : sfx.coin()
@@ -30,8 +31,8 @@ export function CashDrawer({ onGive, showTraySum = false, giveLabel = 'Отда�
       </div>
       <div className="grid grid-cols-4 gap-1.5">
         {coins.map((d) => (
-          <button key={d} onClick={() => take(d)} className="rounded-lg bg-stone-600 py-1.5 flex justify-center active:bg-stone-500">
-            <MoneyPiece d={d} small />
+          <button key={d} onClick={() => take(d)} disabled={empty.includes(d)} className="relative rounded-lg bg-stone-600 py-1.5 flex justify-center active:bg-stone-500 disabled:bg-stone-800">
+            {empty.includes(d) ? <span className="text-xs text-stone-400 py-3">{d} ct · leer</span> : <MoneyPiece d={d} small />}
           </button>
         ))}
       </div>

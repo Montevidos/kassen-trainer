@@ -22,9 +22,9 @@ interface Props {
   hintOpen?: boolean
 }
 
-function fillText(s: string, amount?: number, fill?: Record<string, string>) {
+function fillText(s: string, amount?: number, fill?: Record<string, string>, acc = false) {
   let out = s
-  if (amount !== undefined) out = out.replace('{amount}', euroToGerman(amount)).replace('{amountRu}', formatEuro(amount))
+  if (amount !== undefined) out = out.replace('{amount}', euroToGerman(amount, acc)).replace('{amountRu}', formatEuro(amount))
   for (const [k, v] of Object.entries(fill ?? {})) out = out.replace(`{${k}}`, v)
   return out.charAt(0).toUpperCase() + out.slice(1)
 }
@@ -34,7 +34,9 @@ function trickyAmounts(c: number): number[] {
   const e = Math.floor(c / 100)
   const ct = c % 100
   const swap = (n: number) => (n >= 10 && n % 10 !== 0 ? (n % 10) * 10 + Math.floor(n / 10) : n + 10)
-  const set = new Set<number>([swap(e) * 100 + ct, e * 100 + swap(ct), (e + 1) * 100 + ct, e * 100 + ((ct + 10) % 100)])
+  const set = e === 0
+    ? new Set<number>([swap(ct), ct + 10, ct * 10].filter((x) => x < 100))
+    : new Set<number>([swap(e) * 100 + ct, e * 100 + swap(ct), (e + 1) * 100 + ct, e * 100 + ((ct + 10) % 100)])
   set.delete(c)
   return [...set].filter((x) => x > 0).slice(0, 2)
 }
@@ -50,13 +52,13 @@ export function MicTask({ phrase, amount, fill, onDone, hintOpen }: Props) {
   const [choiceMode, setChoiceMode] = useState(!canMic)
   const [micError, setMicError] = useState<string | null>(null)
 
-  const target = fillText(phrase.de, amount, fill)
+  const target = fillText(phrase.de, amount, fill, phrase.accusative)
   const targetRu = fillText(phrase.ru, amount, fill)
 
   const choices = useMemo(() => {
     let wrong: string[]
     if (phrase.needsAmount && amount !== undefined) {
-      wrong = trickyAmounts(amount).map((a) => fillText(phrase.de, a, fill))
+      wrong = trickyAmounts(amount).map((a) => fillText(phrase.de, a, fill, phrase.accusative))
     } else {
       const others = Object.values(CASHIER).filter((p) => p.id !== phrase.id && !p.needsAmount)
       wrong = others.sort(() => Math.random() - 0.5).slice(0, 2).map((p) => fillText(p.de, undefined, fill))

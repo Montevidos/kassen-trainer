@@ -24,9 +24,11 @@ export function intToGerman(n: number): string {
 }
 
 /** Сумма так, как её говорят на кассе: 2347 → «dreiundzwanzig Euro siebenundvierzig». */
-export function euroToGerman(cents: number): string {
+export function euroToGerman(cents: number, accusative = false): string {
   const e = Math.floor(cents / 100)
   const c = cents % 100
+  if (cents === 1) return accusative ? 'einen Cent' : 'ein Cent'
+  if (cents === 100) return accusative ? 'einen Euro' : 'ein Euro'
   // «hundertzwanzig Euro» — так говорят чаще, чем «einhundertzwanzig»
   const ew = e === 1 ? 'ein' : e >= 100 && e < 200 ? intToGerman(e).replace(/^ein/, '') : intToGerman(e)
   if (e === 0) return `${intToGerman(c)} Cent`

@@ -2,6 +2,7 @@ import type { ForcedScenario } from '../engine/customer'
 import { TopBar } from '../components/ui'
 
 export const SITUATIONS: { id: ForcedScenario; emoji: string; title: string; text: string }[] = [
+  { id: 'shortCoins', emoji: '🫙', title: 'В кассе нет мелочи', text: 'Закончились монеты по 1–2 цента — попроси у покупателя пару центов, чтобы собрать сдачу.' },
   { id: 'coins', emoji: '🪙', title: '«Warten Sie, ich hab noch 2 Cent!»', text: 'Покупатель докладывает мелочь, чтобы сдача была круглой — иногда уже после ввода суммы.' },
   { id: 'bigNote', emoji: '💶', title: 'Крупная купюра', text: 'Сотня или двести евро на маленькую покупку: проверить купюру и правильно дать сдачу.' },
   { id: 'age', emoji: '🍺', title: 'Проверка возраста', text: 'Алкоголь или сигареты: спросить удостоверение и посчитать возраст.' },

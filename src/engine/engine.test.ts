@@ -35,6 +35,7 @@ describe('german numbers', () => {
     expect(euroToGerman(2347)).toBe('dreiundzwanzig Euro siebenundvierzig')
     expect(euroToGerman(100)).toBe('ein Euro')
     expect(euroToGerman(5)).toBe('fünf Cent')
+    expect(euroToGerman(1, true)).toBe('einen Cent')
   })
   it('round-trips 0..9999', () => {
     for (let n = 0; n < 10000; n++) expect(parseGermanWord(intToGerman(n))).toBe(n)
@@ -69,5 +70,17 @@ describe('matcher', () => {
     expect(matchPhrase(['schöne tag noch'], ['Schönen Tag noch']).verdict).toBe('ok')
     expect(matchPhrase(['Haben Sie Payback'], ['Haben Sie eine Payback-Karte?', 'Haben Sie Payback?']).verdict).toBe('ok')
     expect(matchPhrase(['ich möchte eine pizza'], ['Darf ich Ihren Ausweis sehen?']).verdict).toBe('fail')
+  })
+})
+
+import { bestChange, smallestAsk, DRAWER_DENOMS } from './money'
+describe('short coins', () => {
+  const noSmall = DRAWER_DENOMS.filter((d) => d !== 1 && d !== 2)
+  it('bestChange matches greedy when all denoms present', () => {
+    for (let c = 1; c <= 3000; c += 13) expect(bestChange(c, DRAWER_DENOMS)).toEqual(optimalChange(c))
+  })
+  it('detects impossible change and finds what to ask', () => {
+    expect(bestChange(253, noSmall)).toBeNull() // 2,53 без 1 и 2 ct не собрать
+    expect(smallestAsk(253, noSmall)).toBe(2) // попросить 2 ct → 2,55
   })
 })

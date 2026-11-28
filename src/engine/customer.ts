@@ -33,6 +33,7 @@ export interface Customer {
   askItem: (typeof ASK_ITEMS)[number] | null
   birth: Date | null // дата рождения в удостоверении (если есть товары 16+/18+)
   wantsBon: boolean
+  shortCoins: boolean // в кассе кончились мелкие монеты
 }
 
 const ADULTS: Omit<Persona, 'greeting'>[] = [
@@ -61,7 +62,7 @@ const LEVEL = {
 let uidCounter = 0
 const uid = () => `i${++uidCounter}`
 
-export type ForcedScenario = 'age' | 'ageMinor' | 'storno' | 'pfandbon' | 'cashback' | 'declined' | 'bigNote' | 'coins' | 'wo' | 'forgot' | 'plu'
+export type ForcedScenario = 'shortCoins' | 'age' | 'ageMinor' | 'storno' | 'pfandbon' | 'cashback' | 'declined' | 'bigNote' | 'coins' | 'wo' | 'forgot' | 'plu'
 
 /** Возраст в полных годах на дату today. */
 export function ageOn(birth: Date, today = new Date()): number {
@@ -132,7 +133,7 @@ export function generateCustomer(id: number, level: 1 | 2 | 3, rng: Rng, forced?
 
   let pay: Customer['pay'] = chance(rng, L.card) ? 'card' : 'cash'
   if (forced === 'cashback' || forced === 'declined') pay = 'card'
-  if (forced === 'bigNote' || forced === 'coins') pay = 'cash'
+  if (forced === 'bigNote' || forced === 'coins' || forced === 'shortCoins') pay = 'cash'
   const cashback = forced === 'cashback' || (pay === 'card' && !forced && chance(rng, L.cashback)) ? pick(rng, [2000, 5000, 5000, 10000]) : 0
 
   let event: CustomerEvent | null = null
@@ -155,6 +156,7 @@ export function generateCustomer(id: number, level: 1 | 2 | 3, rng: Rng, forced?
     askItem: event === 'wo' ? pick(rng, ASK_ITEMS) : null,
     birth,
     wantsBon: chance(rng, 0.35),
+    shortCoins: forced === 'shortCoins' || (!forced && level === 3 && chance(rng, 0.2)),
   }
 }
 

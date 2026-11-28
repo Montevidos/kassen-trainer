@@ -9,6 +9,8 @@ export interface CashierPhrase {
   tip?: string // подсказка по произношению/употреблению
   /** Если true — фраза должна содержать сумму (проверяется отдельно). */
   needsAmount?: boolean
+  /** Сумма в винительном падеже («einen Cent»). */
+  accusative?: boolean
 }
 
 export const CASHIER: Record<string, CashierPhrase> = {
@@ -95,6 +97,11 @@ export const CASHIER: Record<string, CashierPhrase> = {
   tuete: {
     id: 'tuete', task: 'Спроси, нужен ли пакет', de: 'Brauchen Sie eine Tüte?', ru: 'Вам нужен пакет?',
     variants: ['Brauchen Sie eine Tüte', 'Möchten Sie eine Tüte', 'Eine Tüte dazu', 'Tüte dazu'],
+  },
+  centsBitte: {
+    id: 'centsBitte', task: 'В кассе кончилась мелочь — попроси у покупателя центы', de: 'Haben Sie vielleicht {amount}? Mir fehlt das Kleingeld.', ru: 'У вас не найдётся {amountRu}? У меня не хватает мелочи.',
+    variants: ['Haben Sie vielleicht', 'Mir fehlt das Kleingeld', 'Hätten Sie vielleicht'], needsAmount: true, accusative: true,
+    tip: 'Попроси столько центов, чтобы сдачу можно было собрать из того, что есть в кассе. Пример: сдача 2,53 €, нет 1 и 2 ct → «Haben Sie vielleicht zwei Cent?» → сдача 2,55 €.',
   },
   kleingeld: {
     id: 'kleingeld', task: 'Спроси, нет ли у покупателя мелочи', de: 'Haben Sie es vielleicht passend?', ru: 'У вас, может быть, есть без сдачи?',

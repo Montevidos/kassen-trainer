@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "deploy": "npm test && vite build && touch dist/.nojekyll && cd dist && git init -q -b gh-pages && git add -A && git commit -q -m deploy && git push -f https://github.com/tonitool/kassen-trainer.git gh-pages && rm -rf .git"
+    "deploy": "npm test && vite build && touch dist/.nojekyll && cd dist && git init -q -b gh-pages && git add -A && git commit -q -m deploy && git push -f $(git -C .. remote get-url origin) gh-pages && rm -rf .git"
   },
   "dependencies": {
     "react": "^19.3.1",

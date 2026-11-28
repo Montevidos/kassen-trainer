@@ -151,3 +151,29 @@ export function seededRng(seed: number): Rng {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
+
+/** Минимальный набор монет/купюр из доступных номиналов (DP). null — собрать нельзя. */
+export function bestChange(cents: number, denoms: readonly number[]): Pieces | null {
+  if (cents === 0) return []
+  const best: (number | null)[] = new Array(cents + 1).fill(null)
+  const from: number[] = new Array(cents + 1).fill(0)
+  best[0] = 0
+  for (let a = 1; a <= cents; a++) {
+    for (const d of denoms) {
+      if (d <= a && best[a - d] !== null && (best[a] === null || best[a - d]! + 1 < best[a]!)) {
+        best[a] = best[a - d]! + 1
+        from[a] = d
+      }
+    }
+  }
+  if (best[cents] === null) return null
+  const out: Pieces = []
+  for (let a = cents; a > 0; a -= from[a]) out.push(from[a])
+  return out.sort((x, y) => y - x)
+}
+
+/** Сколько центов (1–99) попросить у покупателя, чтобы сдачу можно было собрать. */
+export function smallestAsk(change: number, denoms: readonly number[]): number | null {
+  for (let x = 1; x <= 99; x++) if (bestChange(change + x, denoms)) return x
+  return null
+}
