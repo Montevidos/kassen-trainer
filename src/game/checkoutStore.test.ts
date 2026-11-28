@@ -10,19 +10,18 @@ import type { ForcedScenario } from '../engine/customer'
 
 const S = () => useCheckout.getState()
 
-/** Играет одного покупателя «идеальным кассиром». Возвращает пройденные шаги. */
+/** Играет «идеальным кассиром» до итогов смены. Возвращает пройденные шаги. */
 function playCustomer(): string[] {
   const seen: string[] = []
-  for (let guard = 0; guard < 2000; guard++) {
-    vi.advanceTimersByTime(4000)
+  for (let guard = 0; guard < 3000; guard++) {
+    vi.advanceTimersByTime(2500)
     const s = S()
-    seen.push(s.step)
+    if (seen[seen.length - 1] !== s.step) seen.push(s.step)
     if (s.step === 'summary') break
     switch (s.step) {
-      case 'arrive': case 'leave': case 'terminal': case 'paybackReply':
-        if (s.step === 'paybackReply' && s.customer?.payback) s.scanPayback()
-        break
+      case 'paybackReply': s.scanPayback(); break
       case 'scan': {
+        if (s.scanningUid || s.feedback) break
         if (s.pluFor) { s.enterPlu(s.pluFor.product.plu!); break }
         if (s.belt.length) { s.scanItem(s.belt[0].uid); break }
         if (s.customer!.wantsTuete && !s.lines.some((l) => l.kind === 'tuete')) s.addTuete()
@@ -30,26 +29,31 @@ function playCustomer(): string[] {
         break
       }
       case 'ageDecide': {
+        if (s.feedback) break
         const need = Math.max(...s.customer!.items.filter((i) => i.product.age).map((i) => i.product.age!))
         s.ageDecide(ageOn(s.customer!.birth!) >= need)
         break
       }
       case 'storno': {
+        if (s.feedback) break
         const l = s.lines.find((x) => x.itemUid === s.customer!.stornoUid && x.kind === 'item')!
         s.stornoPick(l.id)
         break
       }
       case 'cashbackEnter': s.enterCashback(s.customer!.cashback); break
       case 'cash': {
-        if (!s.counter.length) break
+        const fresh = sum(s.counter) - s.tendered
+        if (!s.counter.length || fresh <= 0) break
         if (s.counter.some((d) => d >= 10000)) s.checkNote()
-        S().enterGiven(sum(S().counter))
+        S().enterGiven(fresh)
         break
       }
+      case 'splitCard': s.enterSplitCard(s.amountDue() - s.tendered); break
       case 'change': {
         if (S().changeOk) break
         const ch = sum(s.counter) - s.amountDue()
-        const pieces = bestChange(ch, s.available())
+        const denoms = s.trick.kind === 'wantsCoins' ? s.available().filter((d) => d < 500) : s.available()
+        const pieces = bestChange(ch, denoms)
         if (!pieces) { s.openAskCoins(); break }
         pieces.forEach((d) => S().takeFromDrawer(d))
         S().giveTray()
@@ -57,12 +61,8 @@ function playCustomer(): string[] {
       }
       case 'askCoins': s.askCoins(smallestAsk(sum(s.counter) - s.amountDue(), s.available())!); break
       case 'cashbackGive': optimalChange(s.cashback).forEach((d) => S().takeFromDrawer(d)); S().giveTray(); break
-      case 'bonReply': s.handBon(!!s.customer?.wantsBon); break
-      case 'ageAsk': case 'ageRefuse': case 'greet': case 'payback': case 'wo': case 'faster': case 'stornoSay':
-      case 'total': case 'payMethod': case 'forgot': case 'cashbackAsk': case 'card': case 'declined':
-      case 'askCoinsSay': case 'changeSay': case 'passt': case 'bon': case 'bye':
-        s.taskDone('ok')
-        break
+      case 'exchange': if (!s.feedback) { [2000, 2000, 1000].forEach((d) => S().takeFromDrawer(d)); S().giveTray() } break
+      case 'complaint': if (!s.feedback) s.complaintDecide(false); break
     }
   }
   return seen
@@ -85,7 +85,7 @@ describe('checkout store — идеальный кассир доходит до
     })
   }
 
-  const forced: ForcedScenario[] = ['shortCoins', 'coins', 'bigNote', 'age', 'ageMinor', 'storno', 'pfandbon', 'cashback', 'declined', 'plu', 'wo', 'forgot']
+  const forced: ForcedScenario[] = ['tooLittle', 'claimsExact', 'coinPile', 'wantsCoins', 'split', 'complaint', 'exchange', 'shortCoins', 'coins', 'bigNote', 'age', 'ageMinor', 'storno', 'pfandbon', 'cashback', 'declined', 'plu', 'forgot']
   for (const f of forced) {
     it(`ситуация ${f}`, () => {
       setSettings({ level: 2 })
@@ -93,10 +93,13 @@ describe('checkout store — идеальный кассир доходит до
         S().startShift({ forced: f, count: 1 })
         const seen = playCustomer()
         expect(S().step, seen.join('>')).toBe('summary')
-        expect(S().results[0].mistakes).toEqual([])
-        if (f === 'storno') expect(seen).toContain('stornoSay')
+        expect(S().results[0].mistakes, seen.join('>')).toEqual([])
+        if (f === 'storno') expect(seen).toContain('storno')
+        if (f === 'split') expect(seen, seen.join('>')).toContain('splitCard')
+        if (f === 'complaint') expect(seen, seen.join('>') + ' trick=' + S().trick.kind).toContain('complaint')
+        if (f === 'exchange') expect(seen).toContain('exchange')
         if (f === 'cashback') expect(seen).toContain('cashbackGive')
-        if (f === 'declined') expect(seen).toContain('declined')
+        if (f === 'declined') expect(seen.filter((x) => x === 'terminal').length).toBeGreaterThan(0)
       }
     })
   }

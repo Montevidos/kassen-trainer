@@ -230,6 +230,61 @@
   "voice": "F1"
  },
  {
+  "id": "c-F1-too_little_rest",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-claims_exact",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-coin_pile",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wants_coins",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-split_5",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-split_10",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-split_20",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-complaint",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-complaint_sorry",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-complaint_thanks",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-exchange",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
+  "voice": "F1"
+ },
+ {
   "id": "c-F1-danke",
   "text": "Danke!",
   "voice": "F1"
@@ -487,6 +542,61 @@
  {
   "id": "c-M1-ask_coins_ok",
   "text": "Ja, Moment… hier, bitte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-too_little_rest",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-claims_exact",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-coin_pile",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wants_coins",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-split_5",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-split_10",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-split_20",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-complaint",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-complaint_sorry",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-complaint_thanks",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-exchange",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
   "voice": "M1"
  },
  {
@@ -750,6 +860,61 @@
   "voice": "F2"
  },
  {
+  "id": "c-F2-too_little_rest",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-claims_exact",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-coin_pile",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wants_coins",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-split_5",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-split_10",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-split_20",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-complaint",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-complaint_sorry",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-complaint_thanks",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-exchange",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
+  "voice": "F2"
+ },
+ {
   "id": "c-F2-danke",
   "text": "Danke!",
   "voice": "F2"
@@ -1007,6 +1172,61 @@
  {
   "id": "c-M2-ask_coins_ok",
   "text": "Ja, Moment… hier, bitte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-too_little_rest",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-claims_exact",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-coin_pile",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wants_coins",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-split_5",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-split_10",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-split_20",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-complaint",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-complaint_sorry",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-complaint_thanks",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-exchange",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
   "voice": "M2"
  },
  {

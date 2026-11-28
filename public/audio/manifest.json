@@ -190,12 +190,14 @@
   "warnings": 0
  },
  "c-F1-age_refused": {
-  "key": "redo",
+  "key": "69e78a3836eb",
   "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
   "voice": "F1",
-  "sec": 6.38,
-  "warnings": 0,
-  "retry": 1
+  "sec": 3.9,
+  "warnings": 1,
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Was? Echt jetzt? Na gut, dann eben ohne."
  },
  "c-F1-forgot": {
   "key": "c50b12284a0c",
@@ -212,12 +214,14 @@
   "warnings": 0
  },
  "c-F1-pay_card": {
-  "key": "redo",
+  "key": "7d598864cd22",
   "text": "Mit Karte, bitte.",
   "voice": "F1",
-  "sec": 1.54,
+  "sec": 1.38,
   "warnings": 0,
-  "retry": 1
+  "retry": 1,
+  "qa": "ok",
+  "heard": "mit Karre de Bitter."
  },
  "c-F1-pay_bar": {
   "key": "16eab33bb299",
@@ -227,12 +231,14 @@
   "warnings": 0
  },
  "c-F1-pay_phone": {
-  "key": "redo",
+  "key": "864747056ca8",
   "text": "Ich zahle mit dem Handy.",
   "voice": "F1",
-  "sec": 4.5,
-  "warnings": 1,
-  "retry": 1
+  "sec": 3.54,
+  "warnings": 0,
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Ich zahle mit dem Handy."
  },
  "c-F1-so_bitte": {
   "key": "d43d01e34299",
@@ -298,12 +304,14 @@
   "warnings": 0
  },
  "c-F1-cash_fiver": {
-  "key": "redo",
+  "key": "5a36dc3f5a10",
   "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
   "voice": "F1",
-  "sec": 6.22,
+  "sec": 3.54,
   "warnings": 0,
-  "retry": 1
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Dann bekomme ich einen 5er zurück."
  },
  "c-F1-cash_big_50": {
   "key": "d67477ae20c4",
@@ -341,12 +349,14 @@
   "warnings": 0
  },
  "c-F1-danke": {
-  "key": "redo",
+  "key": "5197e06ce429",
   "text": "Danke!",
   "voice": "F1",
-  "sec": 1.18,
-  "warnings": 0,
-  "retry": 1
+  "sec": 0.86,
+  "warnings": 1,
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Danke."
  },
  "c-F1-danke_schoen": {
   "key": "df1099815916",
@@ -356,28 +366,34 @@
   "warnings": 0
  },
  "c-F1-gerne": {
-  "key": "redo",
+  "key": "bf06e8af8a48",
   "text": "Gerne.",
   "voice": "F1",
-  "sec": 1.14,
-  "warnings": 0,
-  "retry": 1
+  "sec": 0.98,
+  "warnings": 1,
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Gau ne."
  },
  "c-F1-bon_yes": {
-  "key": "redo",
+  "key": "1fb9a4cbef7d",
   "text": "Ja, gerne.",
   "voice": "F1",
-  "sec": 1.3,
-  "warnings": 0,
-  "retry": 1
+  "sec": 1.34,
+  "warnings": 1,
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Ja, gerne."
  },
  "c-F1-bon_no": {
-  "key": "redo",
+  "key": "80af633afadb",
   "text": "Nein danke, brauche ich nicht.",
   "voice": "F1",
-  "sec": 3.1,
+  "sec": 1.98,
   "warnings": 1,
-  "retry": 1
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Nein, danke, pauch ich nicht."
  },
  "c-F1-bye": {
   "key": "ea971b454ba7",
@@ -387,12 +403,14 @@
   "warnings": 0
  },
  "c-M1-hallo": {
-  "key": "redo",
+  "key": "2f8b1495c968",
   "text": "Hallo!",
   "voice": "M1",
-  "sec": 1.08,
+  "sec": 1.2,
   "warnings": 0,
-  "retry": 1
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Hallo, Hallo."
  },
  "c-M1-guten_tag": {
   "key": "9183da2e9b17",
@@ -416,12 +434,14 @@
   "warnings": 0
  },
  "c-M1-morgen": {
-  "key": "redo",
+  "key": "b8224e88b40e",
   "text": "Guten Morgen!",
   "voice": "M1",
-  "sec": 4.64,
-  "warnings": 0,
-  "retry": 1
+  "sec": 1.04,
+  "warnings": 1,
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Guten Morgen."
  },
  "c-M1-payback_card": {
   "key": "4dc5b161688e",
@@ -429,5 +449,2045 @@
   "voice": "M1",
   "sec": 2.08,
   "warnings": 1
+ },
+ "c-M1-payback_app": {
+  "key": "4460997eac8e",
+  "text": "Ja, ich hab sie in der App.",
+  "voice": "M1",
+  "sec": 1.88,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, ich hab sie in der App."
+ },
+ "c-M1-payback_no": {
+  "key": "c37c047f7854",
+  "text": "Nein, hab ich nicht.",
+  "voice": "M1",
+  "sec": 1.56,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Nein, hab ich nicht."
+ },
+ "c-M1-intro_all": {
+  "key": "39b741e340b8",
+  "text": "So, das ist alles.",
+  "voice": "M1",
+  "sec": 2.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Zuh, das ist alles."
+ },
+ "c-M1-intro_tuete": {
+  "key": "403caededa3e",
+  "text": "Und eine Tüte, bitte.",
+  "voice": "M1",
+  "sec": 1.88,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "und eine Tüte bitte."
+ },
+ "c-M1-intro_pfand": {
+  "key": "98ed8c0f3ddb",
+  "text": "Hier ist noch mein Pfandbon.",
+  "voice": "M1",
+  "sec": 1.84,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hier ist noch mein Pfandbaum."
+ },
+ "c-M1-intro_pfand_tuete": {
+  "key": "1739a1420b4a",
+  "text": "Hier ist noch mein Pfandbon. Und eine Tüte, bitte.",
+  "voice": "M1",
+  "sec": 4.12,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hier ist noch mein Pfandbohn und eine Tüte bitte."
+ },
+ "c-M1-was_macht": {
+  "key": "69d1f4d44a5e",
+  "text": "Was macht das?",
+  "voice": "M1",
+  "sec": 1.16,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Was macht das?"
+ },
+ "c-M1-wo_mehl": {
+  "key": "18fcea79bfdd",
+  "text": "Sagen Sie mal, wo finde ich Mehl?",
+  "voice": "M1",
+  "sec": 2.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich Mil?"
+ },
+ "c-M1-wo_milch": {
+  "key": "fcd38e24a9e0",
+  "text": "Sagen Sie mal, wo finde ich Milch?",
+  "voice": "M1",
+  "sec": 2.88,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich Milch?"
+ },
+ "c-M1-wo_klopapier": {
+  "key": "3810cd4670e3",
+  "text": "Sagen Sie mal, wo finde ich Toilettenpapier?",
+  "voice": "M1",
+  "sec": 4.48,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich Toilettenpapier?"
+ },
+ "c-M1-wo_batterien": {
+  "key": "e35abec6d302",
+  "text": "Sagen Sie mal, wo finde ich Batterien?",
+  "voice": "M1",
+  "sec": 3.08,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich batterieren?"
+ },
+ "c-M1-wo_backpapier": {
+  "key": "3edf38d96da5",
+  "text": "Sagen Sie mal, wo finde ich Backpapier?",
+  "voice": "M1",
+  "sec": 3.24,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich Backpapier?"
+ },
+ "c-M1-wo_blumen": {
+  "key": "0fee50d0f048",
+  "text": "Sagen Sie mal, haben Sie frische Blumen?",
+  "voice": "M1",
+  "sec": 2.88,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, haben Sie frische Blumen?"
+ },
+ "c-M1-wo_hefe": {
+  "key": "687bd030bbe2",
+  "text": "Sagen Sie mal, wo finde ich Hefe?",
+  "voice": "M1",
+  "sec": 2.64,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich hefe?"
+ },
+ "c-M1-wo_danke": {
+  "key": "d21ca831418e",
+  "text": "Ah, danke!",
+  "voice": "M1",
+  "sec": 1.76,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, danke."
+ },
+ "c-M1-faster": {
+  "key": "7fed837b920f",
+  "text": "Geht’s vielleicht ein bisschen schneller? Ich hab’s eilig.",
+  "voice": "M1",
+  "sec": 4.24,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Beats vielleicht ein bisschen schneller? Ich hab's eilig."
+ },
+ "c-M1-na_gut": {
+  "key": "f75a9616a62a",
+  "text": "Na gut.",
+  "voice": "M1",
+  "sec": 0.84,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Na gut."
+ },
+ "c-M1-storno": {
+  "key": "d7ee2644cfbf",
+  "text": "Ach, das hier nehme ich doch nicht. Tut mir leid!",
+  "voice": "M1",
+  "sec": 3.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, das hier nehme ich doch nicht. Tut mir leid."
+ },
+ "c-M1-age_show": {
+  "key": "25f1260c0e69",
+  "text": "Ja, klar, hier.",
+  "voice": "M1",
+  "sec": 1.76,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja klar, hier."
+ },
+ "c-M1-age_refused": {
+  "key": "b77aeea379c0",
+  "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
+  "voice": "M1",
+  "sec": 4.16,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Was? Ich jetzt nach gut, dann eben ohne."
+ },
+ "c-M1-forgot": {
+  "key": "11b8a1d50d0a",
+  "text": "Oh nein! Ich hab mein Portemonnaie vergessen!",
+  "voice": "M1",
+  "sec": 2.8,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh nein, ich habe mein Portemolie vergessen."
+ },
+ "c-M1-forgot_phone": {
+  "key": "6210e01de7bb",
+  "text": "Ach, warten Sie, ich kann ja mit dem Handy zahlen!",
+  "voice": "M1",
+  "sec": 4.08,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, warten Sie, ich kann ja mit dem Handy zahlen."
+ },
+ "c-M1-pay_card": {
+  "key": "c1470a9e9c5a",
+  "text": "Mit Karte, bitte.",
+  "voice": "M1",
+  "sec": 1.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte bitte."
+ },
+ "c-M1-pay_bar": {
+  "key": "2fe9863d6911",
+  "text": "Bar, bitte. Hier.",
+  "voice": "M1",
+  "sec": 1.84,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Bah, bitte, hier."
+ },
+ "c-M1-pay_phone": {
+  "key": "42eddb596d48",
+  "text": "Ich zahle mit dem Handy.",
+  "voice": "M1",
+  "sec": 1.72,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle mit dem Handy."
+ },
+ "c-M1-so_bitte": {
+  "key": "a2561b36eb58",
+  "text": "So, bitte.",
+  "voice": "M1",
+  "sec": 3.32,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "So bitter."
+ },
+ "c-M1-cashback_20": {
+  "key": "297822eba9a6",
+  "text": "Mit Karte. Und kann ich noch zwanzig Euro abheben?",
+  "voice": "M1",
+  "sec": 3.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte. Und kann ich noch 20 Euro abheben?"
+ },
+ "c-M1-cashback_50": {
+  "key": "5397aa4f8ccd",
+  "text": "Mit Karte. Und kann ich noch fünfzig Euro abheben?",
+  "voice": "M1",
+  "sec": 3.8,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte und kann ich noch 50 Euro abheben?"
+ },
+ "c-M1-cashback_100": {
+  "key": "bd4d46972fb0",
+  "text": "Mit Karte. Und kann ich noch hundert Euro abheben?",
+  "voice": "M1",
+  "sec": 3.72,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte und kann ich noch 100 Euro abheben."
+ },
+ "c-M1-cashback_give": {
+  "key": "e631bdac9837",
+  "text": "Und dann das Bargeld, bitte.",
+  "voice": "M1",
+  "sec": 2.2,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "und dann das Bargeld bitte."
+ },
+ "c-M1-declined_what": {
+  "key": "b8d67ccc5cfa",
+  "text": "Oh… Was ist passiert?",
+  "voice": "M1",
+  "sec": 1.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh, was ist passiert."
+ },
+ "c-M1-declined_cash": {
+  "key": "c28e136ea7ae",
+  "text": "Komisch… Dann zahle ich eben bar.",
+  "voice": "M1",
+  "sec": 2.56,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "komisch, dann zahle ich eben wahr."
+ },
+ "c-M1-cash_exact": {
+  "key": "cea695b8f76e",
+  "text": "Moment, ich hab’s passend.",
+  "voice": "M1",
+  "sec": 1.92,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment, ich hab's passend."
+ },
+ "c-M1-cash_round": {
+  "key": "f92702efcf20",
+  "text": "Bar. Moment, ich hab noch Kleingeld dazu.",
+  "voice": "M1",
+  "sec": 3.32,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment, ich habe noch Kleingeld dazu."
+ },
+ "c-M1-cash_fiver": {
+  "key": "b51f06a9e278",
+  "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
+  "voice": "M1",
+  "sec": 3.04,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Dann bekomme ich einen 5. Zuerst."
+ },
+ "c-M1-cash_big_50": {
+  "key": "1982de5c9ed9",
+  "text": "Bar. Ich hab leider nur einen Fünfziger.",
+  "voice": "M1",
+  "sec": 4.4,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich hab leider nur einen 50er."
+ },
+ "c-M1-cash_big_100": {
+  "key": "90d3725cca92",
+  "text": "Bar. Ich hab leider nur einen Hunderter.",
+  "voice": "M1",
+  "sec": 2.76,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich hab leider nur einen Hunderte."
+ },
+ "c-M1-cash_big_200": {
+  "key": "4679adfe50ed",
+  "text": "Bar. Ich hab leider nur einen Zweihunderter.",
+  "voice": "M1",
+  "sec": 4.44,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, ich habe leider nur einen 200er."
+ },
+ "c-M1-late_coins": {
+  "key": "c96ba2b787e5",
+  "text": "Ach, warten Sie, ich hab noch ein paar Cent!",
+  "voice": "M1",
+  "sec": 2.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, wagen Sie, ich hab noch ein paar Cent."
+ },
+ "c-M1-ask_coins_ok": {
+  "key": "3df4368bb14a",
+  "text": "Ja, Moment… hier, bitte.",
+  "voice": "M1",
+  "sec": 2.2,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, Moment, hier bitte."
+ },
+ "c-M1-danke": {
+  "key": "f4974adb492d",
+  "text": "Danke!",
+  "voice": "M1",
+  "sec": 1.08,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke!"
+ },
+ "c-M1-danke_schoen": {
+  "key": "60628212c2f7",
+  "text": "Danke schön!",
+  "voice": "M1",
+  "sec": 1.2,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke schön!"
+ },
+ "c-M1-gerne": {
+  "key": "7aaf25682510",
+  "text": "Gerne.",
+  "voice": "M1",
+  "sec": 4.32,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "derne Barbeid Spar."
+ },
+ "c-M1-bon_yes": {
+  "key": "35acd849bc33",
+  "text": "Ja, gerne.",
+  "voice": "M1",
+  "sec": 1.72,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, gerne."
+ },
+ "c-M1-bon_no": {
+  "key": "73b929c2b666",
+  "text": "Nein danke, brauche ich nicht.",
+  "voice": "M1",
+  "sec": 1.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Nein, danke, brauche ich nicht."
+ },
+ "c-M1-bye": {
+  "key": "ade0685a6435",
+  "text": "Danke, Ihnen auch! Tschüss!",
+  "voice": "M1",
+  "sec": 2.08,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke, Ihnen auch. Tschüss."
+ },
+ "c-F2-hallo": {
+  "key": "2554171aa341",
+  "text": "Hallo!",
+  "voice": "F2",
+  "sec": 0.86,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo!"
+ },
+ "c-F2-guten_tag": {
+  "key": "4d5ce37c0af2",
+  "text": "Guten Tag!",
+  "voice": "F2",
+  "sec": 1.58,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Guten Tag!"
+ },
+ "c-F2-moin": {
+  "key": "3640e2a144a8",
+  "text": "Moin!",
+  "voice": "F2",
+  "sec": 0.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moin!"
+ },
+ "c-F2-hallo_gt": {
+  "key": "26c5295e6b23",
+  "text": "Hallo, guten Tag.",
+  "voice": "F2",
+  "sec": 2.7,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo guten Tag."
+ },
+ "c-F2-morgen": {
+  "key": "4cd3008b84fa",
+  "text": "Guten Morgen!",
+  "voice": "F2",
+  "sec": 2.14,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Guten Morgen!"
+ },
+ "c-F2-payback_card": {
+  "key": "0c2868beed91",
+  "text": "Ja, hier ist meine Karte.",
+  "voice": "F2",
+  "sec": 1.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, hier ist minekata."
+ },
+ "c-F2-payback_app": {
+  "key": "54c38502eec6",
+  "text": "Ja, ich hab sie in der App.",
+  "voice": "F2",
+  "sec": 3.22,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, ich habe es in der App."
+ },
+ "c-F2-payback_no": {
+  "key": "b667a23d93d1",
+  "text": "Nein, hab ich nicht.",
+  "voice": "F2",
+  "sec": 1.94,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Nein, hab ich nicht."
+ },
+ "c-F2-intro_all": {
+  "key": "83eaeef8c965",
+  "text": "So, das ist alles.",
+  "voice": "F2",
+  "sec": 1.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das ist alles."
+ },
+ "c-F2-intro_tuete": {
+  "key": "a6198fc1400f",
+  "text": "Und eine Tüte, bitte.",
+  "voice": "F2",
+  "sec": 1.94,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "und eine Tüte bitte."
+ },
+ "c-F2-intro_pfand": {
+  "key": "0dde559a2f3d",
+  "text": "Hier ist noch mein Pfandbon.",
+  "voice": "F2",
+  "sec": 1.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hier ist noch mein Fundborn."
+ },
+ "c-F2-intro_pfand_tuete": {
+  "key": "9210d1e8fd93",
+  "text": "Hier ist noch mein Pfandbon. Und eine Tüte, bitte.",
+  "voice": "F2",
+  "sec": 2.66,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hier ist nochmal ein Fandbunnen und eine Tüte bitte."
+ },
+ "c-F2-was_macht": {
+  "key": "f7bb14bf97a9",
+  "text": "Was macht das?",
+  "voice": "F2",
+  "sec": 1.74,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Was macht es?"
+ },
+ "c-F2-wo_mehl": {
+  "key": "e7cc2d57c0d3",
+  "text": "Sagen Sie mal, wo finde ich Mehl?",
+  "voice": "F2",
+  "sec": 2.34,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich mir?"
+ },
+ "c-F2-wo_milch": {
+  "key": "122aedb09c95",
+  "text": "Sagen Sie mal, wo finde ich Milch?",
+  "voice": "F2",
+  "sec": 2.06,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich mich?"
+ },
+ "c-F2-wo_klopapier": {
+  "key": "196eabf05566",
+  "text": "Sagen Sie mal, wo finde ich Toilettenpapier?",
+  "voice": "F2",
+  "sec": 2.62,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "sagen Sie mal, wo finde ich toiletten Papier."
+ },
+ "c-F2-wo_batterien": {
+  "key": "72b2423dd557",
+  "text": "Sagen Sie mal, wo finde ich Batterien?",
+  "voice": "F2",
+  "sec": 3.98,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich Batterien?"
+ },
+ "c-F2-wo_backpapier": {
+  "key": "50b7923b6d0c",
+  "text": "Sagen Sie mal, wo finde ich Backpapier?",
+  "voice": "F2",
+  "sec": 2.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke Sie mal, wo finde ich Backpapier."
+ },
+ "c-F2-wo_blumen": {
+  "key": "cbefb1edf989",
+  "text": "Sagen Sie mal, haben Sie frische Blumen?",
+  "voice": "F2",
+  "sec": 3.74,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, haben Sie frische Blumen."
+ },
+ "c-F2-wo_hefe": {
+  "key": "e768c0164ed1",
+  "text": "Sagen Sie mal, wo finde ich Hefe?",
+  "voice": "F2",
+  "sec": 2.06,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich hefe?"
+ },
+ "c-F2-wo_danke": {
+  "key": "c53fafaf3af0",
+  "text": "Ah, danke!",
+  "voice": "F2",
+  "sec": 1.14,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, danke."
+ },
+ "c-F2-faster": {
+  "key": "80cf0b6e7c08",
+  "text": "Geht’s vielleicht ein bisschen schneller? Ich hab’s eilig.",
+  "voice": "F2",
+  "sec": 3.7,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Geht es vielleicht ein bisschen schneller? Ich hab es eilig."
+ },
+ "c-F2-na_gut": {
+  "key": "8e8206ddbd06",
+  "text": "Na gut.",
+  "voice": "F2",
+  "sec": 0.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Na gut."
+ },
+ "c-F2-storno": {
+  "key": "667e041af8f6",
+  "text": "Ach, das hier nehme ich doch nicht. Tut mir leid!",
+  "voice": "F2",
+  "sec": 2.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, das hier nehme ich doch nicht, tut mir leid."
+ },
+ "c-F2-age_show": {
+  "key": "6e40afb8200f",
+  "text": "Ja, klar, hier.",
+  "voice": "F2",
+  "sec": 2.14,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja klar hier."
+ },
+ "c-F2-age_refused": {
+  "key": "3702b6dba6a5",
+  "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
+  "voice": "F2",
+  "sec": 3.86,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Was echt jetzt? Na gut, dann eben ohne."
+ },
+ "c-F2-forgot": {
+  "key": "fb59287fac96",
+  "text": "Oh nein! Ich hab mein Portemonnaie vergessen!",
+  "voice": "F2",
+  "sec": 3.62,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh nein, ich habe mein Portemonnaie vergessen."
+ },
+ "c-F2-forgot_phone": {
+  "key": "619996a75b65",
+  "text": "Ach, warten Sie, ich kann ja mit dem Handy zahlen!",
+  "voice": "F2",
+  "sec": 3.7,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, warten Sie, ich kann ja mit dem Handy zahlen."
+ },
+ "c-F2-pay_card": {
+  "key": "01c482bf8ab9",
+  "text": "Mit Karte, bitte.",
+  "voice": "F2",
+  "sec": 1.82,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karterbitter."
+ },
+ "c-F2-pay_bar": {
+  "key": "89458f16ff81",
+  "text": "Bar, bitte. Hier.",
+  "voice": "F2",
+  "sec": 1.54,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Barbit hier."
+ },
+ "c-F2-pay_phone": {
+  "key": "c5bcdee6f91a",
+  "text": "Ich zahle mit dem Handy.",
+  "voice": "F2",
+  "sec": 2.54,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle mit dem Handy."
+ },
+ "c-F2-so_bitte": {
+  "key": "57c6e4c77633",
+  "text": "So, bitte.",
+  "voice": "F2",
+  "sec": 1.9,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "So, bitte."
+ },
+ "c-F2-cashback_20": {
+  "key": "0d8acff76163",
+  "text": "Mit Karte. Und kann ich noch zwanzig Euro abheben?",
+  "voice": "F2",
+  "sec": 4.34,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte und kann ich noch 20 Euro abheben."
+ },
+ "c-F2-cashback_50": {
+  "key": "83631ac25a81",
+  "text": "Mit Karte. Und kann ich noch fünfzig Euro abheben?",
+  "voice": "F2",
+  "sec": 4.34,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte und kann ich noch 50 Euro abheben."
+ },
+ "c-F2-cashback_100": {
+  "key": "4590b8ee4dc5",
+  "text": "Mit Karte. Und kann ich noch hundert Euro abheben?",
+  "voice": "F2",
+  "sec": 3.86,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte und kann ich noch 100 Euro abheben."
+ },
+ "c-F2-cashback_give": {
+  "key": "de3d3c8b3f0d",
+  "text": "Und dann das Bargeld, bitte.",
+  "voice": "F2",
+  "sec": 2.54,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "und dann das Bargeld bitte."
+ },
+ "c-F2-declined_what": {
+  "key": "f49a1a420390",
+  "text": "Oh… Was ist passiert?",
+  "voice": "F2",
+  "sec": 2.66,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh, was ist passiert?"
+ },
+ "c-F2-declined_cash": {
+  "key": "06334d7cf0bd",
+  "text": "Komisch… Dann zahle ich eben bar.",
+  "voice": "F2",
+  "sec": 2.46,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "komisch dann zahl ich eben bar"
+ },
+ "c-F2-cash_exact": {
+  "key": "34b71ce43d62",
+  "text": "Moment, ich hab’s passend.",
+  "voice": "F2",
+  "sec": 2.1,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment, ich habe es passend."
+ },
+ "c-F2-cash_round": {
+  "key": "4437035ced16",
+  "text": "Bar. Moment, ich hab noch Kleingeld dazu.",
+  "voice": "F2",
+  "sec": 2.46,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment, ich habe noch kein Geld dazu."
+ },
+ "c-F2-cash_fiver": {
+  "key": "80384b89b3e2",
+  "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
+  "voice": "F2",
+  "sec": 3.26,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Dann bekomme ich einen 5er zurück."
+ },
+ "c-F2-cash_big_50": {
+  "key": "b2e64813b337",
+  "text": "Bar. Ich hab leider nur einen Fünfziger.",
+  "voice": "F2",
+  "sec": 3.9,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "War, ich habe leider nur 51."
+ },
+ "c-F2-cash_big_100": {
+  "key": "ff39cd42042f",
+  "text": "Bar. Ich hab leider nur einen Hunderter.",
+  "voice": "F2",
+  "sec": 3.22,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich habe leider nur ein Hunderte."
+ },
+ "c-F2-cash_big_200": {
+  "key": "93005c6f6557",
+  "text": "Bar. Ich hab leider nur einen Zweihunderter.",
+  "voice": "F2",
+  "sec": 3.26,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich habe leider nur einen 200er."
+ },
+ "c-F2-late_coins": {
+  "key": "07e4daa627b9",
+  "text": "Ach, warten Sie, ich hab noch ein paar Cent!",
+  "voice": "F2",
+  "sec": 1.9,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hörtens, ich hab noch ein paar Cent."
+ },
+ "c-F2-ask_coins_ok": {
+  "key": "7ac02387f2f6",
+  "text": "Ja, Moment… hier, bitte.",
+  "voice": "F2",
+  "sec": 1.74,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, Momentier bitte."
+ },
+ "c-F2-danke": {
+  "key": "748f2b6fbdc5",
+  "text": "Danke!",
+  "voice": "F2",
+  "sec": 1.26,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke."
+ },
+ "c-F2-danke_schoen": {
+  "key": "bf8154995292",
+  "text": "Danke schön!",
+  "voice": "F2",
+  "sec": 0.98,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke schön!"
+ },
+ "c-F2-gerne": {
+  "key": "74750ed0bfae",
+  "text": "Gerne.",
+  "voice": "F2",
+  "sec": 0.94,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Gerne."
+ },
+ "c-F2-bon_yes": {
+  "key": "0316198641be",
+  "text": "Ja, gerne.",
+  "voice": "F2",
+  "sec": 1.82,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, gerne."
+ },
+ "c-F2-bon_no": {
+  "key": "9fc8cf500e71",
+  "text": "Nein danke, brauche ich nicht.",
+  "voice": "F2",
+  "sec": 2.74,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke, brauche ich nicht."
+ },
+ "c-F2-bye": {
+  "key": "27ea43391383",
+  "text": "Danke, Ihnen auch! Tschüss!",
+  "voice": "F2",
+  "sec": 1.94,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke Ihnen auch. Tschüss."
+ },
+ "c-M2-hallo": {
+  "key": "69c21e44020a",
+  "text": "Hallo!",
+  "voice": "M2",
+  "sec": 0.8,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo!"
+ },
+ "c-M2-guten_tag": {
+  "key": "d6d66c5620e0",
+  "text": "Guten Tag!",
+  "voice": "M2",
+  "sec": 1.04,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Guten Tag!"
+ },
+ "c-M2-moin": {
+  "key": "0f1db733e015",
+  "text": "Moin!",
+  "voice": "M2",
+  "sec": 0.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moin!"
+ },
+ "c-M2-hallo_gt": {
+  "key": "0d00808940ad",
+  "text": "Hallo, guten Tag.",
+  "voice": "M2",
+  "sec": 1.8,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo guten Tag."
+ },
+ "c-M2-morgen": {
+  "key": "5c2a7a888b25",
+  "text": "Guten Morgen!",
+  "voice": "M2",
+  "sec": 1.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Guten Morgen."
+ },
+ "c-M2-payback_card": {
+  "key": "79e567814b74",
+  "text": "Ja, hier ist meine Karte.",
+  "voice": "M2",
+  "sec": 1.76,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, hier ist meine Karte."
+ },
+ "c-M2-payback_app": {
+  "key": "4be8c4ecceb7",
+  "text": "Ja, ich hab sie in der App.",
+  "voice": "M2",
+  "sec": 1.96,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, ich habe sie in der App."
+ },
+ "c-M2-payback_no": {
+  "key": "868f278587dc",
+  "text": "Nein, hab ich nicht.",
+  "voice": "M2",
+  "sec": 1.6,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Nein, hab ich nicht."
+ },
+ "c-M2-intro_all": {
+  "key": "e14eb979fdb3",
+  "text": "So, das ist alles.",
+  "voice": "M2",
+  "sec": 1.6,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "So, das ist alles."
+ },
+ "c-M2-intro_tuete": {
+  "key": "a26d51c72fe5",
+  "text": "Und eine Tüte, bitte.",
+  "voice": "M2",
+  "sec": 1.92,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "und eine Tüte bitte."
+ },
+ "c-M2-intro_pfand": {
+  "key": "0af3ac424114",
+  "text": "Hier ist noch mein Pfandbon.",
+  "voice": "M2",
+  "sec": 2.2,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hier ist noch mein Pfandbohm."
+ },
+ "c-M2-intro_pfand_tuete": {
+  "key": "2dbce7ee582e",
+  "text": "Hier ist noch mein Pfandbon. Und eine Tüte, bitte.",
+  "voice": "M2",
+  "sec": 3.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hier ist noch mein Pfandbaum und eine Tüte bitte."
+ },
+ "c-M2-was_macht": {
+  "key": "425b2496a729",
+  "text": "Was macht das?",
+  "voice": "M2",
+  "sec": 1.2,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Was macht das?"
+ },
+ "c-M2-wo_mehl": {
+  "key": "527ba6268b45",
+  "text": "Sagen Sie mal, wo finde ich Mehl?",
+  "voice": "M2",
+  "sec": 2.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen sie mal, wo finde ich mir?"
+ },
+ "c-M2-wo_milch": {
+  "key": "4a92f6dfea66",
+  "text": "Sagen Sie mal, wo finde ich Milch?",
+  "voice": "M2",
+  "sec": 2.12,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich Milch?"
+ },
+ "c-M2-wo_klopapier": {
+  "key": "c4bf691b53b0",
+  "text": "Sagen Sie mal, wo finde ich Toilettenpapier?",
+  "voice": "M2",
+  "sec": 2.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen sie mal, wo finde ich toilettenpapier."
+ },
+ "c-M2-wo_batterien": {
+  "key": "5d1ef3f13e49",
+  "text": "Sagen Sie mal, wo finde ich Batterien?",
+  "voice": "M2",
+  "sec": 2.4,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich Batterien?"
+ },
+ "c-M2-wo_backpapier": {
+  "key": "e1f36427877c",
+  "text": "Sagen Sie mal, wo finde ich Backpapier?",
+  "voice": "M2",
+  "sec": 2.52,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke mal, wo finde ich Backpapier."
+ },
+ "c-M2-wo_blumen": {
+  "key": "3fd0d80fed27",
+  "text": "Sagen Sie mal, haben Sie frische Blumen?",
+  "voice": "M2",
+  "sec": 2.68,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen sie mal, haben sie frische Blumen."
+ },
+ "c-M2-wo_hefe": {
+  "key": "ac2052bbc16e",
+  "text": "Sagen Sie mal, wo finde ich Hefe?",
+  "voice": "M2",
+  "sec": 2.6,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "sagen Sie mal, wo finde ich hefe?"
+ },
+ "c-M2-wo_danke": {
+  "key": "d99a7ce5036d",
+  "text": "Ah, danke!",
+  "voice": "M2",
+  "sec": 1.08,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, danke."
+ },
+ "c-M2-faster": {
+  "key": "3adc1e28ec10",
+  "text": "Geht’s vielleicht ein bisschen schneller? Ich hab’s eilig.",
+  "voice": "M2",
+  "sec": 3.36,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Geht es vielleicht ein bisschen schneller? Ich habe es eilig."
+ },
+ "c-M2-na_gut": {
+  "key": "a045ac0e9738",
+  "text": "Na gut.",
+  "voice": "M2",
+  "sec": 0.92,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Na gut."
+ },
+ "c-M2-storno": {
+  "key": "8fcc89542c20",
+  "text": "Ach, das hier nehme ich doch nicht. Tut mir leid!",
+  "voice": "M2",
+  "sec": 3.16,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, das hier nehme ich doch nicht. Tut mir leid."
+ },
+ "c-M2-age_show": {
+  "key": "d5ee55c06ec0",
+  "text": "Ja, klar, hier.",
+  "voice": "M2",
+  "sec": 1.72,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja klar hier."
+ },
+ "c-M2-age_refused": {
+  "key": "bc570c5a7b97",
+  "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
+  "voice": "M2",
+  "sec": 3.84,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Was? Echt jetzt? Na gut, daneben ohne."
+ },
+ "c-M2-forgot": {
+  "key": "826517f463f2",
+  "text": "Oh nein! Ich hab mein Portemonnaie vergessen!",
+  "voice": "M2",
+  "sec": 3.2,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh nein, ich habe mein Portemonnaie vergessen."
+ },
+ "c-M2-forgot_phone": {
+  "key": "a9ec90f33a24",
+  "text": "Ach, warten Sie, ich kann ja mit dem Handy zahlen!",
+  "voice": "M2",
+  "sec": 3.48,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, warten Sie. Ich kann ja mit dem Handy zahlen."
+ },
+ "c-M2-pay_card": {
+  "key": "29442c35938f",
+  "text": "Mit Karte, bitte.",
+  "voice": "M2",
+  "sec": 1.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte bitte."
+ },
+ "c-M2-pay_bar": {
+  "key": "0a5e606c1f20",
+  "text": "Bar, bitte. Hier.",
+  "voice": "M2",
+  "sec": 2.04,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Bar bitte hier."
+ },
+ "c-M2-pay_phone": {
+  "key": "a5862d8fcbc6",
+  "text": "Ich zahle mit dem Handy.",
+  "voice": "M2",
+  "sec": 2.0,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle mit dem Handy."
+ },
+ "c-M2-so_bitte": {
+  "key": "b1ba5452fbc9",
+  "text": "So, bitte.",
+  "voice": "M2",
+  "sec": 1.12,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "So bitte!"
+ },
+ "c-M2-cashback_20": {
+  "key": "31ec7dcc989a",
+  "text": "Mit Karte. Und kann ich noch zwanzig Euro abheben?",
+  "voice": "M2",
+  "sec": 3.84,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte und kann ich noch 20 Euro abheben."
+ },
+ "c-M2-cashback_50": {
+  "key": "99e677e762e5",
+  "text": "Mit Karte. Und kann ich noch fünfzig Euro abheben?",
+  "voice": "M2",
+  "sec": 3.76,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karate und kann ich noch 50 Euro abheben."
+ },
+ "c-M2-cashback_100": {
+  "key": "513fa7a66d40",
+  "text": "Mit Karte. Und kann ich noch hundert Euro abheben?",
+  "voice": "M2",
+  "sec": 3.32,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "mit Karte und kann ich noch 100 Euro abheben."
+ },
+ "c-M2-cashback_give": {
+  "key": "de473905e36b",
+  "text": "Und dann das Bargeld, bitte.",
+  "voice": "M2",
+  "sec": 2.32,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "und dann das Bargeld bitte."
+ },
+ "c-M2-declined_what": {
+  "key": "601a2203f76e",
+  "text": "Oh… Was ist passiert?",
+  "voice": "M2",
+  "sec": 1.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh was ist passiert."
+ },
+ "c-M2-declined_cash": {
+  "key": "344620e5459e",
+  "text": "Komisch… Dann zahle ich eben bar.",
+  "voice": "M2",
+  "sec": 2.6,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "komisch, dann zahle ich eben bar."
+ },
+ "c-M2-cash_exact": {
+  "key": "e9e28d1b39b1",
+  "text": "Moment, ich hab’s passend.",
+  "voice": "M2",
+  "sec": 1.8,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment, ich hab's passend."
+ },
+ "c-M2-cash_round": {
+  "key": "cb565232cb68",
+  "text": "Bar. Moment, ich hab noch Kleingeld dazu.",
+  "voice": "M2",
+  "sec": 3.76,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Bar, Moment, ich habe noch Kleingeld dazu."
+ },
+ "c-M2-cash_fiver": {
+  "key": "d791db92589c",
+  "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
+  "voice": "M2",
+  "sec": 3.48,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "War, dann bekomme ich einen Fünfer zurück."
+ },
+ "c-M2-cash_big_50": {
+  "key": "f04708cd5720",
+  "text": "Bar. Ich hab leider nur einen Fünfziger.",
+  "voice": "M2",
+  "sec": 3.12,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, ich habe leider nur einen 50er."
+ },
+ "c-M2-cash_big_100": {
+  "key": "2824590901d3",
+  "text": "Bar. Ich hab leider nur einen Hunderter.",
+  "voice": "M2",
+  "sec": 2.88,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ba, ich hab leider nur einen Hunderte."
+ },
+ "c-M2-cash_big_200": {
+  "key": "6eee7e24277e",
+  "text": "Bar. Ich hab leider nur einen Zweihunderter.",
+  "voice": "M2",
+  "sec": 3.4,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ba, ich hab leider nur einen 200er."
+ },
+ "c-M2-late_coins": {
+  "key": "9c7291408e3b",
+  "text": "Ach, warten Sie, ich hab noch ein paar Cent!",
+  "voice": "M2",
+  "sec": 2.4,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach, warten Sie. Ich hab noch ein paar Cent."
+ },
+ "c-M2-ask_coins_ok": {
+  "key": "1f75de15d8d2",
+  "text": "Ja, Moment… hier, bitte.",
+  "voice": "M2",
+  "sec": 2.04,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, Moment, hier bitte."
+ },
+ "c-M2-danke": {
+  "key": "db6145b7ae38",
+  "text": "Danke!",
+  "voice": "M2",
+  "sec": 0.92,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke!"
+ },
+ "c-M2-danke_schoen": {
+  "key": "8ff6e4315627",
+  "text": "Danke schön!",
+  "voice": "M2",
+  "sec": 1.24,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Dankeschön!"
+ },
+ "c-M2-gerne": {
+  "key": "f9eb6d5155f4",
+  "text": "Gerne.",
+  "voice": "M2",
+  "sec": 0.76,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "GALNA"
+ },
+ "c-M2-bon_yes": {
+  "key": "c56ba338a6a3",
+  "text": "Ja, gerne.",
+  "voice": "M2",
+  "sec": 1.36,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, gerne."
+ },
+ "c-M2-bon_no": {
+  "key": "dbfc72ccc17e",
+  "text": "Nein danke, brauche ich nicht.",
+  "voice": "M2",
+  "sec": 2.08,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Nein, danke, brauche ich nicht."
+ },
+ "c-M2-bye": {
+  "key": "dad1904655de",
+  "text": "Danke, Ihnen auch! Tschüss!",
+  "voice": "M2",
+  "sec": 2.12,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke Ihnen auch. Tschüss."
+ },
+ "col-storno_done": {
+  "key": "b7a9b1210e6c",
+  "text": "So, Storno ist drin.",
+  "voice": "F2",
+  "sec": 1.86,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "So, Starno ist drin."
+ },
+ "k-greet": {
+  "key": "5a993d87659c",
+  "text": "Hallo, guten Tag!",
+  "voice": "F1",
+  "sec": 1.62,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo, guten Tag."
+ },
+ "k-payback": {
+  "key": "f214e1cf389e",
+  "text": "Haben Sie eine Payback-Karte?",
+  "voice": "F1",
+  "sec": 2.34,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Haben Sie eine Payback-Karte?"
+ },
+ "k-barOderKarte": {
+  "key": "b4335587f681",
+  "text": "Bar oder mit Karte?",
+  "voice": "F1",
+  "sec": 1.62,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "oder mit Karate."
+ },
+ "k-karteBitte": {
+  "key": "8d9fc0bd4e20",
+  "text": "Bitte die Karte vorhalten oder einstecken.",
+  "voice": "F1",
+  "sec": 4.26,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Bitte die Karte vorhalten oder einstecken."
+ },
+ "k-abgelehnt": {
+  "key": "e563f7e2c442",
+  "text": "Die Karte wurde leider abgelehnt. Haben Sie eine andere Karte oder Bargeld?",
+  "voice": "F1",
+  "sec": 4.86,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Die Karte wurde leider abgelehnt, haben sie eine andere Karte oder Bargeld."
+ },
+ "k-ausweis": {
+  "key": "37818b517a43",
+  "text": "Darf ich bitte Ihren Ausweis sehen?",
+  "voice": "F1",
+  "sec": 2.58,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Darf ich bitte ihren Ausweis sehen?"
+ },
+ "k-verweigern": {
+  "key": "f7b9dc97719f",
+  "text": "Tut mir leid, das darf ich Ihnen leider nicht verkaufen.",
+  "voice": "F1",
+  "sec": 4.26,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Tut mir leid, dass darf ich Ihnen leider nicht verkaufen."
+ },
+ "k-storno": {
+  "key": "fef7442a0437",
+  "text": "Einen Moment bitte, ich rufe kurz eine Kollegin für den Storno.",
+  "voice": "F1",
+  "sec": 3.9,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "einen Moment bitte ich rufe kurz eine Kollegin für den Storno."
+ },
+ "k-passt": {
+  "key": "4f45a4adb8f2",
+  "text": "Passt genau, vielen Dank!",
+  "voice": "F1",
+  "sec": 1.98,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hast genau vielen Dank."
+ },
+ "k-bon": {
+  "key": "bc40c89e17e9",
+  "text": "Möchten Sie den Bon?",
+  "voice": "F1",
+  "sec": 1.94,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "möchten Sie den Bonn?"
+ },
+ "k-bye": {
+  "key": "2a1d07e9ca24",
+  "text": "Schönen Tag noch, tschüss!",
+  "voice": "F1",
+  "sec": 1.66,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Guten Tag noch. Tschüss."
+ },
+ "k-moment": {
+  "key": "2a0552a9b4a9",
+  "text": "Einen Moment bitte, ich beeile mich.",
+  "voice": "F1",
+  "sec": 2.38,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "einen Moment bitte ich beile mich."
+ },
+ "k-vergessen": {
+  "key": "64ae1b4fc0f7",
+  "text": "Kein Problem, ich lege die Sachen kurz zur Seite.",
+  "voice": "F1",
+  "sec": 4.06,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Kein Problem. Ich lege die Sachen kurz zur Seite."
+ },
+ "k-abheben": {
+  "key": "159aa7ea8224",
+  "text": "Ja, gerne. Das geht mit Karte.",
+  "voice": "F1",
+  "sec": 3.58,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ja, Gernu, das geht mit Karreiter."
+ },
+ "k-pruefen": {
+  "key": "420153ef71b9",
+  "text": "Einen Moment, ich prüfe kurz den Schein.",
+  "voice": "F1",
+  "sec": 3.26,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Einen Moment, ich prüfe kurz den Schein."
+ },
+ "k-tuete": {
+  "key": "2675e33292c5",
+  "text": "Brauchen Sie eine Tüte?",
+  "voice": "F1",
+  "sec": 2.34,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "brauchen sie eine Tüte."
+ },
+ "k-kleingeld": {
+  "key": "06359a5e006e",
+  "text": "Haben Sie es vielleicht passend?",
+  "voice": "F1",
+  "sec": 1.86,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Haben Sie es vielleicht passend?"
+ },
+ "n-6": {
+  "key": "3b756c636e97",
+  "text": "Das macht sechs Cent.",
+  "voice": "F1",
+  "sec": 1.38,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Was macht 6 Cent?"
+ },
+ "n-16": {
+  "key": "d59216636185",
+  "text": "Das macht sechzehn Cent.",
+  "voice": "M1",
+  "sec": 1.76,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 16 Zend."
+ },
+ "n-20": {
+  "key": "be8d134d7d7b",
+  "text": "Das macht zwanzig Cent.",
+  "voice": "F2",
+  "sec": 1.38,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Es macht 20 Cent."
+ },
+ "n-24": {
+  "key": "dfa7388e2d4a",
+  "text": "Das macht vierundzwanzig Cent.",
+  "voice": "M2",
+  "sec": 1.72,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Es macht 24 Cent."
+ },
+ "n-36": {
+  "key": "7d371078a5de",
+  "text": "Das macht sechsunddreißig Cent.",
+  "voice": "F1",
+  "sec": 1.86,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 36 Cent."
+ },
+ "n-45": {
+  "key": "a9ad30ee4671",
+  "text": "Das macht fünfundvierzig Cent.",
+  "voice": "M1",
+  "sec": 2.24,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 45 Cent."
+ },
+ "n-47": {
+  "key": "fc22ba2542ab",
+  "text": "Das macht siebenundvierzig Cent.",
+  "voice": "F2",
+  "sec": 2.02,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 47 Cent."
+ },
+ "n-56": {
+  "key": "efcc1d429ca1",
+  "text": "Das macht sechsundfünfzig Cent.",
+  "voice": "M2",
+  "sec": 1.92,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 56 Cent."
+ },
+ "n-57": {
+  "key": "68a71d2d96fe",
+  "text": "Das macht siebenundfünfzig Cent.",
+  "voice": "F1",
+  "sec": 1.98,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 57 Cent."
+ },
+ "n-58": {
+  "key": "79e69a343f1c",
+  "text": "Das macht achtundfünfzig Cent.",
+  "voice": "M1",
+  "sec": 2.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 58 Cent."
+ },
+ "n-60": {
+  "key": "af6c9a5da381",
+  "text": "Das macht sechzig Cent.",
+  "voice": "F2",
+  "sec": 1.5,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 60 Cent."
+ },
+ "n-61": {
+  "key": "b6ec480e3d46",
+  "text": "Das macht einundsechzig Cent.",
+  "voice": "M2",
+  "sec": 1.76,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 61 Cent."
+ },
+ "n-74": {
+  "key": "b3cb085c2c4d",
+  "text": "Das macht vierundsiebzig Cent.",
+  "voice": "F1",
+  "sec": 1.78,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 74 Cent."
+ },
+ "n-79": {
+  "key": "8e5f87866872",
+  "text": "Das macht neunundsiebzig Cent.",
+  "voice": "M1",
+  "sec": 2.28,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 79 Cent."
+ },
+ "n-84": {
+  "key": "baa286daaba0",
+  "text": "Das macht vierundachtzig Cent.",
+  "voice": "F2",
+  "sec": 1.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 84 Cent."
+ },
+ "n-85": {
+  "key": "0b0fb5f6bdbc",
+  "text": "Das macht fünfundachtzig Cent.",
+  "voice": "M2",
+  "sec": 1.88,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 85 sind."
+ },
+ "n-88": {
+  "key": "70e564c5372a",
+  "text": "Das macht achtundachtzig Cent.",
+  "voice": "F1",
+  "sec": 2.06,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 88 Cent."
+ },
+ "n-92": {
+  "key": "7820f52d883e",
+  "text": "Das macht zweiundneunzig Cent.",
+  "voice": "M1",
+  "sec": 2.56,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 92 Cent."
+ },
+ "n-93": {
+  "key": "b2ad8ccc699e",
+  "text": "Das macht dreiundneunzig Cent.",
+  "voice": "F2",
+  "sec": 2.14,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 93 Cent."
+ },
+ "n-144": {
+  "key": "b671cc488e4d",
+  "text": "Das macht ein Euro vierundvierzig.",
+  "voice": "M2",
+  "sec": 2.32,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht ein Euro 44."
+ },
+ "n-168": {
+  "key": "5a381048a10a",
+  "text": "Das macht ein Euro achtundsechzig.",
+  "voice": "F1",
+  "sec": 2.7,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht ein Euro 68."
+ },
+ "n-247": {
+  "key": "3173495088ae",
+  "text": "Das macht zwei Euro siebenundvierzig.",
+  "voice": "M1",
+  "sec": 2.84,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 2,47 Euro."
+ },
+ "n-291": {
+  "key": "9e6cc32fa8a2",
+  "text": "Das macht zwei Euro einundneunzig.",
+  "voice": "F2",
+  "sec": 4.02,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht zwei Euro 1991. Frügt."
+ },
+ "n-302": {
+  "key": "2c51d24d1382",
+  "text": "Das macht drei Euro zwei.",
+  "voice": "M2",
+  "sec": 2.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 3.02"
+ },
+ "n-309": {
+  "key": "ba3f604bd21f",
+  "text": "Das macht drei Euro neun.",
+  "voice": "F1",
+  "sec": 1.7,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 3,9 Euro."
+ },
+ "n-325": {
+  "key": "2550c395cf4c",
+  "text": "Das macht drei Euro fünfundzwanzig.",
+  "voice": "M1",
+  "sec": 3.84,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 3,25 Euro."
+ },
+ "n-336": {
+  "key": "cc91987a3386",
+  "text": "Das macht drei Euro sechsunddreißig.",
+  "voice": "F2",
+  "sec": 3.86,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 3,36 Euro."
+ },
+ "n-402": {
+  "key": "6e8c23ade94b",
+  "text": "Das macht vier Euro zwei.",
+  "voice": "M2",
+  "sec": 2.04,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht vier Eure zwei."
+ },
+ "n-433": {
+  "key": "abbb2a2b6cd4",
+  "text": "Das macht vier Euro dreiunddreißig.",
+  "voice": "F1",
+  "sec": 3.14,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 4,33 Euro."
+ },
+ "n-450": {
+  "key": "2f690899b821",
+  "text": "Das macht vier Euro fünfzig.",
+  "voice": "M1",
+  "sec": 3.64,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 4,50€."
+ },
+ "n-468": {
+  "key": "e64cae80ff00",
+  "text": "Das macht vier Euro achtundsechzig.",
+  "voice": "F2",
+  "sec": 3.22,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 4,68 Euro."
+ },
+ "n-474": {
+  "key": "04aa834f3795",
+  "text": "Das macht vier Euro vierundsiebzig.",
+  "voice": "M2",
+  "sec": 2.56,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 4,74€."
+ },
+ "n-570": {
+  "key": "aa52c7ca702a",
+  "text": "Das macht fünf Euro siebzig.",
+  "voice": "F1",
+  "sec": 2.9,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 5,70€."
+ },
+ "n-620": {
+  "key": "dc5bb3fc88fd",
+  "text": "Das macht sechs Euro zwanzig.",
+  "voice": "M1",
+  "sec": 3.04,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 6 Euro 20."
+ },
+ "n-640": {
+  "key": "c816d09c9702",
+  "text": "Das macht sechs Euro vierzig.",
+  "voice": "F2",
+  "sec": 2.5,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 6,40 Euro."
+ },
+ "n-667": {
+  "key": "d0ff60cdd3d0",
+  "text": "Das macht sechs Euro siebenundsechzig.",
+  "voice": "M2",
+  "sec": 2.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 6, euer O67."
  }
 }

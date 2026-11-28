@@ -59,6 +59,18 @@ export const CUSTOMER_VOICE: Record<string, VoiceLine> = {
   late_coins: { de: 'Ach, warten Sie, ich hab noch ein paar Cent!', ru: 'Ой, подождите, у меня есть ещё пара центов!' },
   ask_coins_ok: { de: 'Ja, Moment… hier, bitte.', ru: 'Да, минутку… вот, пожалуйста.' },
 
+  // каверзные ситуации с деньгами
+  too_little_rest: { de: 'Oh, Entschuldigung! Hier ist der Rest.', ru: 'Ой, извините! Вот остальное.' },
+  claims_exact: { de: 'Bar. Das passt genau, oder?', ru: 'Наличными. Тут ровно, да?' },
+  coin_pile: { de: 'Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.', ru: 'Наличными. Заплачу мелочью, у меня столько монет.' },
+  wants_coins: { de: 'Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.', ru: 'Наличными. И сдачу, пожалуйста, только монетами — мне нужна мелочь.' },
+  split_5: { de: 'Ich zahle fünf Euro bar und den Rest mit Karte.', ru: 'Я заплачу пять евро наличными, а остальное картой.' },
+  split_10: { de: 'Ich zahle zehn Euro bar und den Rest mit Karte.', ru: 'Я заплачу десять евро наличными, а остальное картой.' },
+  split_20: { de: 'Ich zahle zwanzig Euro bar und den Rest mit Karte.', ru: 'Я заплачу двадцать евро наличными, а остальное картой.' },
+  complaint: { de: 'Moment mal, Sie haben mir zu wenig rausgegeben!', ru: 'Минуточку, вы мне недодали сдачи!' },
+  complaint_sorry: { de: 'Ach so, stimmt. Entschuldigung!', ru: 'А, точно. Извините!' },
+  complaint_thanks: { de: 'Danke, jetzt stimmt es.', ru: 'Спасибо, теперь правильно.' },
+  exchange: { de: 'Hallo! Können Sie mir einen Fünfziger wechseln?', ru: 'Здравствуйте! Можете разменять пятьдесят евро?' },
   danke: { de: 'Danke!', ru: 'Спасибо!' },
   danke_schoen: { de: 'Danke schön!', ru: 'Большое спасибо!' },
   gerne: { de: 'Gerne.', ru: 'Пожалуйста.' },

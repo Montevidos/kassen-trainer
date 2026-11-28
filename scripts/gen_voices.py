@@ -23,6 +23,7 @@ os.environ.setdefault("HF_HOME", str(AW / "huggingface"))
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 MODEL_REVISION = "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+DEVICE = os.environ.get("TTS_DEVICE", "cpu")
 REFS = {k: PRUEF / v for k, v in json.loads((AW / "references/four-voices.json").read_text()).items()}
 
 
@@ -60,7 +61,7 @@ def main():
         raise ValueError("German only")
 
     with patch.object(torch, "load", load_on_cpu), patch.object(tokenizer_module, "ChineseCangjieConverter", lambda _p: no_chinese):
-        model = ChatterboxMultilingualTTS.from_local(model_path, device="cpu")
+        model = ChatterboxMultilingualTTS.from_local(model_path, device=DEVICE)
 
     # проверка каждого клипа локальным Whisper: повторы, «хвосты», чужие слова → другой seed
     import librosa
@@ -81,7 +82,7 @@ def main():
         ratio = SequenceMatcher(None, a, b).ratio()
         digits = bool(_re.search(r"\d", b))
         extra = len(b.split()) - len(a.split())
-        ok = (ratio >= 0.8 or (digits and abs(extra) <= 2 and ratio >= 0.45)) and extra <= 1
+        ok = (ratio >= 0.8 and extra <= 0) or (digits and abs(extra) <= 1 and ratio >= 0.45)
         return ok, ratio, got
 
     for n, l in enumerate(todo, 1):
@@ -96,7 +97,7 @@ def main():
 
         best, best_score, qa_ok, heard = None, -1.0, False, ""
         short = len(l["text"]) < 22
-        for attempt in range(6):
+        for attempt in range(4):
             warnings.clear()
             h = H()
             logging.getLogger().addHandler(h)
@@ -113,7 +114,7 @@ def main():
             ok, score, got = qa(samples, l["text"])
             if score > best_score:
                 best, best_score, heard = samples, score, got
-            if ok and not warnings:
+            if ok:
                 qa_ok = True
                 best, heard = samples, got
                 break

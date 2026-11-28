@@ -1,7 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { formatEuro, rand, seededRng } from '../engine/money'
 import { euroToGerman } from '../engine/germanNumbers'
 import { speak } from '../speech/tts'
+import { hasClip, loadVoiceManifest, playClip } from '../speech/voice'
+import { NUMBER_CLIPS } from '../data/numberClips'
+import { numberClipId } from '../data/voiceLines'
 import { Keypad } from '../components/Keypad'
 import { MicTask } from '../components/MicTask'
 import { CASHIER } from '../data/phrases'
@@ -14,9 +17,10 @@ const ROUNDS = 10
 
 function makeAmount(rng: () => number, level: number) {
   const max = level === 1 ? 2000 : level === 2 ? 9999 : 25000
-  const c = rand(rng, 1, max)
-  // чаще типичные «ловушки»: 21–99 с перестановкой цифр
-  return c
+  // по возможности — суммы с живой озвучкой
+  const voiced = NUMBER_CLIPS.filter((c) => c <= max && hasClip(numberClipId(c)))
+  if (voiced.length > 20 && rng() < 0.85) return voiced[Math.floor(rng() * voiced.length)]
+  return rand(rng, 1, max)
 }
 
 export function NumbersDrill({ onBack }: { onBack: () => void }) {
@@ -31,7 +35,13 @@ export function NumbersDrill({ onBack }: { onBack: () => void }) {
   const [startAt] = useState(Date.now())
   const [speed, setSpeed] = useState(rate)
 
-  const play = (a = amount, r = speed) => speak(`Das macht ${euroToGerman(a)}.`, { rate: r })
+  const play = (a = amount, r = speed) =>
+    hasClip(numberClipId(a)) && r >= 0.9 && r <= 1.0
+      ? playClip(numberClipId(a), `Das macht ${euroToGerman(a)}.`)
+      : speak(`Das macht ${euroToGerman(a)}.`, { rate: r })
+  useEffect(() => {
+    void loadVoiceManifest()
+  }, [])
 
   const next = () => {
     if (round >= ROUNDS) {

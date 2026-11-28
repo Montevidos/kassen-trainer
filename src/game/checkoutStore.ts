@@ -1,9 +1,10 @@
-// Логика обслуживания покупателя на кассе. Общий стор для 3D-сцены и HUD.
+// Логика кассы: пробивание, деньги и каверзные ситуации со сдачей. Общий стор для 3D-сцены и HUD.
+// Речь кассира не проверяется — суть тренажёра в счёте и в том, чтобы не растеряться.
 import { create } from 'zustand'
-import { ageOn, generateCustomer, type BasketItem, type Customer, type ForcedScenario } from '../engine/customer'
+import { ageOn, generateCustomer, type BasketItem, type Customer, type ForcedScenario, type MoneyTrick } from '../engine/customer'
 import {
-  bestChange, COINS, describePieces, DRAWER_DENOMS, formatEuro, generateCashPayment, optimalChange,
-  seededRng, sum, type CashPayment, type Rng,
+  bestChange, chance, COINS, describePieces, DRAWER_DENOMS, formatEuro, generateCashPayment, NOTES, optimalChange,
+  pick, seededRng, sum, type CashPayment, type Rng,
 } from '../engine/money'
 import { euroToGerman } from '../engine/germanNumbers'
 import { TUETE, type Product } from '../data/products'
@@ -14,14 +15,11 @@ import type { RegLine } from '../components/Register'
 import { sfx } from '../speech/sfx'
 
 export type Step =
-  | 'arrive' | 'greet' | 'payback' | 'paybackReply' | 'scan' | 'wo' | 'faster'
-  | 'ageAsk' | 'ageDecide' | 'ageRefuse' | 'storno' | 'stornoSay'
-  | 'total' | 'payMethod' | 'forgot' | 'cashbackAsk' | 'cashbackEnter'
-  | 'card' | 'terminal' | 'declined' | 'cashbackGive'
-  | 'cash' | 'change' | 'askCoins' | 'askCoinsSay' | 'changeSay' | 'passt'
-  | 'bon' | 'bonReply' | 'bye' | 'leave' | 'summary'
+  | 'arrive' | 'paybackReply' | 'scan' | 'ageDecide' | 'storno'
+  | 'cashbackEnter' | 'terminal' | 'splitCard' | 'cashbackGive'
+  | 'cash' | 'change' | 'askCoins' | 'complaint' | 'exchange'
+  | 'bye' | 'summary'
 
-export type TaskResult = 'ok' | 'close' | 'fail'
 export type CamView = 'counter' | 'drawer' | 'customer'
 export type Hand = null | 'payback' | 'phone' | 'id' | 'card' | 'money' | 'coins'
 
@@ -35,10 +33,17 @@ export interface CustomerResult {
   seconds: number
 }
 
+interface Trick {
+  kind: MoneyTrick | null
+  rest: number[] // что покупатель доложит, если дал мало
+  restGiven: boolean
+  splitCash: number // часть наличными при «остальное картой»
+}
+
 const PFANDBON = (cents: number): Product => ({ id: 'pfandbon', emoji: '🧾', de: 'Pfandbon', ru: 'Чек за тару', price: -cents, cat: 'sonst' })
+const NO_TRICK: Trick = { kind: null, rest: [], restGiven: false, splitCash: 0 }
 
 interface State {
-  // смена
   level: 1 | 2 | 3
   forced?: ForcedScenario
   total: number
@@ -46,7 +51,6 @@ interface State {
   results: CustomerResult[]
   rng: Rng
   token: number
-  // покупатель
   customer: Customer | null
   phase: 'away' | 'walking' | 'here' | 'leaving'
   step: Step
@@ -54,7 +58,6 @@ interface State {
   saidSeq: number
   hand: Hand
   cam: CamView
-  // касса
   lines: RegLine[]
   belt: BasketItem[]
   bagged: BasketItem[]
@@ -69,15 +72,19 @@ interface State {
   feedback: { kind: 'ok' | 'close' | 'fail' | 'info'; text: string } | null
   cashback: number
   payment: CashPayment | null
+  trick: Trick
   counter: number[]
+  tendered: number // сколько уже введено как «BAR»
   entered: number | null
   noteChecked: boolean
   changeOk: boolean
   lateNotice: boolean
   terminalMsg: string
+  terminalAmount: number
   emptyDenoms: number[]
   askCents: number
   tray: number[]
+  lastGiven: number[]
   drawerOpen: boolean
   startedAt: number
   score: { points: number; max: number; mistakes: CustomerResult['mistakes']; cashDiff: number; changeAttempted: boolean }
@@ -86,7 +93,6 @@ interface State {
 interface Actions {
   startShift: (opts: { forced?: ForcedScenario; count?: number }) => void
   nextCustomer: () => void
-  taskDone: (r: TaskResult) => void
   scanItem: (uid: string) => void
   enterPlu: (code: number) => void
   cancelPlu: () => void
@@ -99,6 +105,7 @@ interface Actions {
   enterCashback: (v: number) => void
   checkNote: () => void
   enterGiven: (v: number) => void
+  enterSplitCard: (v: number) => void
   takeFromDrawer: (d: number) => void
   returnFromTray: (i: number) => void
   clearTray: () => void
@@ -106,11 +113,25 @@ interface Actions {
   openAskCoins: () => void
   backToDrawer: () => void
   askCoins: (v: number) => void
-  handBon: (give: boolean) => void
+  complaintDecide: (customerRight: boolean) => void
   setCam: (c: CamView) => void
   available: () => number[]
   amountDue: () => number
   counterSum: () => number
+}
+
+/** Случайная горсть монет на нужную сумму (как высыпают из кошелька). */
+function coinHandful(cents: number, rng: Rng): number[] {
+  const out: number[] = []
+  let rest = cents
+  while (rest > 0) {
+    const options = COINS.filter((c) => c <= rest && c <= 200)
+    const big = options.filter((c) => c >= 10)
+    const c = big.length && rest > 30 ? pick(rng, big) : options[0]
+    out.push(c)
+    rest -= c
+  }
+  return out
 }
 
 export const useCheckout = create<State & Actions>((set, get) => {
@@ -138,15 +159,15 @@ export const useCheckout = create<State & Actions>((set, get) => {
     addMistake(kind)
     get().score.mistakes.push({ kind, text: text ?? MISTAKE_RU[kind] })
   }
-  const award = (r: TaskResult | boolean, pts = 10) => {
+  const award = (ok: boolean, pts = 10) => {
     const sc = get().score
     sc.max += pts
-    if (r === true || r === 'ok') sc.points += pts
-    else if (r === 'close') sc.points += Math.round(pts / 2)
+    if (ok) sc.points += pts
   }
   const total = () => get().lines.filter((l) => !l.voided).reduce((a, l) => a + l.price, 0)
   const markEvent = (k: string) => set((s) => ({ events: [...s.events, k] }))
   const hasEvent = (k: string) => get().events.includes(k)
+  const isForced = (k: ForcedScenario) => get().forced === k
 
   const addLinesFor = (it: BasketItem, units: number, note?: string) => {
     const pr = it.product
@@ -157,43 +178,45 @@ export const useCheckout = create<State & Actions>((set, get) => {
       kind: pr.id === 'pfandbon' ? 'pfandbon' : 'item', itemUid: it.uid, note,
     }]
     if (pr.pfand) newLines.push({ id: `${it.uid}-pf-${stamp}`, label: `Pfand ${formatEuro(pr.pfand, false)}`, qty: units, price: pr.pfand * units, kind: 'pfand', itemUid: it.uid })
-    // анимация: товар едет к сканеру, бип, в зону упаковки
     set({ scanningUid: it.uid })
     later(() => {
       sfx.beep()
       set((s) => {
         const rest = s.belt.flatMap((r) => (r.uid !== it.uid ? [r] : r.qty - units > 0 ? [{ ...r, qty: r.qty - units }] : []))
-        const prevBag = s.bagged.find((b) => b.uid === it.uid)
-        const bagged = prevBag ? s.bagged.map((b) => (b.uid === it.uid ? { ...b, qty: b.qty + units } : b)) : [...s.bagged, { ...it, qty: units }]
+        const prev = s.bagged.find((b) => b.uid === it.uid)
+        const bagged = prev ? s.bagged.map((b) => (b.uid === it.uid ? { ...b, qty: b.qty + units } : b)) : [...s.bagged, { ...it, qty: units }]
         return { lines: [...s.lines, ...newLines], belt: rest, bagged, scanningUid: null, mult: 1 }
       })
-      checkScanEvents()
+      checkStorno()
     }, 380)
   }
 
-  const checkScanEvents = () => {
+  const checkStorno = () => {
     const s = get()
     const c = s.customer
-    if (!c || s.step !== 'scan') return
+    if (!c || s.step !== 'scan' || !c.stornoUid || s.stornoDone || hasEvent('storno')) return
     const n = s.lines.filter((l) => l.kind === 'item' && !l.voided).length
-    if (c.event === 'wo' && n >= 1 && !hasEvent('wo')) {
-      markEvent('wo')
-      later(() => go('wo', c.askItem!.voice), 500)
-    } else if (c.event === 'faster' && n >= Math.ceil(c.items.length / 2) && !hasEvent('faster')) {
-      markEvent('faster')
-      later(() => go('faster', 'faster'), 400)
-    } else if (c.stornoUid && !s.stornoDone && !hasEvent('storno')) {
-      const scanned = s.lines.some((l) => l.itemUid === c.stornoUid && !l.voided)
-      if (scanned && (n >= 3 || s.belt.length === 0)) {
-        markEvent('storno')
-        later(() => go('storno', 'storno'), 500)
-      }
+    const scanned = s.lines.some((l) => l.itemUid === c.stornoUid && !l.voided)
+    if (scanned && (n >= 3 || s.belt.length === 0)) {
+      markEvent('storno')
+      later(() => go('storno', 'storno'), 500)
     }
   }
 
   const scanIntro = () => {
     const c = get().customer!
     return c.pfandbon && c.wantsTuete ? 'intro_pfand_tuete' : c.pfandbon ? 'intro_pfand' : c.wantsTuete ? 'intro_tuete' : 'intro_all'
+  }
+
+  /** Какую каверзу устроит покупатель при оплате наличными. */
+  const pickCashTrick = (): MoneyTrick | null => {
+    const s = get()
+    const f = s.forced
+    if (f === 'tooLittle' || f === 'claimsExact' || f === 'coinPile' || f === 'wantsCoins' || f === 'complaint') return f
+    if (f) return null
+    const p = s.level === 1 ? 0.12 : s.level === 2 ? 0.35 : 0.55
+    if (!chance(s.rng, p)) return null
+    return pick(s.rng, s.level === 1 ? (['tooLittle', 'coinPile'] as const) : (['tooLittle', 'claimsExact', 'coinPile', 'wantsCoins', 'complaint'] as const))
   }
 
   const startCash = () => {
@@ -205,6 +228,57 @@ export const useCheckout = create<State & Actions>((set, get) => {
       const want = s.forced === 'bigNote' ? 'bigNote' : 'roundCoins'
       for (let i = 0; i < 60 && (pay.style !== want || (s.forced === 'coins' && !pay.lateCoins.length)); i++) pay = generateCashPayment(due, s.rng, 3)
     }
+    let trick: Trick = { ...NO_TRICK, kind: c.shortCoins || s.forced === 'bigNote' || s.forced === 'coins' ? null : pickCashTrick() }
+    let line = pay.style === 'exact' ? 'cash_exact' : pay.style === 'roundCoins' ? 'cash_round' : pay.style === 'noteAndCoins' ? 'cash_fiver'
+      : pay.style === 'bigNote' ? (pay.pieces[0] === 20000 ? 'cash_big_200' : pay.pieces[0] === 10000 ? 'cash_big_100' : 'cash_big_50') : 'pay_bar'
+
+    switch (trick.kind) {
+      case 'tooLittle': {
+        // дал меньше, чем нужно — потом доложит
+        let partial = due >= 500 ? optimalChange(Math.floor(due / 500) * 500, NOTES) : optimalChange(Math.floor(due / 100) * 100, COINS)
+        if (sum(partial) === due) partial = partial.slice(0, -1)
+        if (!partial.length || sum(partial) >= due) { trick = { ...NO_TRICK }; break }
+        pay = { style: 'nextNote', pieces: partial, lateCoins: [] }
+        trick.rest = generateCashPayment(due - sum(partial), s.rng, 1).pieces
+        line = 'pay_bar'
+        break
+      }
+      case 'claimsExact': {
+        // «passt genau» — а одной монеты не хватает
+        const exact = optimalChange(due, [...NOTES, ...COINS])
+        const i = exact.findIndex((d) => d <= 50 && d > 1)
+        if (i < 0) { trick = { ...NO_TRICK }; break }
+        const smaller = COINS.find((d) => d < exact[i])!
+        const pieces = [...exact]
+        pieces[i] = smaller
+        pay = { style: 'exact', pieces, lateCoins: [] }
+        trick.rest = optimalChange(due - sum(pieces), COINS)
+        line = 'claims_exact'
+        break
+      }
+      case 'coinPile': {
+        if (due > 2500) { trick = { ...NO_TRICK }; break }
+        const totalGiven = Math.ceil(due / 10) * 10
+        pay = { style: 'exact', pieces: coinHandful(totalGiven, s.rng), lateCoins: [] }
+        line = 'coin_pile'
+        break
+      }
+      case 'wantsCoins': {
+        for (let i = 0; i < 40 && !(sum(pay.pieces) - due > 0 && sum(pay.pieces) - due < 1000 && !pay.lateCoins.length); i++) pay = generateCashPayment(due, s.rng, 1)
+        if (sum(pay.pieces) - due <= 0 || sum(pay.pieces) - due >= 1000 || pay.lateCoins.length) {
+          pay = { style: 'nextNote', pieces: optimalChange(Math.ceil((due + 1) / 500) * 500, NOTES), lateCoins: [] }
+        }
+        line = 'wants_coins'
+        break
+      }
+      case 'complaint': {
+        for (let i = 0; i < 40 && (sum(pay.pieces) - due <= 0 || pay.lateCoins.length); i++) pay = generateCashPayment(due, s.rng, 1)
+        if (sum(pay.pieces) - due <= 0 || pay.lateCoins.length) pay = { style: 'nextNote', pieces: optimalChange(Math.ceil((due + 1) / 500) * 500, NOTES), lateCoins: [] }
+        line = 'pay_bar'
+        break
+      }
+    }
+
     let empty: number[] = []
     if (c.shortCoins) {
       const shortFor = (pieces: number[]) => {
@@ -225,17 +299,14 @@ export const useCheckout = create<State & Actions>((set, get) => {
       }
       empty = pay.lateCoins.length ? [] : shortFor(pay.pieces)
     }
-    const big = pay.pieces.find((d) => d >= 5000 && pay.style === 'bigNote')
-    const line = pay.style === 'exact' ? 'cash_exact' : pay.style === 'roundCoins' ? 'cash_round' : pay.style === 'noteAndCoins' ? 'cash_fiver'
-      : pay.style === 'bigNote' ? (big === 20000 ? 'cash_big_200' : big === 10000 ? 'cash_big_100' : 'cash_big_50') : 'pay_bar'
-    set({ payment: pay, counter: [], entered: null, noteChecked: false, emptyDenoms: empty, hand: 'money', lateNotice: false })
+
+    set({ payment: pay, trick, counter: [], tendered: 0, entered: null, noteChecked: false, emptyDenoms: empty, hand: 'money', lateNotice: false })
     go('cash', line)
-    // деньги ложатся на стол
     later(() => set({ counter: pay.pieces, hand: null }), 900)
     if (pay.lateCoins.length) {
       later(() => {
         const st = get()
-        if (st.step === 'cash' && st.counter.length === pay.pieces.length) {
+        if (st.step === 'cash' && st.counter.length === pay.pieces.length && st.tendered === 0) {
           set((x) => ({ counter: [...x.counter, ...pay.lateCoins] }))
           say('late_coins')
         }
@@ -243,17 +314,47 @@ export const useCheckout = create<State & Actions>((set, get) => {
     }
   }
 
-  const runTerminal = () => {
+  const startPayment = () => {
+    const s = get()
+    const c = s.customer!
+    const due = total()
+    if (c.pay === 'card') {
+      if (c.event === 'forgot' && !hasEvent('forgot')) {
+        markEvent('forgot')
+        say('forgot')
+        return later(() => { say('forgot_phone'); later(() => runTerminal(due), 1200) }, 2200)
+      }
+      const wantSplit = isForced('split') || (!s.forced && s.level >= 2 && chance(s.rng, 0.18))
+      const splitCash = due > 3000 ? 2000 : due > 1500 ? 1000 : due > 700 ? 500 : 0
+      if (wantSplit && splitCash) {
+        set({ trick: { ...NO_TRICK, kind: 'split', splitCash }, counter: [], tendered: 0, entered: null, hand: 'money', payment: null, emptyDenoms: [] })
+        go('cash', splitCash === 2000 ? 'split_20' : splitCash === 1000 ? 'split_10' : 'split_5')
+        later(() => set({ counter: [splitCash], hand: null }), 900)
+        return
+      }
+      if (c.cashback) return go('cashbackEnter', c.cashback >= 10000 ? 'cashback_100' : c.cashback >= 5000 ? 'cashback_50' : 'cashback_20')
+      say('pay_card')
+      return later(() => runTerminal(due), 900)
+    }
+    startCash()
+  }
+
+  const runTerminal = (amount: number) => {
     const c = get().customer!
-    set({ hand: c.payback === 'app' ? 'phone' : 'card', terminalMsg: 'Bitte Karte vorhalten…' })
+    set({ hand: c.payback === 'app' ? 'phone' : 'card', terminalMsg: 'Bitte Karte vorhalten…', terminalAmount: amount })
     go('terminal', c.payback === 'app' ? 'pay_phone' : 'so_bitte')
-    later(() => set({ terminalMsg: 'Verbindung wird aufgebaut…' }), 1100)
+    later(() => set({ terminalMsg: 'Verbindung wird aufgebaut…' }), 1000)
     later(() => {
-      if (c.cardDeclined && !hasEvent('declined')) {
+      const split = get().trick.kind === 'split'
+      if (c.cardDeclined && !split && !hasEvent('declined')) {
         markEvent('declined')
         sfx.error()
         set({ terminalMsg: '❌ Zahlung abgelehnt', hand: null })
-        later(() => go('declined', 'declined_what'), 1000)
+        later(() => {
+          if (get().cashback) set((x) => ({ lines: x.lines.filter((l) => l.kind !== 'cashback'), cashback: 0 }))
+          say('declined_cash')
+          later(startCash, 1600)
+        }, 1200)
       } else {
         sfx.ok()
         set({ terminalMsg: '✅ Zahlung erfolgt', hand: null })
@@ -262,17 +363,23 @@ export const useCheckout = create<State & Actions>((set, get) => {
             set({ drawerOpen: true, cam: 'drawer', tray: [] })
             sfx.drawer()
             go('cashbackGive', 'cashback_give')
-          } else go('bon', 'danke')
+          } else bye()
         }, 1000)
       }
-    }, 2600)
+    }, 2400)
+  }
+
+  const bye = (line = 'bye') => {
+    set({ step: 'bye', hand: null, cam: 'counter', drawerOpen: false, tray: [] })
+    later(() => say(line), 400)
+    later(finishCustomer, 2400)
   }
 
   const finishCustomer = () => {
     const s = get()
     const r: CustomerResult = { points: s.score.points, maxPoints: s.score.max, mistakes: s.score.mistakes, cashDiff: s.score.cashDiff, seconds: Math.round((Date.now() - s.startedAt) / 1000) }
     const results = [...s.results, r]
-    set({ results, phase: 'leaving', step: 'leave', hand: null, cam: 'counter', drawerOpen: false })
+    set({ results, phase: 'leaving', hand: null, cam: 'counter', drawerOpen: false })
     later(() => {
       if (results.length >= get().total) {
         if (!get().forced) {
@@ -292,13 +399,21 @@ export const useCheckout = create<State & Actions>((set, get) => {
     }, 1600)
   }
 
+  const startExchange = () => {
+    say('exchange')
+    later(() => {
+      sfx.drawer()
+      set({ counter: [5000], drawerOpen: true, cam: 'drawer', tray: [], step: 'exchange', warn: null, feedback: null })
+    }, 1600)
+  }
+
   return {
     level: 1, total: 4, idx: 0, results: [], rng: seededRng(1), token: 0,
     customer: null, phase: 'away', step: 'arrive', said: null, saidSeq: 0, hand: null, cam: 'counter',
     lines: [], belt: [], bagged: [], scanningUid: null, mult: 1, pluFor: null, pendingAge: null, ageState: 'unchecked',
-    stornoDone: false, events: [], warn: null, feedback: null, cashback: 0, payment: null, counter: [], entered: null,
-    noteChecked: false, changeOk: false, lateNotice: false, terminalMsg: '', emptyDenoms: [], askCents: 0, tray: [],
-    drawerOpen: false, startedAt: Date.now(),
+    stornoDone: false, events: [], warn: null, feedback: null, cashback: 0, payment: null, trick: NO_TRICK, counter: [],
+    tendered: 0, entered: null, noteChecked: false, changeOk: false, lateNotice: false, terminalMsg: '', terminalAmount: 0,
+    emptyDenoms: [], askCents: 0, tray: [], lastGiven: [], drawerOpen: false, startedAt: Date.now(),
     score: { points: 0, max: 0, mistakes: [], cashDiff: 0, changeAttempted: false },
 
     available: () => DRAWER_DENOMS.filter((d) => !get().emptyDenoms.includes(d)),
@@ -316,99 +431,33 @@ export const useCheckout = create<State & Actions>((set, get) => {
       const s = get()
       const lvl = s.forced === 'ageMinor' || s.forced === 'age' ? (Math.max(2, s.level) as 2 | 3) : s.level
       const c = generateCustomer(s.idx + 1, lvl, s.rng, s.forced)
+      if (s.forced === 'exchange') {
+        c.items = []
+        c.pfandbon = 0
+        c.payback = null
+      }
       const belt = [...c.items]
       if (c.pfandbon) belt.push({ uid: 'pfandbon', product: PFANDBON(c.pfandbon), qty: 1 })
       set({
         token: s.token + 1, customer: c, phase: 'walking', step: 'arrive', said: null, hand: null, cam: 'counter',
         lines: [], belt, bagged: [], scanningUid: null, mult: 1, pluFor: null, pendingAge: null, ageState: 'unchecked',
-        stornoDone: false, events: [], warn: null, feedback: null, cashback: 0, payment: null, counter: [], entered: null,
-        noteChecked: false, changeOk: false, lateNotice: false, terminalMsg: '', emptyDenoms: [], askCents: 0, tray: [],
-        drawerOpen: false, startedAt: Date.now(), score: { points: 0, max: 0, mistakes: [], cashDiff: 0, changeAttempted: false },
+        stornoDone: false, events: [], warn: null, feedback: null, cashback: 0, payment: null, trick: NO_TRICK, counter: [],
+        tendered: 0, entered: null, noteChecked: false, changeOk: false, lateNotice: false, terminalMsg: '', terminalAmount: 0,
+        emptyDenoms: [], askCents: 0, tray: [], lastGiven: [], drawerOpen: false, startedAt: Date.now(),
+        score: { points: 0, max: 0, mistakes: [], cashDiff: 0, changeAttempted: false },
       })
       later(() => {
         set({ phase: 'here' })
-        go('greet', c.persona.greeting)
+        say(c.persona.greeting)
+        later(() => {
+          if (s.forced === 'exchange') return startExchange()
+          if (c.payback) {
+            set({ hand: c.payback === 'app' ? 'phone' : 'payback' })
+            return go('paybackReply', c.payback === 'card' ? 'payback_card' : 'payback_app')
+          }
+          go('scan', scanIntro())
+        }, 1400)
       }, 2200)
-    },
-
-    taskDone: (r) => {
-      const s = get()
-      const c = s.customer
-      if (!c) return
-      award(r)
-      switch (s.step) {
-        case 'greet': return go('payback')
-        case 'payback': {
-          set({ hand: c.payback ? (c.payback === 'app' ? 'phone' : 'payback') : null })
-          go('paybackReply', c.payback === 'card' ? 'payback_card' : c.payback === 'app' ? 'payback_app' : 'payback_no')
-          if (!c.payback) later(() => go('scan', scanIntro()), 1800)
-          return
-        }
-        case 'wo': return go('scan', 'wo_danke')
-        case 'faster': return go('scan', 'na_gut')
-        case 'ageAsk': {
-          set({ hand: 'id', cam: 'customer' })
-          return go('ageDecide', 'age_show')
-        }
-        case 'ageRefuse': {
-          set((x) => ({
-            belt: x.belt.filter((b) => !b.product.age),
-            lines: x.lines.map((l) => (c.items.find((i) => i.uid === l.itemUid)?.product.age ? { ...l, voided: true } : l)),
-            pendingAge: null,
-          }))
-          return go('scan', 'na_gut')
-        }
-        case 'stornoSay': {
-          set({ hand: null })
-          later(() => {
-            sfx.beep()
-            set((x) => ({ lines: x.lines.map((l) => (l.itemUid === c.stornoUid ? { ...l, voided: true } : l)), stornoDone: true,
-              bagged: x.bagged.filter((b) => b.uid !== c.stornoUid) }))
-            sayColleague('storno_done')
-            set({ step: 'scan' })
-          }, 600)
-          return
-        }
-        case 'total': return go('payMethod')
-        case 'payMethod': {
-          if (c.event === 'forgot' && !hasEvent('forgot')) {
-            markEvent('forgot')
-            return go('forgot', 'forgot')
-          }
-          if (c.pay === 'card') {
-            if (c.cashback) return go('cashbackAsk', c.cashback >= 10000 ? 'cashback_100' : c.cashback >= 5000 ? 'cashback_50' : 'cashback_20')
-            return go('card', 'pay_card')
-          }
-          return startCash()
-        }
-        case 'forgot': return go('card', 'forgot_phone')
-        case 'cashbackAsk': return go('cashbackEnter')
-        case 'card': return runTerminal()
-        case 'declined': {
-          if (s.cashback) set((x) => ({ lines: x.lines.filter((l) => l.kind !== 'cashback'), cashback: 0 }))
-          say('declined_cash')
-          return later(startCash, 1600)
-        }
-        case 'askCoinsSay': {
-          const coins = optimalChange(s.askCents, COINS)
-          sfx.coin()
-          set((x) => ({ counter: [...x.counter, ...coins], entered: sum(x.counter) + s.askCents, cam: 'drawer', drawerOpen: true }))
-          return go('change', 'ask_coins_ok')
-        }
-        case 'changeSay': {
-          set({ cam: 'counter', drawerOpen: false })
-          return go('bon', 'danke')
-        }
-        case 'passt': {
-          set({ drawerOpen: false })
-          return go('bon', 'gerne')
-        }
-        case 'bon': return go('bonReply', c.wantsBon ? 'bon_yes' : 'bon_no')
-        case 'bye': {
-          say('bye')
-          return later(finishCustomer, 1800)
-        }
-      }
     },
 
     scanPayback: () => {
@@ -425,8 +474,8 @@ export const useCheckout = create<State & Actions>((set, get) => {
       if (!it) return
       const young = s.customer?.birth ? ageOn(s.customer.birth) < 26 : false
       if (it.product.age && young && s.ageState === 'unchecked') {
-        set({ pendingAge: it })
-        return go('ageAsk')
+        set({ pendingAge: it, hand: 'id', cam: 'customer' })
+        return go('ageDecide', 'age_show')
       }
       if (it.product.plu) return set({ pluFor: it, warn: null })
       addLinesFor(it, Math.min(s.mult, it.qty))
@@ -466,12 +515,10 @@ export const useCheckout = create<State & Actions>((set, get) => {
         }
         return set({ warn: 'Покупатель просил пакет («eine Tüte») — пробей его кнопкой 🛍️.' })
       }
-      if (total() <= 0) {
-        // покупать нечего (всё отменено) — просто прощаемся
-        set({ feedback: { kind: 'info', text: 'Покупать нечего — покупатель уходит без покупок.' } })
-        return go('bye', 'na_gut')
-      }
-      go('total', 'was_macht')
+      if (total() <= 0) return bye('na_gut')
+      say('was_macht')
+      set({ step: 'cash', warn: null, payment: null, counter: [] })
+      later(startPayment, 1200)
     },
 
     ageDecide: (allow) => {
@@ -491,8 +538,12 @@ export const useCheckout = create<State & Actions>((set, get) => {
           go('scan', 'danke')
           addLinesFor(it, Math.min(get().mult, it.qty))
         } else {
-          set({ ageState: 'refused' })
-          go('ageRefuse', 'age_refused')
+          set((x) => ({
+            ageState: 'refused', pendingAge: null,
+            belt: x.belt.filter((b) => !b.product.age),
+            lines: x.lines.map((l) => (c.items.find((i) => i.uid === l.itemUid)?.product.age ? { ...l, voided: true } : l)),
+          }))
+          go('scan', 'age_refused')
         }
       }, 1800)
     },
@@ -502,7 +553,16 @@ export const useCheckout = create<State & Actions>((set, get) => {
       const l = s.lines.find((x) => x.id === lineId)
       if (!l) return
       if (l.itemUid === s.customer!.stornoUid) {
-        set({ step: 'stornoSay', warn: null })
+        award(true, 10)
+        set({ warn: null, feedback: { kind: 'info', text: 'Коллега идёт со своим ключом для сторно…' } })
+        later(() => {
+          sfx.beep()
+          set((x) => ({
+            lines: x.lines.map((y) => (y.itemUid === s.customer!.stornoUid ? { ...y, voided: true } : y)), stornoDone: true,
+            bagged: x.bagged.filter((b) => b.uid !== s.customer!.stornoUid), step: 'scan', feedback: null,
+          }))
+          sayColleague('storno_done')
+        }, 1200)
       } else {
         sfx.error()
         mistake('storno', `Выбрала для сторно не ту позицию: «${l.label}»`)
@@ -517,9 +577,11 @@ export const useCheckout = create<State & Actions>((set, get) => {
         mistake('numbersHear', `Выдача наличных: ввела ${formatEuro(v)}, а нужно ${formatEuro(c.cashback)}`)
         return set({ warn: `Нет, покупатель сказал «${euroToGerman(c.cashback)}» = ${formatEuro(c.cashback)}.` })
       }
+      award(true, 10)
       sfx.beep()
       set((x) => ({ cashback: v, lines: [...x.lines, { id: 'cb', label: 'Bargeldauszahlung', qty: 1, price: v, kind: 'cashback' }] }))
-      go('card', 'danke')
+      say('danke')
+      later(() => runTerminal(total()), 800)
     },
 
     checkNote: () => {
@@ -529,23 +591,42 @@ export const useCheckout = create<State & Actions>((set, get) => {
 
     enterGiven: (v) => {
       const s = get()
+      const due = total()
       const counterSum = sum(s.counter)
-      const bigNote = s.counter.some((d) => d >= 10000)
-      if (!s.counter.length) return set({ warn: 'Подожди, покупатель ещё не положил деньги.' })
-      if (bigNote && !s.noteChecked && s.level >= 2) {
+      const fresh = counterSum - s.tendered
+      if (!s.counter.length || fresh <= 0) return set({ warn: 'Подожди, покупатель ещё не положил деньги.' })
+      if (s.counter.some((d) => d >= 10000) && !s.noteChecked && s.level >= 2) {
         mistake('falsche', 'Не проверила крупную купюру (100 € и больше нужно проверять)')
         sfx.error()
         return set({ warn: 'Крупную купюру нужно сначала проверить (кнопка 🔍).' })
       }
-      if (v !== counterSum) {
+      if (v !== fresh) {
         sfx.error()
-        mistake('entry', `Ввела ${formatEuro(v)}, а покупатель дал ${formatEuro(counterSum)}`)
         award(false, 5)
-        return set({ warn: `Покупатель дал ${formatEuro(counterSum)} — посмотри на деньги на столе и введи ещё раз.` })
+        mistake('entry', `Ввела ${formatEuro(v)}, а на столе ${formatEuro(fresh)}${s.tendered ? ' (новые деньги)' : ''}`)
+        return set({ warn: `Посчитай ещё раз деньги на столе${s.tendered ? ', которые покупатель доложил' : ''}: там ${s.level === 1 ? formatEuro(fresh) : 'другая сумма'}.` })
       }
       award(true, 5)
+      sfx.key()
+      const tendered = s.tendered + v
+      set({ tendered, entered: tendered, warn: null })
+
+      if (tendered < due) {
+        if (s.trick.kind === 'split') {
+          set({ step: 'splitCard', feedback: { kind: 'info', text: `Наличными ${formatEuro(tendered)}. Остаток пойдёт на карту.` } })
+          return
+        }
+        set({ feedback: { kind: 'info', text: `Касса: Restbetrag ${formatEuro(due - tendered)} — денег не хватает!` } })
+        if (s.trick.rest.length && !s.trick.restGiven) {
+          later(() => {
+            set((x) => ({ counter: [...x.counter, ...x.trick.rest], trick: { ...x.trick, restGiven: true } }))
+            say('too_little_rest')
+          }, 1500)
+        }
+        return
+      }
       sfx.drawer()
-      set({ entered: v, drawerOpen: true })
+      set({ drawerOpen: true, feedback: null })
       const pay = s.payment
       if (pay?.lateCoins.length && s.counter.length === pay.pieces.length) {
         later(() => {
@@ -553,9 +634,24 @@ export const useCheckout = create<State & Actions>((set, get) => {
           say('late_coins')
         }, 800)
       }
-      if (v === total() && !pay?.lateCoins.length) return go('passt')
-      set({ cam: 'drawer', tray: [] })
-      go('change')
+      if (tendered === due && !pay?.lateCoins.length) {
+        award(true, 10)
+        return bye('danke')
+      }
+      set({ cam: 'drawer', tray: [], step: 'change' })
+    },
+
+    enterSplitCard: (v) => {
+      const s = get()
+      const rest = total() - s.tendered
+      if (v !== rest) {
+        sfx.error()
+        award(false, 10)
+        mistake('entry', `На карту ввела ${formatEuro(v)}, а остаток ${formatEuro(rest)}`)
+        return set({ warn: `Остаток: ${formatEuro(total())} − ${formatEuro(s.tendered)} наличными. Посчитай ещё раз.` })
+      }
+      award(true, 10)
+      runTerminal(rest)
     },
 
     takeFromDrawer: (d) => {
@@ -570,12 +666,26 @@ export const useCheckout = create<State & Actions>((set, get) => {
     giveTray: () => {
       const s = get()
       const given = sum(s.tray)
+      if (s.step === 'exchange') {
+        if (given === 5000 && !s.tray.includes(5000)) {
+          sfx.ok()
+          award(true, 20)
+          set({ feedback: { kind: 'ok', text: `Размен верный: ${describePieces(s.tray)}` }, tray: [] })
+          return later(() => bye('danke_schoen'), 900)
+        }
+        sfx.error()
+        if (!hasEvent('exchangeWrong')) {
+          markEvent('exchangeWrong')
+          award(false, 20)
+          mistake('wish', `Размен 50 €: дала ${formatEuro(given)}${s.tray.includes(5000) ? ' (и вернула ту же купюру 50 €)' : ''}`)
+        }
+        return set({ feedback: { kind: 'fail', text: s.tray.includes(5000) ? 'Это та же пятидесятка — нужно помельче (20, 10, 5…).' : `В руке ${formatEuro(given)}, а нужно ровно 50,00 €.` } })
+      }
       if (s.step === 'cashbackGive') {
         if (given === s.cashback) {
           sfx.ok()
           award(true, 10)
-          set({ drawerOpen: false, cam: 'counter', tray: [] })
-          return go('bon', 'danke_schoen')
+          return bye('danke_schoen')
         }
         sfx.error()
         if (!s.score.changeAttempted) {
@@ -586,18 +696,32 @@ export const useCheckout = create<State & Actions>((set, get) => {
         return set({ feedback: { kind: 'fail', text: `Покупатель снимает ${formatEuro(s.cashback)}, а у тебя в руке ${formatEuro(given)}.` } })
       }
       const expected = sum(s.counter) - total()
+      if (s.trick.kind === 'wantsCoins' && s.tray.some((d) => d >= 500)) {
+        sfx.error()
+        if (!hasEvent('wishCoins')) {
+          markEvent('wishCoins')
+          mistake('wish', 'Покупатель просил сдачу только монетами')
+        }
+        return set({ feedback: { kind: 'fail', text: 'Покупатель просил сдачу только монетами («nur in Münzen») — без купюр.' } })
+      }
       if (given === expected) {
         sfx.ok()
-        const opt = bestChange(expected, get().available()) ?? optimalChange(expected)
+        const denoms = s.trick.kind === 'wantsCoins' ? get().available().filter((d) => d < 500) : get().available()
+        const opt = bestChange(expected, denoms) ?? optimalChange(expected)
         if (!s.score.changeAttempted) award(true, 20)
         s.score.changeAttempted = true
         const tooMany = s.tray.length > opt.length
         if (tooMany && s.level >= 2) mistake('notOptimal', `Сдача ${formatEuro(expected)}: дала ${s.tray.length} шт., можно ${opt.length} (${describePieces(opt)})`)
         set({
-          changeOk: true, tray: [],
+          changeOk: true, lastGiven: s.tray, tray: [],
           feedback: tooMany ? { kind: 'close', text: `Сумма верная! Удобнее так: ${describePieces(opt)}.` } : { kind: 'ok', text: `Верно: ${formatEuro(expected)}` },
         })
-        later(() => set({ cam: 'counter', drawerOpen: false, step: 'changeSay', feedback: null }), 1300)
+        const complain = s.trick.kind === 'complaint' || (!s.forced && s.level >= 2 && chance(s.rng, 0.1))
+        later(() => {
+          set({ cam: 'counter', drawerOpen: false })
+          if (complain) go('complaint', 'complaint')
+          else bye()
+        }, 1300)
         return
       }
       sfx.error()
@@ -625,12 +749,27 @@ export const useCheckout = create<State & Actions>((set, get) => {
         sfx.error()
         return set({ warn: `С ${v} ct сдача будет ${formatEuro(ch + v)} — её тоже не собрать без ${s.emptyDenoms.map((d) => `${d} ct`).join('/')}. Подумай ещё.` })
       }
-      set({ askCents: v, step: 'askCoinsSay', warn: null })
+      award(true, 10)
+      set({ askCents: v, warn: null, step: 'change', cam: 'drawer', drawerOpen: true, feedback: { kind: 'info', text: `Ты попросила ${v} ct. Сдача теперь ${formatEuro(ch + v)}.` } })
+      say('ask_coins_ok')
+      later(() => {
+        sfx.coin()
+        set((x) => ({ counter: [...x.counter, ...optimalChange(v, COINS)], tendered: x.tendered + v, entered: x.tendered + v }))
+      }, 900)
     },
 
-    handBon: (give) => {
-      if (give) sfx.beep()
-      go('bye')
+    complaintDecide: (customerRight) => {
+      // жалоба всегда после ВЕРНОЙ сдачи: покупатель ошибается
+      const s = get()
+      if (customerRight) {
+        award(false, 15)
+        mistake('complaint', `Сдача ${formatEuro(sum(s.lastGiven))} была верной — доплачивать не нужно (касса бы не сошлась)`)
+        set({ feedback: { kind: 'fail', text: `Нет! Ты отдала ${describePieces(s.lastGiven)} = ${formatEuro(sum(s.lastGiven))}, а нужно было ${formatEuro(sum(s.counter))} − ${formatEuro(total())} = ${formatEuro(sum(s.counter) - total())}. Сдача была верной.` } })
+      } else {
+        award(true, 15)
+        set({ feedback: { kind: 'ok', text: 'Правильно: ты спокойно пересчитала — сдача верная.' } })
+      }
+      later(() => bye('complaint_sorry'), 2200)
     },
 
     setCam: (cam) => set({ cam }),

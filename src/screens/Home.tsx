@@ -3,9 +3,9 @@ import { getProgress } from '../store/progress'
 import type { Route } from '../App'
 
 const LEVELS = [
-  { n: 1 as const, name: 'Lehrling', ru: 'Новичок', text: 'Мало товаров, подсказки, простые расчёты' },
-  { n: 2 as const, name: 'Kassiererin', ru: 'Кассир', text: 'Весовой товар, Pfand, Payback, карта, проверка возраста' },
-  { n: 3 as const, name: 'Profi', ru: 'Профи', text: 'Много товаров, трюки с мелочью, сторно, события' },
+  { n: 1 as const, name: 'Lehrling', ru: 'Новичок', text: 'Мало товаров, подсказки, иногда покупатель даёт мало или платит мелочью' },
+  { n: 2 as const, name: 'Kassiererin', ru: 'Кассир', text: 'Каждый третий покупатель с подвохом: «ровно», сдача монетами, часть картой, жалобы' },
+  { n: 3 as const, name: 'Profi', ru: 'Профи', text: 'Каждый второй с подвохом, нет мелочи в кассе, крупные купюры, сторно' },
 ]
 
 export function Home({ go }: { go: (r: Route) => void }) {
@@ -26,7 +26,7 @@ export function Home({ go }: { go: (r: Route) => void }) {
             <span className="text-3xl">🛒</span>
             <div>
               <h1 className="text-2xl font-extrabold leading-none">Kassen-Trainer</h1>
-              <div className="text-sm text-white/80">Тренажёр кассира · сдача и немецкий</div>
+              <div className="text-sm text-white/80">Тренажёр кассира · сдача и каверзные ситуации</div>
             </div>
           </div>
           {last && <div className="mt-3 text-sm bg-white/15 rounded-xl px-3 py-2">Последняя смена: <b>{last.score}%</b> · ошибок {last.mistakes}</div>}
@@ -53,8 +53,8 @@ export function Home({ go }: { go: (r: Route) => void }) {
         <div className="grid grid-cols-2 gap-2">
           {tile({ name: 'change' }, '💶', 'Сдача-спринт', '10 расчётов на скорость')}
           {tile({ name: 'numbers' }, '🔢', 'Числа и суммы', 'Слышать и называть цены')}
-          {tile({ name: 'phrases' }, '🗣️', 'Фразы', 'Говорить и понимать')}
-          {tile({ name: 'situations' }, '⚡', 'Ситуации', 'Возраст, сторно, мелочь…')}
+          {tile({ name: 'phrases' }, '🗣️', 'Немецкий', 'Фразы кассы — по желанию')}
+          {tile({ name: 'situations' }, '⚡', 'Каверзные ситуации', 'Дал мало, нет мелочи, «вы недодали»…')}
           {tile({ name: 'cheat' }, '📋', 'Шпаргалка', 'Фразы, правила, PLU')}
           {tile({ name: 'stats' }, '📈', 'Прогресс', 'Ошибки и рекорды')}
         </div>

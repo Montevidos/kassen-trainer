@@ -12,6 +12,8 @@ export type MistakeKind =
   | 'storno' // сторно сделано неправильно
   | 'numbersHear' // не поняла сумму на слух
   | 'falsche' // не проверила крупную купюру
+  | 'wish' // не выполнила просьбу покупателя (сдача монетами, размен)
+  | 'complaint' // поверила ложной жалобе / не поверила верной
 
 export const MISTAKE_RU: Record<MistakeKind, string> = {
   change: 'Неправильная сдача',
@@ -25,6 +27,8 @@ export const MISTAKE_RU: Record<MistakeKind, string> = {
   storno: 'Проблема со сторно',
   numbersHear: 'Не поняла сумму на слух',
   falsche: 'Не проверила крупную купюру',
+  wish: 'Не выполнила просьбу покупателя',
+  complaint: 'Ошибка при жалобе на сдачу',
 }
 
 export interface ShiftRecord {

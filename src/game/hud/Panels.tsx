@@ -1,14 +1,11 @@
 import { useState } from 'react'
-import { useCheckout, expectedChange } from '../checkoutStore'
-import { CASHIER } from '../../data/phrases'
-import { AISLE_NAMES, PLU_LIST } from '../../data/products'
-import { MicTask } from '../../components/MicTask'
+import { useCheckout } from '../checkoutStore'
+import { PLU_LIST } from '../../data/products'
 import { Keypad } from '../../components/Keypad'
 import { MoneyRow } from '../../components/Money'
 import { IdCard } from '../../components/IdCard'
 import { Btn, Feedback } from '../../components/ui'
-import { formatEuro, sum } from '../../engine/money'
-import { ageOn } from '../../engine/customer'
+import { describePieces, formatEuro, sum } from '../../engine/money'
 import { getSettings } from '../../store/storage'
 import { playClip } from '../../speech/voice'
 
@@ -58,7 +55,9 @@ export function ReceiptChip() {
       <div className="text-[10px] opacity-70 leading-none">SUMME {open ? '▴' : '▾'}</div>
       <div className="text-lg font-bold leading-tight">{formatEuro(due)}</div>
       {entered !== null && (
-        <div className="text-[11px] text-sun leading-tight">Rückgeld {mental ? '???' : formatEuro(Math.max(0, entered - due))}</div>
+        <div className={`text-[11px] leading-tight ${entered < due ? 'text-red-300' : 'text-sun'}`}>
+          {entered < due ? `Rest ${formatEuro(due - entered)}` : `Rückgeld ${mental ? '???' : formatEuro(entered - due)}`}
+        </div>
       )}
     </button>
   )
@@ -71,31 +70,26 @@ export function BottomPanel() {
   const level = s.level
   const hint = level === 1
   if (!c) return null
-  const task = (id: keyof typeof CASHIER, extra?: { amount?: number; fill?: Record<string, string> }) => (
-    <div className={panel}>
-      {s.warn && <Feedback kind="fail">{s.warn}</Feedback>}
-      <MicTask compact key={`${s.step}-${id}-${c.id}`} phrase={CASHIER[id]} hintOpen={hint} amount={extra?.amount} fill={extra?.fill} onDone={s.taskDone} />
-    </div>
-  )
+  const fb = s.feedback && <Feedback kind={s.feedback.kind}>{s.feedback.text}</Feedback>
+  const warn = s.warn && <Feedback kind="fail">{s.warn}</Feedback>
 
   switch (s.step) {
     case 'arrive':
-    case 'leave':
-      return <div className={`${panel} text-center text-sm text-stone-600`}>{s.step === 'arrive' ? '🚶 Подходит покупатель…' : '👋 Покупатель уходит…'}</div>
-    case 'greet': return task('greet')
-    case 'payback': return task('payback')
+      return <div className={`${panel} text-center text-sm text-stone-600`}>🚶 Подходит покупатель…</div>
+    case 'bye':
+      return <div className={`${panel} text-center text-sm text-stone-600`}>{fb}<div>👋 Покупатель уходит…</div></div>
     case 'paybackReply':
-      return c.payback ? (
+      return (
         <div className={panel}>
-          <Feedback kind="info">Тапни {c.payback === 'app' ? 'телефон' : 'карту'} в руке покупателя — или кнопку.</Feedback>
+          <Feedback kind="info">Покупатель показывает {c.payback === 'app' ? 'Payback в телефоне' : 'карту Payback'} — тапни её в его руке или кнопку.</Feedback>
           <Btn className="w-full" variant="sun" onClick={s.scanPayback}>{c.payback === 'app' ? '📱 Сканировать QR-код' : '💳 Сканировать Payback'}</Btn>
         </div>
-      ) : <div className={`${panel} text-sm text-stone-600 text-center`}>…</div>
+      )
     case 'scan':
       if (s.pluFor) {
         return (
           <div className={panel}>
-            {s.warn && <Feedback kind="fail">{s.warn}</Feedback>}
+            {warn}
             <Feedback kind="info">
               <b>{s.pluFor.product.emoji} {s.pluFor.product.de}</b> — без штрихкода.
               {s.pluFor.weightG && <> Весы: <b className="font-mono">{(s.pluFor.weightG / 1000).toLocaleString('de-DE', { minimumFractionDigits: 3 })} kg</b>.</>}
@@ -114,7 +108,7 @@ export function BottomPanel() {
       }
       return (
         <div className={panel}>
-          {s.warn && <Feedback kind="fail">{s.warn}</Feedback>}
+          {warn}
           {c.wantsTuete && !s.lines.some((l) => l.kind === 'tuete') && <div className="text-xs bg-sun/40 rounded-lg px-2.5 py-1.5">🛍️ Покупатель просил пакет</div>}
           <div className="text-xs text-stone-500 text-center">
             {s.belt.length ? `Тапай товары на ленте — они проедут через сканер (${s.belt.reduce((a, b) => a + b.qty, 0)} шт.)` : 'Лента пуста — нажми SUMME'}
@@ -126,123 +120,128 @@ export function BottomPanel() {
           </div>
         </div>
       )
-    case 'wo': {
-      const a = c.askItem!
-      return (
-        <div className={panel}>
-          <Feedback kind="info">{a.aisle !== null ? <>План магазина: «{a.de}» — {AISLE_NAMES[a.aisle]}.</> : <>Этого товара в магазине нет.</>}</Feedback>
-          <MicTask compact key={`wo-${c.id}`} phrase={CASHIER.wo} hintOpen={hint} fill={{ aisle: a.aisle !== null ? AISLE_NAMES[a.aisle] : '…' }} onDone={s.taskDone} />
-        </div>
-      )
-    }
-    case 'faster': return task('moment')
-    case 'ageAsk':
-      return (
-        <div className={panel}>
-          <Feedback kind="info">{s.pendingAge?.product.emoji} <b>{s.pendingAge?.product.de}</b> — только с <b>{s.pendingAge?.product.age} лет</b>, а покупатель выглядит молодо.</Feedback>
-          <MicTask compact key={`age-${c.id}`} phrase={CASHIER.ausweis} hintOpen={hint} onDone={s.taskDone} />
-        </div>
-      )
     case 'ageDecide': {
       const need = Math.max(...c.items.filter((i) => i.product.age).map((i) => i.product.age!))
       return (
         <div className={panel}>
+          <Feedback kind="info">{s.pendingAge?.product.emoji} <b>{s.pendingAge?.product.de}</b> — только с <b>{need} лет</b>. Покупатель выглядит молодо и показывает удостоверение.</Feedback>
           <IdCard name={c.persona.name} birth={c.birth!} />
-          <div className="text-sm text-center text-stone-600">Посчитай возраст. Нужно: <b>{need}+</b></div>
-          {s.feedback ? <Feedback kind={s.feedback.kind}>{s.feedback.text}</Feedback> : (
+          {fb ?? (
             <div className="grid grid-cols-2 gap-2">
               <Btn onClick={() => s.ageDecide(true)} className="bg-emerald-600!">✅ Можно</Btn>
               <Btn onClick={() => s.ageDecide(false)}>⛔ Нельзя</Btn>
             </div>
           )}
-          {hint && !s.feedback && <div className="text-[11px] text-stone-500 text-center">Сегодня {new Date().toLocaleDateString('de-DE')}, покупателю {ageOn(c.birth!)}? Проверь сама.</div>}
+          {hint && !s.feedback && <div className="text-[11px] text-stone-500 text-center">Посчитай: сколько полных лет исполнилось к сегодняшнему дню?</div>}
         </div>
       )
     }
-    case 'ageRefuse': return task('verweigern')
     case 'storno':
       return (
         <div className={panel}>
-          {s.warn && <Feedback kind="fail">{s.warn}</Feedback>}
-          <div className="text-sm font-semibold">Какую позицию отменить? Товар подсвечен в зоне упаковки.</div>
-          {s.lines.filter((l) => l.kind === 'item' && !l.voided).map((l) => (
+          {warn}
+          {fb}
+          {!s.feedback && <div className="text-sm font-semibold">Покупатель передумал. Какую позицию отменить? Товар подсвечен в зоне упаковки.</div>}
+          {!s.feedback && s.lines.filter((l) => l.kind === 'item' && !l.voided).map((l) => (
             <button key={l.id} onClick={() => s.stornoPick(l.id)} className="w-full flex justify-between rounded-xl bg-white border border-stone-300 px-3 py-2 text-left active:bg-stone-100">
               <span>{l.qty > 1 ? `${l.qty} × ` : ''}{l.label}</span><span className="font-mono">{formatEuro(l.price)}</span>
             </button>
           ))}
         </div>
       )
-    case 'stornoSay': return task('storno')
-    case 'total': return task('total', { amount: s.amountDue() })
-    case 'payMethod': return task('barOderKarte')
-    case 'forgot': return task('vergessen')
-    case 'cashbackAsk': return task('abheben')
     case 'cashbackEnter':
       return (
         <div className={panel}>
-          {s.warn && <Feedback kind="fail">{s.warn}</Feedback>}
-          <Feedback kind="info">Сколько покупатель хочет снять? Послушай ещё раз 🔊 и введи сумму.</Feedback>
+          {warn}
+          <Feedback kind="info">Покупатель хочет снять наличные. Сколько? Послушай ещё раз 🔊 и введи сумму.</Feedback>
           <Keypad label="Auszahlung" confirm="Добавить выдачу" quick={[2000, 5000, 10000, 15000, 20000]} onConfirm={s.enterCashback} />
         </div>
       )
-    case 'card': return task('karteBitte')
     case 'terminal':
-    case 'declined':
-      return s.step === 'declined' ? task('abgelehnt') : (
+      return (
         <div className={`${panel} text-center`}>
           <div className="text-3xl">💳</div>
-          <div className="lcd rounded-lg py-2 text-lg">{formatEuro(s.amountDue())}</div>
+          <div className="lcd rounded-lg py-2 text-lg">{formatEuro(s.terminalAmount)}</div>
           <div className="text-sm mt-1">{s.terminalMsg}</div>
         </div>
       )
     case 'cash': {
       const big = s.counter.some((d) => d >= 10000)
+      const fresh = sum(s.counter) - s.tendered
       return (
         <div className={panel}>
-          {s.warn && <Feedback kind="fail">{s.warn}</Feedback>}
+          {warn}
+          {fb}
+          {s.trick.kind === 'wantsCoins' && <div className="text-xs bg-sun/40 rounded-lg px-2.5 py-1.5">🪙 Покупатель просит сдачу <b>только монетами</b></div>}
           <div className="rounded-xl bg-amber-100 border border-amber-300 p-2">
-            <div className="text-xs text-amber-900 mb-1">На столе от покупателя:</div>
-            {s.counter.length ? <MoneyRow pieces={s.counter} small /> : <div className="text-sm text-amber-800">…покупатель достаёт деньги</div>}
+            <div className="text-xs text-amber-900 mb-1">{s.tendered ? 'Покупатель доложил:' : 'На столе от покупателя:'}</div>
+            {fresh > 0 ? <MoneyRow pieces={s.tendered ? s.counter.slice(-Math.max(1, s.counter.length - countEntered(s.counter, s.tendered))) : s.counter} small /> : <div className="text-sm text-amber-800">…покупатель достаёт деньги</div>}
             {big && level >= 2 && (
               <button onClick={s.checkNote} disabled={s.noteChecked} className="mt-2 w-full rounded-lg bg-white border border-amber-400 py-2 text-sm font-semibold disabled:opacity-60">
                 {s.noteChecked ? '✓ Купюра настоящая' : '🔍 Проверить купюру'}
               </button>
             )}
           </div>
-          <Keypad label="BAR gegeben" confirm="BAR ⏎" quick={[500, 1000, 2000, 5000, 10000]} onConfirm={s.enterGiven} />
+          {s.counter.length > 0 && <Keypad label="BAR gegeben" confirm="BAR ⏎" quick={[500, 1000, 2000, 5000, 10000]} onConfirm={s.enterGiven} />}
+          {s.counter.length > 0 && <div className="text-[11px] text-stone-500">Посчитай деньги и введи сумму: цифры заполняются справа (2-0-0-2 → 20,02 €).</div>}
         </div>
       )
     }
+    case 'splitCard':
+      return (
+        <div className={panel}>
+          {warn}
+          <Feedback kind="info">Сумма {formatEuro(s.amountDue())}, наличными {formatEuro(s.tendered)}. Сколько списать с карты?</Feedback>
+          <Keypad label="Karte" confirm="Списать с карты" onConfirm={s.enterSplitCard} />
+        </div>
+      )
     case 'change':
     case 'cashbackGive':
+    case 'exchange':
       return <DrawerPanel />
     case 'askCoins': {
       const ch = sum(s.counter) - s.amountDue()
       return (
         <div className={panel}>
-          {s.warn && <Feedback kind="fail">{s.warn}</Feedback>}
-          <Feedback kind="info">В кассе нет монет <b>{s.emptyDenoms.map((d) => `${d} ct`).join(', ')}</b>. Сдача {formatEuro(ch)} не собирается. Сколько центов попросить у покупателя?</Feedback>
+          {warn}
+          <Feedback kind="info">В кассе нет монет <b>{s.emptyDenoms.map((d) => `${d} ct`).join(', ')}</b>. Сдача {formatEuro(ch)} не собирается. Сколько центов попросить у покупателя, чтобы сдача стала удобной?</Feedback>
           <Keypad label="Попросить" confirm="Попросить" onConfirm={s.askCoins} />
           <Btn variant="ghost" className="w-full py-2" onClick={s.backToDrawer}>Назад к ящику</Btn>
         </div>
       )
     }
-    case 'askCoinsSay': return task('centsBitte', { amount: s.askCents })
-    case 'changeSay': return task('rueckgeld', { amount: expectedChange() })
-    case 'passt': return task('passt')
-    case 'bon': return task('bon')
-    case 'bonReply':
+    case 'complaint':
       return (
         <div className={panel}>
-          {c.wantsBon
-            ? <Btn className="w-full" variant="sun" onClick={() => s.handBon(true)}>🧾 Отдать чек</Btn>
-            : <Btn className="w-full" variant="secondary" onClick={() => s.handBon(false)}>Чек не нужен — дальше</Btn>}
+          {fb ?? (
+            <>
+              <Feedback kind="info">Покупатель говорит, что ты недодала сдачи. Пересчитай спокойно:</Feedback>
+              <div className="rounded-xl bg-stone-50 p-2 text-sm space-y-0.5 font-mono">
+                <div className="flex justify-between"><span>SUMME</span><b>{formatEuro(s.amountDue())}</b></div>
+                <div className="flex justify-between"><span>Получено</span><b>{formatEuro(sum(s.counter))}</b></div>
+                <div className="flex justify-between"><span>Ты отдала</span><b>{describePieces(s.lastGiven)}</b></div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <Btn variant="secondary" onClick={() => s.complaintDecide(true)}>Он прав — доплатить</Btn>
+                <Btn onClick={() => s.complaintDecide(false)}>Сдача верная</Btn>
+              </div>
+            </>
+          )}
         </div>
       )
-    case 'bye': return task('bye')
     default:
       return null
   }
+}
+
+/** Сколько первых монет/купюр на столе уже учтено вводом (для показа «доложенных»). */
+function countEntered(counter: number[], tendered: number): number {
+  let acc = 0
+  for (let i = 0; i < counter.length; i++) {
+    if (acc >= tendered) return i
+    acc += counter[i]
+  }
+  return counter.length
 }
 
 function DrawerPanel() {
@@ -255,7 +254,10 @@ function DrawerPanel() {
       {!s.changeOk && (
         <>
           <div className="text-xs text-stone-600">
-            {isCashback ? <>Выдай покупателю <b>{formatEuro(s.cashback)}</b> наличными.</> : <>Получено <b>{formatEuro(sum(s.counter))}</b>. Тапай ячейки в ящике — собери сдачу.</>}
+            {s.step === 'exchange' ? <>Разменяй <b>50 €</b>: дай ровно 50 € купюрами помельче (20, 10, 5…).</>
+              : isCashback ? <>Выдай покупателю <b>{formatEuro(s.cashback)}</b> наличными.</>
+                : <>Получено <b>{formatEuro(sum(s.counter))}</b>. Тапай ячейки в ящике — собери сдачу.</>}
+            {s.trick.kind === 'wantsCoins' && <div className="mt-1 bg-sun/40 rounded px-2 py-0.5">🪙 Только монетами!</div>}
           </div>
           <div className="rounded-xl bg-stone-800 p-2 min-h-12">
             <div className="flex justify-between text-[11px] text-stone-300 mb-1">
@@ -269,12 +271,12 @@ function DrawerPanel() {
               {!s.tray.length && <span className="text-stone-400 text-sm">пусто</span>}
             </div>
           </div>
-          {s.emptyDenoms.length > 0 && !s.askCents && !isCashback && (
+          {s.emptyDenoms.length > 0 && !s.askCents && s.step === 'change' && (
             <button onClick={s.openAskCoins} className="w-full rounded-xl bg-sun border border-amber-400 py-2 font-semibold">🪙 Не хватает мелочи — попросить</button>
           )}
           <div className="grid grid-cols-3 gap-1.5">
             <button onClick={s.clearTray} className="rounded-xl bg-stone-200 py-2.5 font-semibold">Сбросить</button>
-            <button onClick={s.giveTray} className="col-span-2 rounded-xl bg-emerald-600 text-white py-2.5 font-bold">{isCashback ? 'Отдать деньги' : 'Отдать сдачу'}</button>
+            <button onClick={s.giveTray} className="col-span-2 rounded-xl bg-emerald-600 text-white py-2.5 font-bold">{isCashback || s.step === 'exchange' ? 'Отдать деньги' : 'Отдать сдачу'}</button>
           </div>
         </>
       )}

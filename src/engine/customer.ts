@@ -76,7 +76,10 @@ const LEVEL = {
 let uidCounter = 0
 const uid = () => `i${++uidCounter}`
 
-export type ForcedScenario = 'shortCoins' | 'age' | 'ageMinor' | 'storno' | 'pfandbon' | 'cashback' | 'declined' | 'bigNote' | 'coins' | 'wo' | 'forgot' | 'plu'
+export type MoneyTrick = 'tooLittle' | 'claimsExact' | 'coinPile' | 'wantsCoins' | 'split' | 'complaint'
+export type ForcedScenario =
+  | MoneyTrick | 'exchange' | 'shortCoins' | 'age' | 'ageMinor' | 'storno' | 'pfandbon'
+  | 'cashback' | 'declined' | 'bigNote' | 'coins' | 'plu' | 'wo' | 'forgot'
 
 /** Возраст в полных годах на дату today. */
 export function ageOn(birth: Date, today = new Date()): number {
@@ -133,6 +136,10 @@ export function generateCustomer(id: number, level: 1 | 2 | 3, rng: Rng, forced?
   if (forced === 'age') needs((p) => !!p.age, pick(rng, ['wein', 'bier', 'wodka']))
   if (forced === 'ageMinor') needs((p) => !!p.age, pick(rng, ['wodka', 'zigaretten', 'bier']))
   if (forced === 'plu') needs((p) => !!p.plu, pick(rng, ['bananen', 'broetchen', 'gurke']))
+  if (forced === 'split') {
+    needs((p) => p.id === 'kaffee', 'kaffee')
+    needs((p) => p.id === 'haehnchen', 'haehnchen')
+  }
 
   const ageItems = items.filter((i) => i.product.age)
   const requiredAge = Math.max(0, ...ageItems.map((i) => i.product.age!))
@@ -147,13 +154,15 @@ export function generateCustomer(id: number, level: 1 | 2 | 3, rng: Rng, forced?
 
   let pay: Customer['pay'] = chance(rng, L.card) ? 'card' : 'cash'
   if (forced === 'cashback' || forced === 'declined') pay = 'card'
-  if (forced === 'bigNote' || forced === 'coins' || forced === 'shortCoins') pay = 'cash'
+  const cashTricks: (ForcedScenario | undefined)[] = ['bigNote', 'coins', 'shortCoins', 'tooLittle', 'claimsExact', 'coinPile', 'wantsCoins', 'complaint']
+  if (cashTricks.includes(forced)) pay = 'cash'
+  if (forced === 'split') pay = 'card'
   const cashback = forced === 'cashback' || (pay === 'card' && !forced && chance(rng, L.cashback)) ? pick(rng, [2000, 5000, 5000, 10000]) : 0
 
   let event: CustomerEvent | null = null
   if (forced === 'wo') event = 'wo'
   else if (forced === 'forgot') event = 'forgot'
-  else if (!forced && chance(rng, L.events)) event = pick(rng, ['wo', 'wo', 'faster', 'forgot'] as const)
+  else if (!forced && chance(rng, L.events * 0.3)) event = 'forgot'
 
   return {
     id,

@@ -329,8 +329,10 @@ export function Monitor() {
       ctx.font = 'bold 30px ui-monospace, Menlo, monospace'
       ctx.fillStyle = '#ffd400'
       const mental = getSettings().changeMode === 'mental' && !changeOk
-      const r = mental ? '???' : formatEuro(Math.max(0, entered - due))
-      ctx.fillText('RÜCKGELD', 16, 354)
+      const short = entered < due
+      const r = short ? formatEuro(due - entered) : mental ? '???' : formatEuro(entered - due)
+      if (short) ctx.fillStyle = '#ff6b6b'
+      ctx.fillText(short ? 'REST' : 'RÜCKGELD', 16, 354)
       ctx.fillText(r, 496 - ctx.measureText(r).width, 354)
     }
     tex.needsUpdate = true
