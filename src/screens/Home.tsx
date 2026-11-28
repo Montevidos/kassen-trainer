@@ -46,7 +46,7 @@ export function Home({ go }: { go: (r: Route) => void }) {
           </div>
           <div className="text-xs text-stone-500 mt-1.5">{LEVELS[s.level - 1].text}</div>
           <button onClick={() => go({ name: 'shift' })} className="mt-3 w-full rounded-2xl bg-brand text-white py-4 text-xl font-bold shadow active:bg-brand-dark">
-            ▶ Начать смену
+            ▶ Начать смену (3D-касса)
           </button>
         </div>
 

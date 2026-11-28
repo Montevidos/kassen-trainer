@@ -10,20 +10,24 @@
   "heard": "Hallo."
  },
  "c-F1-guten_tag": {
-  "key": "redo",
+  "key": "7de59ae94438",
   "text": "Guten Tag!",
   "voice": "F1",
-  "sec": 1.46,
+  "sec": 1.14,
   "warnings": 0,
-  "retry": 1
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Guten Tag."
  },
  "c-F1-moin": {
-  "key": "redo",
+  "key": "bbd58e7ee378",
   "text": "Moin!",
   "voice": "F1",
-  "sec": 2.7,
+  "sec": 1.1,
   "warnings": 0,
-  "retry": 1
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Moin."
  },
  "c-F1-hallo_gt": {
   "key": "e38b10ba7953",
@@ -33,12 +37,14 @@
   "warnings": 0
  },
  "c-F1-morgen": {
-  "key": "redo",
+  "key": "8ebe90d7eed3",
   "text": "Guten Morgen!",
   "voice": "F1",
-  "sec": 4.5,
+  "sec": 1.26,
   "warnings": 1,
-  "retry": 1
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Guten Morgen!"
  },
  "c-F1-payback_card": {
   "key": "46c0ac0705e5",

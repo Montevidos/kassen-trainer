@@ -39,7 +39,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
           <div className="flex justify-between text-xs text-stone-500"><span>медленно</span><button className="text-sky-700" onClick={() => speak('Hallo! Das macht zwölf Euro fünfzig.', { rate: s.rate })}>🔊 проверить</button><span>быстро</span></div>
         </Card>
         <Card className="p-3 text-sm text-stone-600 space-y-1">
-          <p>🎤 Распознавание речи работает через интернет (сервис браузера). Если не слышит — проверь, что сайту разрешён микрофон.</p>
+          <p>🎤 Если микрофон «не слушает»: нажми «Проверить микрофон». Полоска не прыгает — значит, Chrome или macOS не дают доступ (подсказка появится). Полоска прыгает, а фраза не распознаётся — выбери «На устройстве».</p>
           <p>📱 Добавь сайт на главный экран: Safari → «Поделиться» → «На экран Домой»; Chrome → ⋮ → «Добавить на гл. экран».</p>
         </Card>
       </div>
