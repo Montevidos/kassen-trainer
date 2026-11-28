@@ -94,14 +94,14 @@ export const byId = (id: string) => PRODUCTS.find((p) => p.id === id) ?? (id ===
 export const PLU_LIST = PRODUCTS.filter((p) => p.plu).sort((a, b) => a.plu! - b.plu!)
 
 /** Вопросы «Wo finde ich …?» — что может спросить покупатель. */
-export const ASK_ITEMS: { de: string; ru: string; aisle: number | null }[] = [
-  { de: 'Mehl', ru: 'муку', aisle: 3 },
-  { de: 'Milch', ru: 'молоко', aisle: 5 },
-  { de: 'Toilettenpapier', ru: 'туалетную бумагу', aisle: 10 },
-  { de: 'Batterien', ru: 'батарейки', aisle: 0 },
-  { de: 'Backpapier', ru: 'пергамент для выпечки', aisle: 3 },
-  { de: 'frische Blumen', ru: 'свежие цветы', aisle: null },
-  { de: 'Hefe', ru: 'дрожжи', aisle: 5 },
+export const ASK_ITEMS: { de: string; ru: string; aisle: number | null; voice: string }[] = [
+  { de: 'Mehl', ru: 'муку', aisle: 3 , voice: 'wo_mehl' },
+  { de: 'Milch', ru: 'молоко', aisle: 5 , voice: 'wo_milch' },
+  { de: 'Toilettenpapier', ru: 'туалетную бумагу', aisle: 10 , voice: 'wo_klopapier' },
+  { de: 'Batterien', ru: 'батарейки', aisle: 0 , voice: 'wo_batterien' },
+  { de: 'Backpapier', ru: 'пергамент для выпечки', aisle: 3 , voice: 'wo_backpapier' },
+  { de: 'frische Blumen', ru: 'свежие цветы', aisle: null , voice: 'wo_blumen' },
+  { de: 'Hefe', ru: 'дрожжи', aisle: 5 , voice: 'wo_hefe' },
 ]
 
 export const AISLE_NAMES: Record<number, string> = {

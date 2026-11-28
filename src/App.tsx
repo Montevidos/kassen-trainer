@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ForcedScenario } from './engine/customer'
 import { Home } from './screens/Home'
-import { ShiftScreen } from './screens/ShiftScreen'
+import { GameScreen } from './game/GameScreen'
 import { ChangeDrill } from './screens/ChangeDrill'
 import { NumbersDrill } from './screens/NumbersDrill'
 import { PhrasesDrill } from './screens/PhrasesDrill'
@@ -32,14 +32,14 @@ export default function App() {
   const back = () => (history.length > 1 ? history.back() : go({ name: 'home' }))
 
   switch (route.name) {
-    case 'shift': return <ShiftScreen onBack={back} />
+    case 'shift': return <GameScreen onBack={back} />
     case 'change': return <ChangeDrill onBack={back} />
     case 'numbers': return <NumbersDrill onBack={back} />
     case 'phrases': return <PhrasesDrill onBack={back} />
     case 'situations': return <Situations onBack={back} onPick={(id) => go({ name: 'situation', id })} />
     case 'situation': {
       const s = SITUATIONS.find((x) => x.id === route.id)
-      return <ShiftScreen key={route.id} onBack={back} forced={route.id} count={1} title={s?.title ?? 'Ситуация'} />
+      return <GameScreen key={route.id} onBack={back} forced={route.id} count={1} title={s?.title ?? 'Ситуация'} />
     }
     case 'cheat': return <CheatSheet onBack={back} />
     case 'stats': return <Stats onBack={back} />

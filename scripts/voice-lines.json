@@ -1,0 +1,1882 @@
+[
+ {
+  "id": "c-F1-hallo",
+  "text": "Hallo!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-guten_tag",
+  "text": "Guten Tag!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-moin",
+  "text": "Moin!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-hallo_gt",
+  "text": "Hallo, guten Tag.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-morgen",
+  "text": "Guten Morgen!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-payback_card",
+  "text": "Ja, hier ist meine Karte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-payback_app",
+  "text": "Ja, ich hab sie in der App.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-payback_no",
+  "text": "Nein, hab ich nicht.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-intro_all",
+  "text": "So, das ist alles.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-intro_tuete",
+  "text": "Und eine Tüte, bitte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-intro_pfand",
+  "text": "Hier ist noch mein Pfandbon.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-intro_pfand_tuete",
+  "text": "Hier ist noch mein Pfandbon. Und eine Tüte, bitte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-was_macht",
+  "text": "Was macht das?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_mehl",
+  "text": "Sagen Sie mal, wo finde ich Mehl?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_milch",
+  "text": "Sagen Sie mal, wo finde ich Milch?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_klopapier",
+  "text": "Sagen Sie mal, wo finde ich Toilettenpapier?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_batterien",
+  "text": "Sagen Sie mal, wo finde ich Batterien?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_backpapier",
+  "text": "Sagen Sie mal, wo finde ich Backpapier?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_blumen",
+  "text": "Sagen Sie mal, haben Sie frische Blumen?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_hefe",
+  "text": "Sagen Sie mal, wo finde ich Hefe?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-wo_danke",
+  "text": "Ah, danke!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-faster",
+  "text": "Geht’s vielleicht ein bisschen schneller? Ich hab’s eilig.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-na_gut",
+  "text": "Na gut.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-storno",
+  "text": "Ach, das hier nehme ich doch nicht. Tut mir leid!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-age_show",
+  "text": "Ja, klar, hier.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-age_refused",
+  "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-forgot",
+  "text": "Oh nein! Ich hab mein Portemonnaie vergessen!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-forgot_phone",
+  "text": "Ach, warten Sie, ich kann ja mit dem Handy zahlen!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-pay_card",
+  "text": "Mit Karte, bitte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-pay_bar",
+  "text": "Bar, bitte. Hier.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-pay_phone",
+  "text": "Ich zahle mit dem Handy.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-so_bitte",
+  "text": "So, bitte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cashback_20",
+  "text": "Mit Karte. Und kann ich noch zwanzig Euro abheben?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cashback_50",
+  "text": "Mit Karte. Und kann ich noch fünfzig Euro abheben?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cashback_100",
+  "text": "Mit Karte. Und kann ich noch hundert Euro abheben?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cashback_give",
+  "text": "Und dann das Bargeld, bitte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-declined_what",
+  "text": "Oh… Was ist passiert?",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-declined_cash",
+  "text": "Komisch… Dann zahle ich eben bar.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cash_exact",
+  "text": "Moment, ich hab’s passend.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cash_round",
+  "text": "Bar. Moment, ich hab noch Kleingeld dazu.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cash_fiver",
+  "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cash_big_50",
+  "text": "Bar. Ich hab leider nur einen Fünfziger.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cash_big_100",
+  "text": "Bar. Ich hab leider nur einen Hunderter.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-cash_big_200",
+  "text": "Bar. Ich hab leider nur einen Zweihunderter.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-late_coins",
+  "text": "Ach, warten Sie, ich hab noch ein paar Cent!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-ask_coins_ok",
+  "text": "Ja, Moment… hier, bitte.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-danke",
+  "text": "Danke!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-danke_schoen",
+  "text": "Danke schön!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-gerne",
+  "text": "Gerne.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-bon_yes",
+  "text": "Ja, gerne.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-bon_no",
+  "text": "Nein danke, brauche ich nicht.",
+  "voice": "F1"
+ },
+ {
+  "id": "c-F1-bye",
+  "text": "Danke, Ihnen auch! Tschüss!",
+  "voice": "F1"
+ },
+ {
+  "id": "c-M1-hallo",
+  "text": "Hallo!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-guten_tag",
+  "text": "Guten Tag!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-moin",
+  "text": "Moin!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-hallo_gt",
+  "text": "Hallo, guten Tag.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-morgen",
+  "text": "Guten Morgen!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-payback_card",
+  "text": "Ja, hier ist meine Karte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-payback_app",
+  "text": "Ja, ich hab sie in der App.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-payback_no",
+  "text": "Nein, hab ich nicht.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-intro_all",
+  "text": "So, das ist alles.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-intro_tuete",
+  "text": "Und eine Tüte, bitte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-intro_pfand",
+  "text": "Hier ist noch mein Pfandbon.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-intro_pfand_tuete",
+  "text": "Hier ist noch mein Pfandbon. Und eine Tüte, bitte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-was_macht",
+  "text": "Was macht das?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_mehl",
+  "text": "Sagen Sie mal, wo finde ich Mehl?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_milch",
+  "text": "Sagen Sie mal, wo finde ich Milch?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_klopapier",
+  "text": "Sagen Sie mal, wo finde ich Toilettenpapier?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_batterien",
+  "text": "Sagen Sie mal, wo finde ich Batterien?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_backpapier",
+  "text": "Sagen Sie mal, wo finde ich Backpapier?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_blumen",
+  "text": "Sagen Sie mal, haben Sie frische Blumen?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_hefe",
+  "text": "Sagen Sie mal, wo finde ich Hefe?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-wo_danke",
+  "text": "Ah, danke!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-faster",
+  "text": "Geht’s vielleicht ein bisschen schneller? Ich hab’s eilig.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-na_gut",
+  "text": "Na gut.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-storno",
+  "text": "Ach, das hier nehme ich doch nicht. Tut mir leid!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-age_show",
+  "text": "Ja, klar, hier.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-age_refused",
+  "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-forgot",
+  "text": "Oh nein! Ich hab mein Portemonnaie vergessen!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-forgot_phone",
+  "text": "Ach, warten Sie, ich kann ja mit dem Handy zahlen!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-pay_card",
+  "text": "Mit Karte, bitte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-pay_bar",
+  "text": "Bar, bitte. Hier.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-pay_phone",
+  "text": "Ich zahle mit dem Handy.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-so_bitte",
+  "text": "So, bitte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cashback_20",
+  "text": "Mit Karte. Und kann ich noch zwanzig Euro abheben?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cashback_50",
+  "text": "Mit Karte. Und kann ich noch fünfzig Euro abheben?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cashback_100",
+  "text": "Mit Karte. Und kann ich noch hundert Euro abheben?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cashback_give",
+  "text": "Und dann das Bargeld, bitte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-declined_what",
+  "text": "Oh… Was ist passiert?",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-declined_cash",
+  "text": "Komisch… Dann zahle ich eben bar.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cash_exact",
+  "text": "Moment, ich hab’s passend.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cash_round",
+  "text": "Bar. Moment, ich hab noch Kleingeld dazu.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cash_fiver",
+  "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cash_big_50",
+  "text": "Bar. Ich hab leider nur einen Fünfziger.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cash_big_100",
+  "text": "Bar. Ich hab leider nur einen Hunderter.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-cash_big_200",
+  "text": "Bar. Ich hab leider nur einen Zweihunderter.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-late_coins",
+  "text": "Ach, warten Sie, ich hab noch ein paar Cent!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-ask_coins_ok",
+  "text": "Ja, Moment… hier, bitte.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-danke",
+  "text": "Danke!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-danke_schoen",
+  "text": "Danke schön!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-gerne",
+  "text": "Gerne.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-bon_yes",
+  "text": "Ja, gerne.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-bon_no",
+  "text": "Nein danke, brauche ich nicht.",
+  "voice": "M1"
+ },
+ {
+  "id": "c-M1-bye",
+  "text": "Danke, Ihnen auch! Tschüss!",
+  "voice": "M1"
+ },
+ {
+  "id": "c-F2-hallo",
+  "text": "Hallo!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-guten_tag",
+  "text": "Guten Tag!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-moin",
+  "text": "Moin!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-hallo_gt",
+  "text": "Hallo, guten Tag.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-morgen",
+  "text": "Guten Morgen!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-payback_card",
+  "text": "Ja, hier ist meine Karte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-payback_app",
+  "text": "Ja, ich hab sie in der App.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-payback_no",
+  "text": "Nein, hab ich nicht.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-intro_all",
+  "text": "So, das ist alles.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-intro_tuete",
+  "text": "Und eine Tüte, bitte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-intro_pfand",
+  "text": "Hier ist noch mein Pfandbon.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-intro_pfand_tuete",
+  "text": "Hier ist noch mein Pfandbon. Und eine Tüte, bitte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-was_macht",
+  "text": "Was macht das?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_mehl",
+  "text": "Sagen Sie mal, wo finde ich Mehl?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_milch",
+  "text": "Sagen Sie mal, wo finde ich Milch?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_klopapier",
+  "text": "Sagen Sie mal, wo finde ich Toilettenpapier?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_batterien",
+  "text": "Sagen Sie mal, wo finde ich Batterien?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_backpapier",
+  "text": "Sagen Sie mal, wo finde ich Backpapier?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_blumen",
+  "text": "Sagen Sie mal, haben Sie frische Blumen?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_hefe",
+  "text": "Sagen Sie mal, wo finde ich Hefe?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-wo_danke",
+  "text": "Ah, danke!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-faster",
+  "text": "Geht’s vielleicht ein bisschen schneller? Ich hab’s eilig.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-na_gut",
+  "text": "Na gut.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-storno",
+  "text": "Ach, das hier nehme ich doch nicht. Tut mir leid!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-age_show",
+  "text": "Ja, klar, hier.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-age_refused",
+  "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-forgot",
+  "text": "Oh nein! Ich hab mein Portemonnaie vergessen!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-forgot_phone",
+  "text": "Ach, warten Sie, ich kann ja mit dem Handy zahlen!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-pay_card",
+  "text": "Mit Karte, bitte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-pay_bar",
+  "text": "Bar, bitte. Hier.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-pay_phone",
+  "text": "Ich zahle mit dem Handy.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-so_bitte",
+  "text": "So, bitte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cashback_20",
+  "text": "Mit Karte. Und kann ich noch zwanzig Euro abheben?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cashback_50",
+  "text": "Mit Karte. Und kann ich noch fünfzig Euro abheben?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cashback_100",
+  "text": "Mit Karte. Und kann ich noch hundert Euro abheben?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cashback_give",
+  "text": "Und dann das Bargeld, bitte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-declined_what",
+  "text": "Oh… Was ist passiert?",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-declined_cash",
+  "text": "Komisch… Dann zahle ich eben bar.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cash_exact",
+  "text": "Moment, ich hab’s passend.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cash_round",
+  "text": "Bar. Moment, ich hab noch Kleingeld dazu.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cash_fiver",
+  "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cash_big_50",
+  "text": "Bar. Ich hab leider nur einen Fünfziger.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cash_big_100",
+  "text": "Bar. Ich hab leider nur einen Hunderter.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-cash_big_200",
+  "text": "Bar. Ich hab leider nur einen Zweihunderter.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-late_coins",
+  "text": "Ach, warten Sie, ich hab noch ein paar Cent!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-ask_coins_ok",
+  "text": "Ja, Moment… hier, bitte.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-danke",
+  "text": "Danke!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-danke_schoen",
+  "text": "Danke schön!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-gerne",
+  "text": "Gerne.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-bon_yes",
+  "text": "Ja, gerne.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-bon_no",
+  "text": "Nein danke, brauche ich nicht.",
+  "voice": "F2"
+ },
+ {
+  "id": "c-F2-bye",
+  "text": "Danke, Ihnen auch! Tschüss!",
+  "voice": "F2"
+ },
+ {
+  "id": "c-M2-hallo",
+  "text": "Hallo!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-guten_tag",
+  "text": "Guten Tag!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-moin",
+  "text": "Moin!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-hallo_gt",
+  "text": "Hallo, guten Tag.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-morgen",
+  "text": "Guten Morgen!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-payback_card",
+  "text": "Ja, hier ist meine Karte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-payback_app",
+  "text": "Ja, ich hab sie in der App.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-payback_no",
+  "text": "Nein, hab ich nicht.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-intro_all",
+  "text": "So, das ist alles.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-intro_tuete",
+  "text": "Und eine Tüte, bitte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-intro_pfand",
+  "text": "Hier ist noch mein Pfandbon.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-intro_pfand_tuete",
+  "text": "Hier ist noch mein Pfandbon. Und eine Tüte, bitte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-was_macht",
+  "text": "Was macht das?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_mehl",
+  "text": "Sagen Sie mal, wo finde ich Mehl?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_milch",
+  "text": "Sagen Sie mal, wo finde ich Milch?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_klopapier",
+  "text": "Sagen Sie mal, wo finde ich Toilettenpapier?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_batterien",
+  "text": "Sagen Sie mal, wo finde ich Batterien?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_backpapier",
+  "text": "Sagen Sie mal, wo finde ich Backpapier?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_blumen",
+  "text": "Sagen Sie mal, haben Sie frische Blumen?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_hefe",
+  "text": "Sagen Sie mal, wo finde ich Hefe?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-wo_danke",
+  "text": "Ah, danke!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-faster",
+  "text": "Geht’s vielleicht ein bisschen schneller? Ich hab’s eilig.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-na_gut",
+  "text": "Na gut.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-storno",
+  "text": "Ach, das hier nehme ich doch nicht. Tut mir leid!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-age_show",
+  "text": "Ja, klar, hier.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-age_refused",
+  "text": "Was? Echt jetzt? Na gut, dann eben ohne.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-forgot",
+  "text": "Oh nein! Ich hab mein Portemonnaie vergessen!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-forgot_phone",
+  "text": "Ach, warten Sie, ich kann ja mit dem Handy zahlen!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-pay_card",
+  "text": "Mit Karte, bitte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-pay_bar",
+  "text": "Bar, bitte. Hier.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-pay_phone",
+  "text": "Ich zahle mit dem Handy.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-so_bitte",
+  "text": "So, bitte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cashback_20",
+  "text": "Mit Karte. Und kann ich noch zwanzig Euro abheben?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cashback_50",
+  "text": "Mit Karte. Und kann ich noch fünfzig Euro abheben?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cashback_100",
+  "text": "Mit Karte. Und kann ich noch hundert Euro abheben?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cashback_give",
+  "text": "Und dann das Bargeld, bitte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-declined_what",
+  "text": "Oh… Was ist passiert?",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-declined_cash",
+  "text": "Komisch… Dann zahle ich eben bar.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cash_exact",
+  "text": "Moment, ich hab’s passend.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cash_round",
+  "text": "Bar. Moment, ich hab noch Kleingeld dazu.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cash_fiver",
+  "text": "Bar. Dann bekomme ich einen Fünfer zurück.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cash_big_50",
+  "text": "Bar. Ich hab leider nur einen Fünfziger.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cash_big_100",
+  "text": "Bar. Ich hab leider nur einen Hunderter.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-cash_big_200",
+  "text": "Bar. Ich hab leider nur einen Zweihunderter.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-late_coins",
+  "text": "Ach, warten Sie, ich hab noch ein paar Cent!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-ask_coins_ok",
+  "text": "Ja, Moment… hier, bitte.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-danke",
+  "text": "Danke!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-danke_schoen",
+  "text": "Danke schön!",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-gerne",
+  "text": "Gerne.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-bon_yes",
+  "text": "Ja, gerne.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-bon_no",
+  "text": "Nein danke, brauche ich nicht.",
+  "voice": "M2"
+ },
+ {
+  "id": "c-M2-bye",
+  "text": "Danke, Ihnen auch! Tschüss!",
+  "voice": "M2"
+ },
+ {
+  "id": "col-storno_done",
+  "text": "So, Storno ist drin.",
+  "voice": "F2"
+ },
+ {
+  "id": "k-greet",
+  "text": "Hallo, guten Tag!",
+  "voice": "F1"
+ },
+ {
+  "id": "k-payback",
+  "text": "Haben Sie eine Payback-Karte?",
+  "voice": "F1"
+ },
+ {
+  "id": "k-barOderKarte",
+  "text": "Bar oder mit Karte?",
+  "voice": "F1"
+ },
+ {
+  "id": "k-karteBitte",
+  "text": "Bitte die Karte vorhalten oder einstecken.",
+  "voice": "F1"
+ },
+ {
+  "id": "k-abgelehnt",
+  "text": "Die Karte wurde leider abgelehnt. Haben Sie eine andere Karte oder Bargeld?",
+  "voice": "F1"
+ },
+ {
+  "id": "k-ausweis",
+  "text": "Darf ich bitte Ihren Ausweis sehen?",
+  "voice": "F1"
+ },
+ {
+  "id": "k-verweigern",
+  "text": "Tut mir leid, das darf ich Ihnen leider nicht verkaufen.",
+  "voice": "F1"
+ },
+ {
+  "id": "k-storno",
+  "text": "Einen Moment bitte, ich rufe kurz eine Kollegin für den Storno.",
+  "voice": "F1"
+ },
+ {
+  "id": "k-passt",
+  "text": "Passt genau, vielen Dank!",
+  "voice": "F1"
+ },
+ {
+  "id": "k-bon",
+  "text": "Möchten Sie den Bon?",
+  "voice": "F1"
+ },
+ {
+  "id": "k-bye",
+  "text": "Schönen Tag noch, tschüss!",
+  "voice": "F1"
+ },
+ {
+  "id": "k-moment",
+  "text": "Einen Moment bitte, ich beeile mich.",
+  "voice": "F1"
+ },
+ {
+  "id": "k-vergessen",
+  "text": "Kein Problem, ich lege die Sachen kurz zur Seite.",
+  "voice": "F1"
+ },
+ {
+  "id": "k-abheben",
+  "text": "Ja, gerne. Das geht mit Karte.",
+  "voice": "F1"
+ },
+ {
+  "id": "k-pruefen",
+  "text": "Einen Moment, ich prüfe kurz den Schein.",
+  "voice": "F1"
+ },
+ {
+  "id": "k-tuete",
+  "text": "Brauchen Sie eine Tüte?",
+  "voice": "F1"
+ },
+ {
+  "id": "k-kleingeld",
+  "text": "Haben Sie es vielleicht passend?",
+  "voice": "F1"
+ },
+ {
+  "id": "n-6",
+  "text": "Das macht sechs Cent.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-16",
+  "text": "Das macht sechzehn Cent.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-20",
+  "text": "Das macht zwanzig Cent.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-24",
+  "text": "Das macht vierundzwanzig Cent.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-36",
+  "text": "Das macht sechsunddreißig Cent.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-45",
+  "text": "Das macht fünfundvierzig Cent.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-47",
+  "text": "Das macht siebenundvierzig Cent.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-56",
+  "text": "Das macht sechsundfünfzig Cent.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-57",
+  "text": "Das macht siebenundfünfzig Cent.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-58",
+  "text": "Das macht achtundfünfzig Cent.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-60",
+  "text": "Das macht sechzig Cent.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-61",
+  "text": "Das macht einundsechzig Cent.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-74",
+  "text": "Das macht vierundsiebzig Cent.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-79",
+  "text": "Das macht neunundsiebzig Cent.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-84",
+  "text": "Das macht vierundachtzig Cent.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-85",
+  "text": "Das macht fünfundachtzig Cent.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-88",
+  "text": "Das macht achtundachtzig Cent.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-92",
+  "text": "Das macht zweiundneunzig Cent.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-93",
+  "text": "Das macht dreiundneunzig Cent.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-144",
+  "text": "Das macht ein Euro vierundvierzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-168",
+  "text": "Das macht ein Euro achtundsechzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-247",
+  "text": "Das macht zwei Euro siebenundvierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-291",
+  "text": "Das macht zwei Euro einundneunzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-302",
+  "text": "Das macht drei Euro zwei.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-309",
+  "text": "Das macht drei Euro neun.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-325",
+  "text": "Das macht drei Euro fünfundzwanzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-336",
+  "text": "Das macht drei Euro sechsunddreißig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-402",
+  "text": "Das macht vier Euro zwei.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-433",
+  "text": "Das macht vier Euro dreiunddreißig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-450",
+  "text": "Das macht vier Euro fünfzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-468",
+  "text": "Das macht vier Euro achtundsechzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-474",
+  "text": "Das macht vier Euro vierundsiebzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-570",
+  "text": "Das macht fünf Euro siebzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-620",
+  "text": "Das macht sechs Euro zwanzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-640",
+  "text": "Das macht sechs Euro vierzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-667",
+  "text": "Das macht sechs Euro siebenundsechzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-669",
+  "text": "Das macht sechs Euro neunundsechzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-671",
+  "text": "Das macht sechs Euro einundsiebzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-786",
+  "text": "Das macht sieben Euro sechsundachtzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-833",
+  "text": "Das macht acht Euro dreiunddreißig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-847",
+  "text": "Das macht acht Euro siebenundvierzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-849",
+  "text": "Das macht acht Euro neunundvierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-855",
+  "text": "Das macht acht Euro fünfundfünfzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-962",
+  "text": "Das macht neun Euro zweiundsechzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-964",
+  "text": "Das macht neun Euro vierundsechzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-1005",
+  "text": "Das macht zehn Euro fünf.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-1064",
+  "text": "Das macht zehn Euro vierundsechzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-1188",
+  "text": "Das macht elf Euro achtundachtzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-1199",
+  "text": "Das macht elf Euro neunundneunzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-1204",
+  "text": "Das macht zwölf Euro vier.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-1227",
+  "text": "Das macht zwölf Euro siebenundzwanzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-1249",
+  "text": "Das macht zwölf Euro neunundvierzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-1279",
+  "text": "Das macht zwölf Euro neunundsiebzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-1442",
+  "text": "Das macht vierzehn Euro zweiundvierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-1472",
+  "text": "Das macht vierzehn Euro zweiundsiebzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-1479",
+  "text": "Das macht vierzehn Euro neunundsiebzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-1481",
+  "text": "Das macht vierzehn Euro einundachtzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-1499",
+  "text": "Das macht vierzehn Euro neunundneunzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-1630",
+  "text": "Das macht sechzehn Euro dreißig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-1671",
+  "text": "Das macht sechzehn Euro einundsiebzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-1766",
+  "text": "Das macht siebzehn Euro sechsundsechzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-1889",
+  "text": "Das macht achtzehn Euro neunundachtzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-1941",
+  "text": "Das macht neunzehn Euro einundvierzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2026",
+  "text": "Das macht zwanzig Euro sechsundzwanzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2029",
+  "text": "Das macht zwanzig Euro neunundzwanzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2049",
+  "text": "Das macht zwanzig Euro neunundvierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2068",
+  "text": "Das macht zwanzig Euro achtundsechzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2083",
+  "text": "Das macht zwanzig Euro dreiundachtzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2084",
+  "text": "Das macht zwanzig Euro vierundachtzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2104",
+  "text": "Das macht einundzwanzig Euro vier.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2128",
+  "text": "Das macht einundzwanzig Euro achtundzwanzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2173",
+  "text": "Das macht einundzwanzig Euro dreiundsiebzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2213",
+  "text": "Das macht zweiundzwanzig Euro dreizehn.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2244",
+  "text": "Das macht zweiundzwanzig Euro vierundvierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2293",
+  "text": "Das macht zweiundzwanzig Euro dreiundneunzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2307",
+  "text": "Das macht dreiundzwanzig Euro sieben.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2335",
+  "text": "Das macht dreiundzwanzig Euro fünfunddreißig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2349",
+  "text": "Das macht dreiundzwanzig Euro neunundvierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2366",
+  "text": "Das macht dreiundzwanzig Euro sechsundsechzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2417",
+  "text": "Das macht vierundzwanzig Euro siebzehn.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2432",
+  "text": "Das macht vierundzwanzig Euro zweiunddreißig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2437",
+  "text": "Das macht vierundzwanzig Euro siebenunddreißig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2463",
+  "text": "Das macht vierundzwanzig Euro dreiundsechzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2469",
+  "text": "Das macht vierundzwanzig Euro neunundsechzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2490",
+  "text": "Das macht vierundzwanzig Euro neunzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2552",
+  "text": "Das macht fünfundzwanzig Euro zweiundfünfzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2558",
+  "text": "Das macht fünfundzwanzig Euro achtundfünfzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2648",
+  "text": "Das macht sechsundzwanzig Euro achtundvierzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2654",
+  "text": "Das macht sechsundzwanzig Euro vierundfünfzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2711",
+  "text": "Das macht siebenundzwanzig Euro elf.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2787",
+  "text": "Das macht siebenundzwanzig Euro siebenundachtzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2843",
+  "text": "Das macht achtundzwanzig Euro dreiundvierzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-2876",
+  "text": "Das macht achtundzwanzig Euro sechsundsiebzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-2897",
+  "text": "Das macht achtundzwanzig Euro siebenundneunzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-2899",
+  "text": "Das macht achtundzwanzig Euro neunundneunzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-2923",
+  "text": "Das macht neunundzwanzig Euro dreiundzwanzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-3153",
+  "text": "Das macht einunddreißig Euro dreiundfünfzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-3221",
+  "text": "Das macht zweiunddreißig Euro einundzwanzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-3406",
+  "text": "Das macht vierunddreißig Euro sechs.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-3442",
+  "text": "Das macht vierunddreißig Euro zweiundvierzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-3532",
+  "text": "Das macht fünfunddreißig Euro zweiunddreißig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-3576",
+  "text": "Das macht fünfunddreißig Euro sechsundsiebzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-3779",
+  "text": "Das macht siebenunddreißig Euro neunundsiebzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-3838",
+  "text": "Das macht achtunddreißig Euro achtunddreißig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-3999",
+  "text": "Das macht neununddreißig Euro neunundneunzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-4028",
+  "text": "Das macht vierzig Euro achtundzwanzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-4073",
+  "text": "Das macht vierzig Euro dreiundsiebzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-4090",
+  "text": "Das macht vierzig Euro neunzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-4351",
+  "text": "Das macht dreiundvierzig Euro einundfünfzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-4368",
+  "text": "Das macht dreiundvierzig Euro achtundsechzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-4539",
+  "text": "Das macht fünfundvierzig Euro neununddreißig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-4586",
+  "text": "Das macht fünfundvierzig Euro sechsundachtzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-4629",
+  "text": "Das macht sechsundvierzig Euro neunundzwanzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-4999",
+  "text": "Das macht neunundvierzig Euro neunundneunzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-5124",
+  "text": "Das macht einundfünfzig Euro vierundzwanzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-5129",
+  "text": "Das macht einundfünfzig Euro neunundzwanzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-5139",
+  "text": "Das macht einundfünfzig Euro neununddreißig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-5249",
+  "text": "Das macht zweiundfünfzig Euro neunundvierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-5554",
+  "text": "Das macht fünfundfünfzig Euro vierundfünfzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-5813",
+  "text": "Das macht achtundfünfzig Euro dreizehn.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-5820",
+  "text": "Das macht achtundfünfzig Euro zwanzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-5978",
+  "text": "Das macht neunundfünfzig Euro achtundsiebzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-6079",
+  "text": "Das macht sechzig Euro neunundsiebzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-6249",
+  "text": "Das macht zweiundsechzig Euro neunundvierzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-6280",
+  "text": "Das macht zweiundsechzig Euro achtzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-6295",
+  "text": "Das macht zweiundsechzig Euro fünfundneunzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-6502",
+  "text": "Das macht fünfundsechzig Euro zwei.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-6737",
+  "text": "Das macht siebenundsechzig Euro siebenunddreißig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-6884",
+  "text": "Das macht achtundsechzig Euro vierundachtzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-6952",
+  "text": "Das macht neunundsechzig Euro zweiundfünfzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-7066",
+  "text": "Das macht siebzig Euro sechsundsechzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-7222",
+  "text": "Das macht zweiundsiebzig Euro zweiundzwanzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-7233",
+  "text": "Das macht zweiundsiebzig Euro dreiunddreißig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-7399",
+  "text": "Das macht dreiundsiebzig Euro neunundneunzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-7601",
+  "text": "Das macht sechsundsiebzig Euro eins.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-7676",
+  "text": "Das macht sechsundsiebzig Euro sechsundsiebzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-7775",
+  "text": "Das macht siebenundsiebzig Euro fünfundsiebzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-7995",
+  "text": "Das macht neunundsiebzig Euro fünfundneunzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-7999",
+  "text": "Das macht neunundsiebzig Euro neunundneunzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-8213",
+  "text": "Das macht zweiundachtzig Euro dreizehn.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-8669",
+  "text": "Das macht sechsundachtzig Euro neunundsechzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-8940",
+  "text": "Das macht neunundachtzig Euro vierzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-9089",
+  "text": "Das macht neunzig Euro neunundachtzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-9256",
+  "text": "Das macht zweiundneunzig Euro sechsundfünfzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-9357",
+  "text": "Das macht dreiundneunzig Euro siebenundfünfzig.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-9382",
+  "text": "Das macht dreiundneunzig Euro zweiundachtzig.",
+  "voice": "M1"
+ },
+ {
+  "id": "n-9389",
+  "text": "Das macht dreiundneunzig Euro neunundachtzig.",
+  "voice": "F2"
+ },
+ {
+  "id": "n-9595",
+  "text": "Das macht fünfundneunzig Euro fünfundneunzig.",
+  "voice": "M2"
+ },
+ {
+  "id": "n-9703",
+  "text": "Das macht siebenundneunzig Euro drei.",
+  "voice": "F1"
+ },
+ {
+  "id": "n-9833",
+  "text": "Das macht achtundneunzig Euro dreiunddreißig.",
+  "voice": "M1"
+ }
+]

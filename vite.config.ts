@@ -10,6 +10,14 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,mp3,json,webmanifest}'],
+        globIgnores: ['**/*.wasm'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        runtimeCaching: [
+          { urlPattern: /\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'wasm', expiration: { maxEntries: 4 } } },
+        ],
+      },
       includeAssets: ['icon.svg'],
       manifest: {
         name: 'Kassen-Trainer',
@@ -27,4 +35,6 @@ export default defineConfig({
     }),
   ],
   test: { environment: 'node' },
+  worker: { format: 'es' },
+  build: { chunkSizeWarningLimit: 2000 },
 })

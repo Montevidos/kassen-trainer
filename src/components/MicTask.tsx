@@ -1,8 +1,12 @@
 import { useMemo, useState } from 'react'
 import type { CashierPhrase } from '../data/phrases'
 import { CASHIER } from '../data/phrases'
-import { listenOnce, recognitionSupported } from '../speech/recognition'
+import { listenOnce, recognitionSupported, stopListening } from '../speech/recognition'
+import { getMic, micErrorText, recordUtterance, type MicError } from '../speech/mic'
+import { onWhisperProgress, transcribe, whisperReady } from '../speech/whisper'
 import { speak } from '../speech/tts'
+import { playClip } from '../speech/voice'
+import { cashierClipId } from '../data/voiceLines'
 import { matchPhrase, type MatchVerdict } from '../engine/matcher'
 import { euroToGerman, parseAmount } from '../engine/germanNumbers'
 import { formatEuro } from '../engine/money'
@@ -13,6 +17,9 @@ import { Feedback } from './ui'
 
 export type TaskResult = 'ok' | 'close' | 'fail'
 
+/** Встроенное распознавание сломалось в этой сессии — дальше только Whisper. */
+let sessionWhisper = false
+
 interface Props {
   phrase: CashierPhrase
   amount?: number // ожидаемая сумма (центы) для фраз с суммой
@@ -20,6 +27,8 @@ interface Props {
   onDone: (r: TaskResult) => void
   /** Показывать немецкую подсказку сразу (уровень 1). */
   hintOpen?: boolean
+  /** Компактный вид для игры. */
+  compact?: boolean
 }
 
 function fillText(s: string, amount?: number, fill?: Record<string, string>, acc = false) {
@@ -41,9 +50,9 @@ function trickyAmounts(c: number): number[] {
   return [...set].filter((x) => x > 0).slice(0, 2)
 }
 
-export function MicTask({ phrase, amount, fill, onDone, hintOpen }: Props) {
+export function MicTask({ phrase, amount, fill, onDone, hintOpen, compact }: Props) {
   const settings = getSettings()
-  const canMic = settings.mic && recognitionSupported()
+  const canMic = settings.mic && (recognitionSupported() || !!navigator.mediaDevices?.getUserMedia)
   const [state, setState] = useState<'idle' | 'listening' | 'result'>('idle')
   const [live, setLive] = useState('')
   const [verdict, setVerdict] = useState<{ v: MatchVerdict; heard: string; msg?: string } | null>(null)
@@ -51,6 +60,8 @@ export function MicTask({ phrase, amount, fill, onDone, hintOpen }: Props) {
   const [hint, setHint] = useState(!!hintOpen)
   const [choiceMode, setChoiceMode] = useState(!canMic)
   const [micError, setMicError] = useState<string | null>(null)
+  const [level, setLevel] = useState(0)
+  const [whisperMsg, setWhisperMsg] = useState<string | null>(null)
 
   const target = fillText(phrase.de, amount, fill, phrase.accusative)
   const targetRu = fillText(phrase.ru, amount, fill)
@@ -93,24 +104,74 @@ export function MicTask({ phrase, amount, fill, onDone, hintOpen }: Props) {
     if (v === 'ok') setTimeout(() => onDone('ok'), 700)
   }
 
+  const runWhisper = async (audio: Float32Array) => {
+    if (!whisperReady()) {
+      setWhisperMsg('Загружаю распознавание речи на устройство (≈80 МБ, только первый раз)…')
+    } else setWhisperMsg('Распознаю…')
+    const off = onWhisperProgress((p) => setWhisperMsg(p >= 100 ? 'Распознаю…' : `Загружаю распознавание речи: ${Math.round(p)}% (только первый раз)`))
+    try {
+      return await transcribe(audio)
+    } finally {
+      off()
+      setWhisperMsg(null)
+    }
+  }
+
   const listen = async () => {
     setMicError(null)
     setLive('')
     setVerdict(null)
-    setState('listening')
-    const r = await listenOnce(setLive)
-    if (r.error === 'not-allowed') {
-      setMicError('Нет доступа к микрофону. Разреши микрофон в настройках браузера или выбери вариант.')
-      setState('idle')
+    try {
+      await getMic()
+    } catch (e) {
+      setMicError(micErrorText(e as MicError))
       setChoiceMode(true)
       return
     }
-    if (!r.alternatives.length) {
-      setMicError(r.error === 'network' ? 'Нет интернета — распознавание речи работает онлайн.' : 'Ничего не услышала. Нажми и скажи ещё раз.')
+    setState('listening')
+    const mode = settings.recognizer === 'whisper' || sessionWhisper || !recognitionSupported() ? 'whisper' : 'browser'
+    try {
+      // запись идёт всегда — пригодится, если встроенное распознавание не сработает
+      const recording = recordUtterance(setLevel)
+      let alts: string[] = []
+      if (mode === 'browser') {
+        const r = await listenOnce(setLive)
+        alts = r.alternatives
+        if (!alts.length && settings.recognizer === 'auto' && r.error !== 'no-speech') sessionWhisper = true
+        if (!alts.length && settings.recognizer === 'auto') {
+          const audio = await recording
+          if (audio) {
+            setMicError('Встроенное распознавание браузера не ответило — распознаю на устройстве.')
+            const text = await runWhisper(audio)
+            if (text) {
+              sessionWhisper = true
+              alts = [text]
+            }
+          }
+        } else {
+          stopListening()
+          void recording
+        }
+      } else {
+        const audio = await recording
+        if (audio) {
+          const text = await runWhisper(audio)
+          if (text) alts = [text]
+        }
+      }
+      setLevel(0)
+      if (!alts.length) {
+        setMicError('Ничего не услышала. Нажми 🎤 и скажи фразу громче и ближе к микрофону.')
+        setState('idle')
+        return
+      }
+      setLive(alts[0])
+      evaluate(alts)
+    } catch (err) {
+      setLevel(0)
+      setMicError(`Ошибка распознавания: ${String(err).slice(0, 120)}`)
       setState('idle')
-      return
     }
-    evaluate(r.alternatives)
   }
 
   const pickChoice = (c: string) => {
@@ -134,7 +195,7 @@ export function MicTask({ phrase, amount, fill, onDone, hintOpen }: Props) {
   const finished = verdict?.v === 'ok'
 
   return (
-    <div className="rounded-2xl bg-white border-2 border-brand/30 p-3 space-y-2.5">
+    <div className={compact ? 'space-y-2' : 'rounded-2xl bg-white border-2 border-brand/30 p-3 space-y-2.5'}>
       <div className="flex items-start gap-2">
         <span className="text-xl">🗣️</span>
         <div className="flex-1">
@@ -153,24 +214,29 @@ export function MicTask({ phrase, amount, fill, onDone, hintOpen }: Props) {
               <div className="font-semibold">{target}</div>
               <div className="text-stone-500">{targetRu}</div>
             </div>
-            <button onClick={() => speak(target, { rate: 0.85 })} className="text-lg" aria-label="Послушать">🔊</button>
+            <button onClick={() => (amount === undefined && !fill ? playClip(cashierClipId(phrase.id), target) : speak(target, { rate: 0.85 }))} className="text-lg" aria-label="Послушать">🔊</button>
           </div>
           {phrase.tip && <div className="text-xs text-sky-800 mt-1">💡 {phrase.tip}</div>}
         </div>
       )}
 
       {!choiceMode ? (
-        <div className="flex flex-col items-center gap-1.5">
+        <div className={compact ? 'flex items-center gap-3' : 'flex flex-col items-center gap-1.5'}>
           <button
             onClick={listen}
             disabled={state === 'listening' || finished}
-            className={`w-20 h-20 rounded-full text-4xl text-white shadow-lg transition ${state === 'listening' ? 'bg-brand mic-live' : 'bg-brand active:scale-95'} disabled:opacity-60`}
+            className={`${compact ? 'w-14 h-14 text-2xl shrink-0' : 'w-20 h-20 text-4xl'} rounded-full text-white shadow-lg transition ${state === 'listening' ? 'bg-brand mic-live' : 'bg-brand active:scale-95'} disabled:opacity-60`}
             aria-label="Говорить"
           >
             🎤
           </button>
-          <div className="text-xs text-stone-500 min-h-4 text-center">
-            {state === 'listening' ? (live ? `«${live}»` : 'Слушаю… говори по-немецки') : finished ? '' : 'Нажми и скажи фразу'}
+          <div className={`text-xs text-stone-500 min-h-4 ${compact ? 'text-left flex-1' : 'text-center'}`}>
+            {state === 'listening' ? (live ? `«${live}»` : whisperMsg ?? 'Слушаю… говори по-немецки') : finished ? '' : 'Нажми и скажи фразу'}
+            {state === 'listening' && (
+              <div className="mt-1 h-1.5 w-24 rounded-full bg-stone-200 overflow-hidden">
+                <div className="h-full bg-emerald-500 transition-[width] duration-75" style={{ width: `${Math.round(level * 100)}%` }} />
+              </div>
+            )}
           </div>
         </div>
       ) : (

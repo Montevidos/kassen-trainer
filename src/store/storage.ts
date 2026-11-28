@@ -25,9 +25,10 @@ export interface Settings {
   changeMode: 'realistic' | 'mental'
   showRu: boolean // сразу показывать перевод реплик покупателя
   sound: boolean
+  recognizer: 'auto' | 'browser' | 'whisper' // auto: встроенное распознавание, при сбое — Whisper на устройстве
 }
 
-export const DEFAULT_SETTINGS: Settings = { level: 1, mic: true, rate: 0.9, changeMode: 'realistic', showRu: true, sound: true }
+export const DEFAULT_SETTINGS: Settings = { level: 1, mic: true, rate: 0.9, changeMode: 'realistic', showRu: true, sound: true, recognizer: 'auto' }
 
 const SKEY = 'kt.settings.v1'
 let settings = load(SKEY, DEFAULT_SETTINGS)

@@ -1,5 +1,6 @@
 import { PRODUCTS, ASK_ITEMS, type Product } from '../data/products'
 import { chance, pick, rand, type Rng } from './money'
+import type { VoiceId } from '../data/voiceLines'
 
 export interface BasketItem {
   uid: string
@@ -10,12 +11,25 @@ export interface BasketItem {
 
 export type CustomerEvent = 'wo' | 'faster' | 'forgot' | 'tuete'
 
+export interface Look {
+  skin: string
+  hair: string
+  shirt: string
+  pants: string
+  height: number // метры
+  hairStyle: 'short' | 'long' | 'bald' | 'bun' | 'cap'
+  glasses?: boolean
+  beard?: boolean
+}
+
 export interface Persona {
   name: string
   emoji: string
   pitch: number
   voiceIndex: number
-  greeting: string
+  voice: VoiceId
+  look: Look
+  greeting: string // id реплики из CUSTOMER_VOICE
 }
 
 export interface Customer {
@@ -37,21 +51,21 @@ export interface Customer {
 }
 
 const ADULTS: Omit<Persona, 'greeting'>[] = [
-  { name: 'Frau Becker', emoji: '👵', pitch: 1.2, voiceIndex: 0 },
-  { name: 'Herr Schmidt', emoji: '👨‍🦳', pitch: 0.8, voiceIndex: 1 },
-  { name: 'Frau Yılmaz', emoji: '👩', pitch: 1.1, voiceIndex: 0 },
-  { name: 'Herr Weber', emoji: '🧔', pitch: 0.85, voiceIndex: 1 },
-  { name: 'Frau Nowak', emoji: '👩‍🦰', pitch: 1.05, voiceIndex: 2 },
-  { name: 'Herr Fischer', emoji: '👨‍💼', pitch: 0.9, voiceIndex: 3 },
-  { name: 'Frau Schulz', emoji: '👩‍🍼', pitch: 1.15, voiceIndex: 2 },
-  { name: 'Herr Klein', emoji: '👷', pitch: 0.75, voiceIndex: 1 },
+  { name: 'Frau Becker', emoji: '👵', pitch: 1.2, voiceIndex: 0, voice: 'F1', look: { skin: '#f1c9a5', hair: '#d8d8d8', shirt: '#8e5a9e', pants: '#3b3b4f', height: 1.6, hairStyle: 'bun', glasses: true } },
+  { name: 'Herr Schmidt', emoji: '👨‍🦳', pitch: 0.8, voiceIndex: 1, voice: 'M1', look: { skin: '#eac0a0', hair: '#cfcfcf', shirt: '#4f6d8f', pants: '#5a4a3a', height: 1.76, hairStyle: 'short', glasses: true } },
+  { name: 'Frau Yılmaz', emoji: '👩', pitch: 1.1, voiceIndex: 0, voice: 'F2', look: { skin: '#c99a73', hair: '#2b1d14', shirt: '#d9534f', pants: '#2f3e5c', height: 1.64, hairStyle: 'long' } },
+  { name: 'Herr Weber', emoji: '🧔', pitch: 0.85, voiceIndex: 1, voice: 'M2', look: { skin: '#e8b996', hair: '#6b4426', shirt: '#2e7d4f', pants: '#2b2b2b', height: 1.82, hairStyle: 'short', beard: true } },
+  { name: 'Frau Nowak', emoji: '👩‍🦰', pitch: 1.05, voiceIndex: 2, voice: 'F1', look: { skin: '#f3cfb3', hair: '#b5532a', shirt: '#f0ad4e', pants: '#40516b', height: 1.68, hairStyle: 'long' } },
+  { name: 'Herr Fischer', emoji: '👨‍💼', pitch: 0.9, voiceIndex: 3, voice: 'M1', look: { skin: '#deb08c', hair: '#2a2a2a', shirt: '#1f3b63', pants: '#22252b', height: 1.8, hairStyle: 'short' } },
+  { name: 'Frau Schulz', emoji: '👩‍🍼', pitch: 1.15, voiceIndex: 2, voice: 'F2', look: { skin: '#f0c4a2', hair: '#e2c068', shirt: '#5bc0de', pants: '#4a4a4a', height: 1.66, hairStyle: 'bun' } },
+  { name: 'Herr Klein', emoji: '👷', pitch: 0.75, voiceIndex: 1, voice: 'M2', look: { skin: '#d7a27c', hair: '#3a2a1a', shirt: '#ff8c1a', pants: '#2c3e50', height: 1.78, hairStyle: 'cap' } },
 ]
 const YOUNG: Omit<Persona, 'greeting'>[] = [
-  { name: 'Jonas Becker', emoji: '🧑', pitch: 1.0, voiceIndex: 3 },
-  { name: 'Lea Wagner', emoji: '👧', pitch: 1.3, voiceIndex: 0 },
-  { name: 'Finn Hoffmann', emoji: '👦', pitch: 1.1, voiceIndex: 1 },
+  { name: 'Jonas Becker', emoji: '🧑', pitch: 1.0, voiceIndex: 3, voice: 'M2', look: { skin: '#f0c8a8', hair: '#7a5230', shirt: '#222222', pants: '#3d5a80', height: 1.8, hairStyle: 'short' } },
+  { name: 'Lea Wagner', emoji: '👧', pitch: 1.3, voiceIndex: 0, voice: 'F1', look: { skin: '#f6d2b8', hair: '#e9c46a', shirt: '#e76f51', pants: '#264653', height: 1.65, hairStyle: 'long' } },
+  { name: 'Finn Hoffmann', emoji: '👦', pitch: 1.1, voiceIndex: 1, voice: 'M1', look: { skin: '#eec1a0', hair: '#4a3020', shirt: '#2a9d8f', pants: '#1d3557', height: 1.72, hairStyle: 'cap' } },
 ]
-const GREETINGS = ['Hallo!', 'Guten Tag!', 'Moin!', 'Hallo, guten Tag.', 'Hi!']
+const GREETINGS = ['hallo', 'guten_tag', 'moin', 'hallo_gt', 'morgen']
 
 const LEVEL = {
   1: { items: [2, 5], plu: 0, pfand: 0.2, multi: 0.1, age: 0, card: 0.25, payback: 0.3, events: 0, storno: 0, pfandbon: 0, declined: 0, cashback: 0, tuete: 0.2 },
@@ -150,7 +164,7 @@ export function generateCustomer(id: number, level: 1 | 2 | 3, rng: Rng, forced?
     pay,
     cardDeclined: forced === 'declined' || (pay === 'card' && !forced && chance(rng, L.declined)),
     cashback,
-    pfandbon: forced === 'pfandbon' || (!forced && chance(rng, L.pfandbon)) ? rand(rng, 1, 24) * 25 : 0,
+    pfandbon: forced === 'pfandbon' || (!forced && chance(rng, L.pfandbon)) ? capPfandbon(rand(rng, 1, 24) * 25, items) : 0,
     stornoUid,
     event,
     askItem: event === 'wo' ? pick(rng, ASK_ITEMS) : null,
@@ -158,6 +172,13 @@ export function generateCustomer(id: number, level: 1 | 2 | 3, rng: Rng, forced?
     wantsBon: chance(rng, 0.35),
     shortCoins: forced === 'shortCoins' || (!forced && level === 3 && chance(rng, 0.2)),
   }
+}
+
+/** Pfandbon не больше покупки (иначе пришлось бы выплачивать разницу). */
+function capPfandbon(cents: number, items: BasketItem[]): number {
+  const itemsTotal = items.reduce((a, i) => a + linePrice(i), 0)
+  const max = Math.floor((itemsTotal - 100) / 25) * 25
+  return Math.max(0, Math.min(cents, max))
 }
 
 /** Цена позиции (центы): весовой товар — по весу, плюс залог. */
