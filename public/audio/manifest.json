@@ -166,12 +166,14 @@
   "warnings": 1
  },
  "c-F1-na_gut": {
-  "key": "redo",
+  "key": "7d284caf558f",
   "text": "Na gut.",
   "voice": "F1",
-  "sec": 1.22,
+  "sec": 1.34,
   "warnings": 0,
-  "retry": 1
+  "retry": 1,
+  "qa": "ok",
+  "heard": "Na gut."
  },
  "c-F1-storno": {
   "key": "467c40b215c5",
