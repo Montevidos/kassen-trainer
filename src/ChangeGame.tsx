@@ -319,7 +319,7 @@ export default function ChangeGame() {
     } else {
       sfx.error()
       miss()
-      setFb({ kind: 'fail', text: `Ты дала ${formatEuro(g)}, а нужно ${formatEuro(change)} — ${g > change ? 'слишком много' : 'слишком мало'}. Попробуй ещё.` })
+      setFb({ kind: 'fail', text: `Неверно — ${g > change ? 'слишком много' : 'слишком мало'}. Пересчитай и попробуй ещё.` })
     }
   }
 
@@ -480,7 +480,6 @@ export default function ChangeGame() {
           <div className="rounded-xl bg-stone-800 p-2 min-h-14">
             <div className="flex justify-between text-[11px] text-stone-300 mb-1">
               <span>В руке — тапни, чтобы вернуть в кассу</span>
-              {level === 1 && <span className="font-mono">{formatEuro(sum(tray))}</span>}
             </div>
             <div className="flex flex-wrap gap-1">
               {tray.map((d, i) => (
