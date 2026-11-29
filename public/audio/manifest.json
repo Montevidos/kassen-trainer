@@ -3110,16 +3110,6 @@
   "qa": "ok",
   "heard": "Das macht 35 Euro 76."
  },
- "n-3779": {
-  "key": "redo",
-  "text": "Das macht siebenunddreißig Euro neunundsiebzig.",
-  "voice": "F2",
-  "sec": 3.98,
-  "warnings": 0,
-  "retry": 1,
-  "qa": "best-effort",
-  "heard": "Das macht 37,39,79. Eint!"
- },
  "n-3838": {
   "key": "3d7a0e160745",
   "text": "Das macht achtunddreißig Euro achtunddreißig.",
@@ -3251,14 +3241,14 @@
   "heard": "Das macht 51,29 €."
  },
  "n-5139": {
-  "key": "redo",
+  "key": "22df0480ff78",
   "text": "Das macht einundfünfzig Euro neununddreißig.",
   "voice": "F1",
-  "sec": 3.26,
+  "sec": 3.74,
   "warnings": 1,
   "retry": 1,
-  "qa": "best-effort",
-  "heard": "Es macht 31 Euro 39."
+  "qa": "ok",
+  "heard": "Das macht 51 Euro 39."
  },
  "n-5249": {
   "key": "b1cf332d5126",
@@ -3491,14 +3481,14 @@
   "heard": "Das macht 82 Euro 13."
  },
  "n-8669": {
-  "key": "redo",
+  "key": "f13583d1dcfa",
   "text": "Das macht sechsundachtzig Euro neunundsechzig.",
   "voice": "F1",
-  "sec": 4.78,
-  "warnings": 0,
+  "sec": 3.38,
+  "warnings": 1,
   "retry": 1,
   "qa": "best-effort",
-  "heard": "Das macht 86,69 €. Ein Einterd?"
+  "heard": "Das macht 86,69 €."
  },
  "n-8940": {
   "key": "3063f82b6ecf",
@@ -3949,5 +3939,85 @@
   "retry": 0,
   "qa": "ok",
   "heard": "Bar, ich zahle mit Kleingeld, ich hab so viele Münzen."
+ },
+ "c-M2-wants_coins": {
+  "key": "896fd5b514fe",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "M2",
+  "sec": 4.24,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld."
+ },
+ "c-M2-split_5": {
+  "key": "89820a3c8331",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "M2",
+  "sec": 3.68,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 5 Euro Bar und den Rest mit Karte."
+ },
+ "c-M2-split_10": {
+  "key": "2b69173a83c9",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "M2",
+  "sec": 3.76,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 10 Euro bar und den Rest mit Karte."
+ },
+ "c-M2-split_20": {
+  "key": "43f5dbbdaa2a",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "M2",
+  "sec": 3.52,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 20 Euro bar und den Rest mit Karte."
+ },
+ "c-M2-complaint": {
+  "key": "c746c6a3a28f",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "M2",
+  "sec": 3.04,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment mal, sie haben mir so wenig ausgegeben."
+ },
+ "c-M2-complaint_sorry": {
+  "key": "8afe00d11465",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "M2",
+  "sec": 2.2,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach so, stimmt Entschuldigung."
+ },
+ "c-M2-complaint_thanks": {
+  "key": "e250f805f31b",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "M2",
+  "sec": 1.44,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Okay, jetzt stimmt es."
+ },
+ "c-M2-exchange": {
+  "key": "3b8a84fa7609",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
+  "voice": "M2",
+  "sec": 3.04,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo, können Sie mir einen 50er wixeln?"
  }
 }
