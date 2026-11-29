@@ -12,20 +12,13 @@ export default defineConfig({
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,webmanifest}'],
-        globIgnores: ['**/*.wasm'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        runtimeCaching: [
-          { urlPattern: /\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'wasm', expiration: { maxEntries: 4 } } },
-          // озвучка: кэшируется при первом проигрывании, обновление сайта от неё не зависит
-          { urlPattern: /\/audio\/.*\.mp3$/, handler: 'CacheFirst', options: { cacheName: 'voices', expiration: { maxEntries: 600 } } },
-          { urlPattern: /\/audio\/manifest\.json$/, handler: 'NetworkFirst', options: { cacheName: 'voice-manifest' } },
-        ],
       },
       includeAssets: ['icon.svg'],
       manifest: {
         name: 'Kassen-Trainer',
         short_name: 'Kasse',
-        description: 'Тренажёр кассира: сдача и немецкий на кассе',
+        description: 'Тренажёр кассира: сдача из кассового ящика',
         lang: 'ru',
         theme_color: '#d7141a',
         background_color: '#fff8e6',
@@ -38,6 +31,5 @@ export default defineConfig({
     }),
   ],
   test: { environment: 'node' },
-  worker: { format: 'es' },
   build: { chunkSizeWarningLimit: 2000 },
 })
