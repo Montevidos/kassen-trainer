@@ -1,19 +1,19 @@
-// Тренажёр сдачи: сумма и деньги покупателя сверху, открытый 3D-кассовый ящик — тапай купюры и монеты.
+// Тренажёр сдачи: табло кассы, деньги покупателя и открытый 3D-кассовый ящик — тапай купюры и монеты.
+// Кроме обычных покупателей бывают ситуации: мелочь после ввода, нет мелочи в кассе, дал меньше, «passt genau»,
+// сдача монетами, размен, крупная купюра, жалоба на сдачу.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { describePieces, formatEuro, generateCashPayment, optimalChange, rand, seededRng, sum } from './engine/money'
+import { bestChange, describePieces, DRAWER_DENOMS, formatEuro, optimalChange, seededRng, sum } from './engine/money'
 import { coinTexture, noteTexture, tagTexture } from './game/textures'
 import { MoneyRow } from './components/Money'
 import { sfx } from './speech/sfx'
+import { KIND_LABEL, LEVELS, makeRound, type Level, type Round } from './rounds'
 
 const ROUNDS = 10
-type Level = 1 | 2 | 3
-const LEVELS: { n: Level; label: string; max: number }[] = [
-  { n: 1, label: 'до 20 €', max: 2000 },
-  { n: 2, label: 'до 60 €', max: 6000 },
-  { n: 3, label: 'до 150 €', max: 15000 },
-]
+
+/** Только для разработки: #kind=late — всегда эта ситуация. */
+const DEV_KIND = import.meta.env.DEV ? (new URLSearchParams(location.hash.slice(1)).get('kind') as Round['kind'] | null) ?? undefined : undefined
 
 function load<T>(k: string, d: T): T {
   try {
@@ -28,19 +28,6 @@ function save(k: string, v: unknown) {
     localStorage.setItem(k, JSON.stringify(v))
   } catch {
     /* ignore */
-  }
-}
-
-interface Task { total: number; given: number[] }
-
-function makeTask(rng: () => number, level: Level): Task {
-  const max = LEVELS[level - 1].max
-  for (;;) {
-    let total = rand(rng, 50, max)
-    if (level === 1 && rng() < 0.5) total = Math.round(total / 10) * 10 || 50
-    const pay = generateCashPayment(total, rng, level === 1 ? 2 : 3)
-    const given = [...pay.pieces, ...pay.lateCoins]
-    if (sum(given) > total) return { total, given }
   }
 }
 
@@ -83,7 +70,7 @@ function Coin({ d, y = 0, x = 0, z = 0 }: { d: number; y?: number; x?: number; z
   )
 }
 
-function Slot({ d, x, z, w, depth, onTake, flash }: { d: number; x: number; z: number; w: number; depth: number; onTake: (d: number) => void; flash: number }) {
+function Slot({ d, x, z, w, depth, onTake, flash, empty }: { d: number; x: number; z: number; w: number; depth: number; onTake: (d: number) => void; flash: number; empty: boolean }) {
   const note = d >= 500
   const ref = useRef<THREE.Group>(null)
   const lift = useRef(0)
@@ -96,18 +83,18 @@ function Slot({ d, x, z, w, depth, onTake, flash }: { d: number; x: number; z: n
     ref.current.position.y = lift.current * 0.012
   })
   const tex = useMemo(() => (note ? noteTexture(d) : null), [d, note])
-  const label = useMemo(() => tagTexture(d >= 100 ? `${d / 100} €` : `${d} ct`, note ? '#ffffff' : '#ffd400'), [d, note])
+  const label = useMemo(() => (empty ? tagTexture('leer', '#c1121f') : tagTexture(d >= 100 ? `${d / 100} €` : `${d} ct`, note ? '#ffffff' : '#ffd400')), [d, note, empty])
   return (
-    <group position={[x, 0, z]} onClick={(e) => { e.stopPropagation(); onTake(d) }}>
+    <group position={[x, 0, z]} onClick={(e) => { e.stopPropagation(); if (!empty) onTake(d) }}>
       {/* ячейка */}
       <mesh position={[0, -0.003, 0]} receiveShadow>
         <boxGeometry args={[w - 0.006, 0.004, depth]} />
-        <meshStandardMaterial color="#2b2f33" roughness={0.9} />
+        <meshStandardMaterial color={empty ? '#3a2020' : '#2b2f33'} roughness={0.9} />
       </mesh>
       <mesh visible={false} position={[0, 0.02, 0]}>
         <boxGeometry args={[w, 0.05, depth]} />
       </mesh>
-      <group ref={ref}>
+      <group ref={ref} visible={!empty}>
         {note ? (
           <>
             {[0, 1, 2, 3, 4, 5].map((k) => (
@@ -140,7 +127,7 @@ function Slot({ d, x, z, w, depth, onTake, flash }: { d: number; x: number; z: n
   )
 }
 
-function Drawer({ onTake, flash }: { onTake: (d: number) => void; flash: Record<number, number> }) {
+function Drawer({ onTake, flash, empty }: { onTake: (d: number) => void; flash: Record<number, number>; empty: number[] }) {
   const noteDepth = 0.19
   const coinDepth = 0.12
   return (
@@ -162,10 +149,10 @@ function Drawer({ onTake, flash }: { onTake: (d: number) => void; flash: Record<
         <meshStandardMaterial color="#3a3f45" />
       </mesh>
       {NOTE_SLOTS.map((d, i) => (
-        <Slot key={d} d={d} x={-W / 2 + W / 8 + i * (W / 4)} z={-(coinDepth / 2) - 0.005} w={W / 4} depth={noteDepth} onTake={onTake} flash={flash[d] ?? 0} />
+        <Slot key={d} d={d} x={-W / 2 + W / 8 + i * (W / 4)} z={-(coinDepth / 2) - 0.005} w={W / 4} depth={noteDepth} onTake={onTake} flash={flash[d] ?? 0} empty={empty.includes(d)} />
       ))}
       {COIN_SLOTS.map((d, i) => (
-        <Slot key={d} d={d} x={-W / 2 + W / 16 + i * (W / 8)} z={noteDepth / 2 + 0.005} w={W / 8} depth={coinDepth} onTake={onTake} flash={flash[d] ?? 0} />
+        <Slot key={d} d={d} x={-W / 2 + W / 16 + i * (W / 8)} z={noteDepth / 2 + 0.005} w={W / 8} depth={coinDepth} onTake={onTake} flash={flash[d] ?? 0} empty={empty.includes(d)} />
       ))}
       {/* пол вокруг */}
       <mesh position={[0, -0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -177,40 +164,131 @@ function Drawer({ onTake, flash }: { onTake: (d: number) => void; flash: Record<
 }
 
 // ---------- экран ----------
+type Phase = 'decide' | 'wait' | 'give' | 'ask' | 'complaint' | 'done'
+type Fb = { kind: 'ok' | 'close' | 'fail' | 'info'; text: string } | null
+
 export default function ChangeGame() {
   const [level, setLevel] = useState<Level>(() => load('kt.cg.level', 1))
   const [showChange, setShowChange] = useState<boolean>(() => load('kt.cg.show', true))
   const rng = useMemo(() => seededRng(Date.now() % 1e9), [])
-  const [task, setTask] = useState<Task>(() => makeTask(rng, level))
-  const [round, setRound] = useState(1)
+  const [round, setRound] = useState<Round>(() => makeRound(rng, level, DEV_KIND))
+  const [n, setN] = useState(1)
   const [correct, setCorrect] = useState(0)
-  const [firstTry, setFirstTry] = useState(true)
+  const [, setFirstTry] = useState(true)
+  const firstRef = useRef(true)
+  const [counter, setCounter] = useState<number[]>(round.given) // деньги покупателя на столе
+  const [typed, setTyped] = useState<number | null>(null) // что «введено» в кассу (для табло)
+  const [phase, setPhase] = useState<Phase>('give')
   const [tray, setTray] = useState<number[]>([])
-  const [fb, setFb] = useState<{ kind: 'ok' | 'close' | 'fail'; text: string } | null>(null)
-  const [solved, setSolved] = useState(false)
+  const [lastGiven, setLastGiven] = useState<number[]>([])
+  const [fb, setFb] = useState<Fb>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const [finished, setFinished] = useState(false)
   const [revealed, setRevealed] = useState(false)
+  const [asked, setAsked] = useState(false)
+  const [askedCoins, setAskedCoins] = useState<number[]>([])
   const [flash, setFlash] = useState<Record<number, number>>({})
   const start = useRef(Date.now())
+  const timers = useRef<number[]>([])
   const best = load<Record<string, number>>('kt.cg.best', {})
 
-  const change = sum(task.given) - task.total
+  // монеты, которые дал покупатель, теперь есть в кассе; остальные ячейки по-прежнему пустые
+  const empty = round.empty.filter((d) => !askedCoins.includes(d))
+  const onCounter = sum(counter)
+  const change = onCounter - round.total
+  const isExchange = round.kind === 'exchange'
 
-  const restart = (lvl = level) => {
-    setTask(makeTask(rng, lvl))
-    setRound(1)
-    setCorrect(0)
-    setFirstTry(true)
+  // начало раунда
+  useEffect(() => {
+    timers.current.forEach(clearTimeout)
+    timers.current = []
+    setCounter(round.given)
     setTray([])
     setFb(null)
-    setSolved(false)
-    setFinished(false)
+    setNotice(null)
     setRevealed(false)
+    setAsked(false)
+    setAskedCoins([])
+    setFirstTry(true)
+    firstRef.current = true
+    setLastGiven([])
+    if (round.kind === 'tooLittle' || round.kind === 'claimsExact') {
+      setPhase('decide')
+      setTyped(null)
+    } else {
+      setPhase('give')
+      setTyped(sum(round.given))
+    }
+    if (round.later.length) {
+      timers.current.push(window.setTimeout(() => {
+        sfx.coin()
+        setCounter((c) => [...c, ...round.later])
+        setNotice(`Покупатель доложил ${describePieces(round.later)} уже после ввода. Касса посчитала сдачу без них — посчитай сама: ${formatEuro(sum(round.given) + sum(round.later))} − ${formatEuro(round.total)}.`)
+      }, 1800))
+    }
+    return () => timers.current.forEach(clearTimeout)
+  }, [round])
+
+  const miss = () => {
+    firstRef.current = false
+    setFirstTry(false)
+  }
+
+  const restart = (lvl = level) => {
+    setRound(makeRound(rng, lvl, DEV_KIND))
+    setN(1)
+    setCorrect(0)
+    setFinished(false)
     start.current = Date.now()
   }
 
+  const finishRound = (ok: boolean, text: string, kind: 'ok' | 'close' = 'ok') => {
+    if (ok && firstRef.current) setCorrect((c) => c + 1)
+    setRevealed(true)
+    setFb({ kind, text })
+    setPhase('done')
+  }
+
+  // «дал меньше» / «passt genau»: решить, хватает ли денег
+  const decide = (enough: boolean) => {
+    const short = onCounter < round.total
+    if (enough === !short) {
+      sfx.ok()
+      if (!short) {
+        setTyped(onCounter)
+        setPhase('give')
+        return
+      }
+    } else {
+      sfx.error()
+      miss()
+      setFb({ kind: 'fail', text: short ? `Нет, не хватает! На столе ${formatEuro(onCounter)}, а нужно ${formatEuro(round.total)} — не хватает ${formatEuro(round.total - onCounter)}. Покупатель докладывает…` : 'Денег хватает — посчитай ещё раз.' })
+      if (!short) return
+    }
+    // покупатель докладывает
+    if (enough === !short) setFb({ kind: 'info', text: `Верно, не хватает ${formatEuro(round.total - onCounter)}. Покупатель: «Oh, Entschuldigung!» — и докладывает.` })
+    setPhase('wait')
+    setTyped(null)
+    timers.current.push(window.setTimeout(() => {
+      sfx.coin()
+      const all = [...counter, ...round.rest]
+      setCounter(all)
+      setTyped(sum(all))
+      if (sum(all) === round.total) finishRound(true, 'Теперь ровно — сдачи нет. Верно!')
+      else {
+        setPhase('give')
+        setFb(null)
+      }
+    }, 1800))
+  }
+
   const take = (d: number) => {
-    if (solved) return
+    if (phase !== 'give') return
+    if (isExchange && d === 5000) {
+      sfx.error()
+      setFb({ kind: 'fail', text: 'Это та же пятидесятка — для размена нужны купюры помельче.' })
+      return
+    }
     d >= 500 ? sfx.key() : sfx.coin()
     setTray((t) => [...t, d])
     setFlash((f) => ({ ...f, [d]: (f[d] ?? 0) + 1 }))
@@ -218,26 +296,65 @@ export default function ChangeGame() {
   }
 
   const give = () => {
+    if (!tray.length || phase !== 'give') return
     const g = sum(tray)
-    if (!tray.length) return
-    const opt = optimalChange(change)
+    if (round.kind === 'wantsCoins' && tray.some((d) => d >= 500)) {
+      sfx.error()
+      miss()
+      setFb({ kind: 'fail', text: 'Покупатель просил сдачу только монетами («nur in Münzen») — без купюр.' })
+      return
+    }
+    const avail = DRAWER_DENOMS.filter((d) => !empty.includes(d) && !(round.kind === 'wantsCoins' && d >= 500) && !(isExchange && d === 5000))
     if (g === change) {
       sfx.ok()
-      if (firstTry) setCorrect((c) => c + 1)
-      setSolved(true)
-      setRevealed(true)
-      setFb(tray.length > opt.length
-        ? { kind: 'close', text: `Верно! Но удобнее меньше монет: ${describePieces(opt)}` }
-        : { kind: 'ok', text: `Верно! ${formatEuro(change)}` })
+      const opt = bestChange(change, avail) ?? optimalChange(change)
+      setLastGiven(tray)
+      if (round.kind === 'complaint') {
+        setPhase('complaint')
+        setFb({ kind: 'info', text: '😠 «Moment mal, Sie haben mir zu wenig rausgegeben!» — Покупатель говорит, что ты недодала сдачи.' })
+        return
+      }
+      if (tray.length > opt.length) finishRound(true, `Сумма верная! Но удобнее меньше монет: ${describePieces(opt)}`, 'close')
+      else finishRound(true, isExchange ? `Размен верный: ${describePieces(tray)}` : `Верно! ${formatEuro(change)}`)
     } else {
       sfx.error()
-      setFirstTry(false)
+      miss()
       setFb({ kind: 'fail', text: `Ты дала ${formatEuro(g)}, а нужно ${formatEuro(change)} — ${g > change ? 'слишком много' : 'слишком мало'}. Попробуй ещё.` })
     }
   }
 
+  const ask = (cents: number) => {
+    const avail = DRAWER_DENOMS.filter((d) => !empty.includes(d))
+    if (!bestChange(change + cents, avail)) {
+      sfx.error()
+      miss()
+      setFb({ kind: 'fail', text: `С ${cents} ct сдача будет ${formatEuro(change + cents)} — её всё равно не собрать без ${round.empty.map((d) => `${d} ct`).join(', ')}.` })
+      return
+    }
+    sfx.coin()
+    const coins = optimalChange(cents, [200, 100, 50, 20, 10, 5, 2, 1])
+    setCounter((c) => [...c, ...coins])
+    setTyped((t) => (t ?? 0) + cents)
+    setAsked(true)
+    setAskedCoins(coins)
+    setPhase('give')
+    setFb({ kind: 'info', text: `Покупатель дал ещё ${cents} ct. Сдача теперь ${formatEuro(change + cents)}.` })
+  }
+
+  const complaint = (customerRight: boolean) => {
+    if (customerRight) {
+      sfx.error()
+      miss()
+      finishRound(false, `Нет! Сдача была верной: ${formatEuro(onCounter)} − ${formatEuro(round.total)} = ${formatEuro(change)}, ты дала ${describePieces(lastGiven)}. Не доплачивай — иначе в кассе будет недостача.`)
+      setFb((f) => (f ? { ...f, kind: 'fail' } : f))
+    } else {
+      sfx.ok()
+      finishRound(true, 'Правильно: ты спокойно пересчитала — сдача верная. Покупатель: «Ach so, Entschuldigung!»')
+    }
+  }
+
   const next = () => {
-    if (round >= ROUNDS) {
+    if (n >= ROUNDS) {
       const secs = Math.round((Date.now() - start.current) / 1000)
       if (correct === ROUNDS) {
         const key = `l${level}`
@@ -246,16 +363,13 @@ export default function ChangeGame() {
       setFinished(true)
       return
     }
-    setRound((r) => r + 1)
-    setTask(makeTask(rng, level))
-    setTray([])
-    setFb(null)
-    setSolved(false)
-    setFirstTry(true)
-    setRevealed(false)
+    setN((x) => x + 1)
+    setRound(makeRound(rng, level, DEV_KIND))
   }
 
-  const fbColor = fb?.kind === 'ok' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : fb?.kind === 'close' ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-red-50 border-red-300 text-red-900 shake'
+  const fbColor = fb?.kind === 'ok' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : fb?.kind === 'close' ? 'bg-amber-50 border-amber-300 text-amber-900'
+    : fb?.kind === 'info' ? 'bg-sky-50 border-sky-300 text-sky-900' : 'bg-red-50 border-red-300 text-red-900 shake'
+  const lcdChange = typed !== null ? typed - round.total : null
 
   return (
     <div className="fixed inset-0 flex flex-col bg-[#3a3530] select-none overflow-hidden">
@@ -269,25 +383,37 @@ export default function ChangeGame() {
                 className={`text-xs rounded-full px-2 py-1 font-semibold ${level === l.n ? 'bg-sun text-ink' : 'bg-white/15'}`}>{l.label}</button>
             ))}
           </div>
-          <div className="text-sm font-mono">{round}/{ROUNDS} ✓{correct}</div>
+          <div className="text-sm font-mono">{n}/{ROUNDS} ✓{correct}</div>
         </div>
       </div>
 
       {/* табло кассы + деньги покупателя */}
       <div className="shrink-0 px-2 pt-2 max-w-lg mx-auto w-full space-y-1.5">
         <div className="lcd rounded-xl px-3 py-2 border-4 border-stone-700">
-          <div className="flex justify-between text-lg"><span>SUMME</span><b className="tabular-nums">{formatEuro(task.total)}</b></div>
-          <div className="flex justify-between text-sm opacity-80"><span>BAR gegeben</span><span className="tabular-nums">{formatEuro(sum(task.given))}</span></div>
-          <div className="flex justify-between text-xl text-sun font-bold">
-            <span>RÜCKGELD</span>
-            {showChange || revealed
-              ? <span className="tabular-nums">{formatEuro(change)}</span>
-              : <button onClick={() => setRevealed(true)} className="text-sm underline">??? показать</button>}
-          </div>
+          {isExchange ? (
+            <div className="flex justify-between text-xl text-sun font-bold"><span>WECHSELN</span><span className="tabular-nums">50,00 €</span></div>
+          ) : (
+            <>
+              <div className="flex justify-between text-lg"><span>SUMME</span><b className="tabular-nums">{formatEuro(round.total)}</b></div>
+              <div className="flex justify-between text-sm opacity-80"><span>BAR gegeben</span><span className="tabular-nums">{typed !== null ? formatEuro(typed) : '— посчитай деньги'}</span></div>
+              <div className="flex justify-between text-xl text-sun font-bold">
+                <span>{lcdChange !== null && lcdChange < 0 ? 'REST' : 'RÜCKGELD'}</span>
+                {lcdChange === null ? <span className="text-sm">—</span>
+                  : showChange || revealed ? <span className="tabular-nums">{formatEuro(Math.abs(lcdChange))}</span>
+                    : <button onClick={() => setRevealed(true)} className="text-sm underline">??? показать</button>}
+              </div>
+            </>
+          )}
         </div>
         <div className="rounded-xl bg-amber-100 border border-amber-300 px-2 py-1">
-          <div className="text-[11px] text-amber-900">Покупатель дал:</div>
-          <MoneyRow pieces={task.given} small />
+          <div className="flex justify-between text-[11px] text-amber-900">
+            <span>Покупатель дал:</span>
+            {round.kind !== 'normal' && <span className="font-semibold">⚡ {KIND_LABEL[round.kind]}</span>}
+          </div>
+          <MoneyRow pieces={counter} small />
+          {round.line && (
+            <div className="text-xs mt-1 text-amber-950"><b>«{round.line.de}»</b> <span className="opacity-70">— {round.line.ru}</span></div>
+          )}
         </div>
       </div>
 
@@ -299,8 +425,11 @@ export default function ChangeGame() {
           <directionalLight position={[0.3, 1.5, 0.6]} intensity={1.6} />
           <directionalLight position={[-0.5, 1, -0.5]} intensity={0.4} />
           <Rig />
-          <Drawer onTake={take} flash={flash} />
+          <Drawer onTake={take} flash={flash} empty={empty} />
         </Canvas>
+        {notice && phase === 'give' && (
+          <div className="absolute top-1 inset-x-2 max-w-lg mx-auto rounded-xl bg-sky-50/95 border border-sky-300 text-sky-900 text-xs px-3 py-1.5">⚠️ {notice}</div>
+        )}
         {finished && (
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl p-5 text-center w-full max-w-sm space-y-2">
@@ -314,29 +443,66 @@ export default function ChangeGame() {
         )}
       </div>
 
-      {/* лоток + кнопки */}
+      {/* низ */}
       <div className="shrink-0 safe-bottom px-2 pt-1.5 max-w-lg mx-auto w-full space-y-1.5">
         {fb && <div className={`rounded-xl border px-3 py-1.5 text-sm ${fbColor}`}>{fb.text}</div>}
-        <div className="rounded-xl bg-stone-800 p-2 min-h-14">
-          <div className="flex justify-between text-[11px] text-stone-300 mb-1">
-            <span>В руке — тапни, чтобы вернуть в кассу</span>
-            {level === 1 && <span className="font-mono">{formatEuro(sum(tray))}</span>}
+
+        {phase === 'decide' && (
+          <>
+            <div className="text-xs text-stone-300 text-center">Посчитай деньги на столе. Хватает?</div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button onClick={() => decide(true)} className="rounded-xl bg-emerald-600 text-white py-3.5 font-bold">Хватает</button>
+              <button onClick={() => decide(false)} className="rounded-xl bg-brand text-white py-3.5 font-bold">Не хватает</button>
+            </div>
+          </>
+        )}
+
+        {phase === 'ask' && (
+          <>
+            <div className="text-xs text-stone-300 text-center">Сколько центов попросить у покупателя, чтобы сдачу можно было собрать?</div>
+            <div className="grid grid-cols-4 gap-1.5">
+              {round.askOptions.map((c) => (
+                <button key={c} onClick={() => ask(c)} className="rounded-xl bg-sun text-ink py-3 font-bold">{c} ct</button>
+              ))}
+            </div>
+            <button onClick={() => setPhase('give')} className="w-full text-sm text-stone-300 py-1">← назад к ящику</button>
+          </>
+        )}
+
+        {phase === 'complaint' && (
+          <div className="grid grid-cols-2 gap-1.5">
+            <button onClick={() => complaint(true)} className="rounded-xl bg-stone-200 text-ink py-3.5 font-semibold">Он прав — доплатить</button>
+            <button onClick={() => complaint(false)} className="rounded-xl bg-emerald-600 text-white py-3.5 font-bold">Сдача верная</button>
           </div>
-          <div className="flex flex-wrap gap-1">
-            {tray.map((d, i) => (
-              <button key={i} onClick={() => !solved && setTray((t) => t.filter((_, j) => j !== i))} className="pop">
-                <MoneyRow pieces={[d]} small />
-              </button>
-            ))}
-            {!tray.length && <span className="text-stone-400 text-sm py-1.5">пусто — тапай купюры и монеты в ящике</span>}
+        )}
+
+        {(phase === 'give' || phase === 'done') && (
+          <div className="rounded-xl bg-stone-800 p-2 min-h-14">
+            <div className="flex justify-between text-[11px] text-stone-300 mb-1">
+              <span>В руке — тапни, чтобы вернуть в кассу</span>
+              {level === 1 && <span className="font-mono">{formatEuro(sum(tray))}</span>}
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {tray.map((d, i) => (
+                <button key={i} onClick={() => phase === 'give' && setTray((t) => t.filter((_, j) => j !== i))} className="pop">
+                  <MoneyRow pieces={[d]} small />
+                </button>
+              ))}
+              {!tray.length && <span className="text-stone-400 text-sm py-1.5">{phase === 'done' ? '' : 'пусто — тапай купюры и монеты в ящике'}</span>}
+            </div>
           </div>
-        </div>
-        {solved ? (
-          <button onClick={next} className="w-full rounded-xl bg-emerald-600 text-white py-3.5 text-lg font-bold">{round >= ROUNDS ? 'Итог' : 'Следующий покупатель →'}</button>
-        ) : (
+        )}
+
+        {phase === 'give' && round.empty.length > 0 && !asked && (
+          <button onClick={() => { setPhase('ask'); setFb(null) }} className="w-full rounded-xl bg-sun text-ink py-2.5 font-semibold">🪙 В кассе нет мелочи — попросить у покупателя</button>
+        )}
+
+        {phase === 'done' ? (
+          <button onClick={next} className="w-full rounded-xl bg-emerald-600 text-white py-3.5 text-lg font-bold">{n >= ROUNDS ? 'Итог' : 'Следующий покупатель →'}</button>
+        ) : phase === 'give' && (
           <div className="grid grid-cols-3 gap-1.5">
             <button onClick={() => { setTray([]); setFb(null) }} className="rounded-xl bg-stone-500 text-white py-3.5 font-semibold">Сбросить</button>
-            <button onClick={give} className="col-span-2 rounded-xl bg-emerald-600 text-white py-3.5 font-bold">Отдать сдачу</button>
+            <button onClick={give} className="col-span-2 rounded-xl bg-emerald-600 text-white py-3.5 font-bold">{isExchange ? 'Отдать деньги' : 'Отдать сдачу'}</button>
           </div>
         )}
         <label className="flex items-center justify-center gap-2 text-xs text-stone-300 pb-1">
