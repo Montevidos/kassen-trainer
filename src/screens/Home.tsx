@@ -3,9 +3,9 @@ import { getProgress } from '../store/progress'
 import type { Route } from '../App'
 
 const LEVELS = [
-  { n: 1 as const, name: 'Lehrling', ru: 'Новичок', text: 'Мало товаров, подсказки, иногда покупатель даёт мало или платит мелочью' },
-  { n: 2 as const, name: 'Kassiererin', ru: 'Кассир', text: 'Каждый третий покупатель с подвохом: «ровно», сдача монетами, часть картой, жалобы' },
-  { n: 3 as const, name: 'Profi', ru: 'Профи', text: 'Каждый второй с подвохом, нет мелочи в кассе, крупные купюры, сторно' },
+  { n: 1 as const, name: 'Lehrling', ru: 'Новичок', text: 'Простые суммы, подсказки; каждый третий покупатель с подвохом' },
+  { n: 2 as const, name: 'Kassiererin', ru: 'Кассир', text: 'Больше товаров, больше подвохов: «ровно», дал мало, сдача монетами, нет мелочи' },
+  { n: 3 as const, name: 'Profi', ru: 'Профи', text: 'Почти каждый с подвохом, крупные купюры, жалобы, мелочь после ввода' },
 ]
 
 export function Home({ go }: { go: (r: Route) => void }) {

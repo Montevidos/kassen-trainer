@@ -214,9 +214,9 @@ export const useCheckout = create<State & Actions>((set, get) => {
     const f = s.forced
     if (f === 'tooLittle' || f === 'claimsExact' || f === 'coinPile' || f === 'wantsCoins' || f === 'complaint') return f
     if (f) return null
-    const p = s.level === 1 ? 0.12 : s.level === 2 ? 0.35 : 0.55
+    const p = s.level === 1 ? 0.35 : s.level === 2 ? 0.6 : 0.85
     if (!chance(s.rng, p)) return null
-    return pick(s.rng, s.level === 1 ? (['tooLittle', 'coinPile'] as const) : (['tooLittle', 'claimsExact', 'coinPile', 'wantsCoins', 'complaint'] as const))
+    return pick(s.rng, s.level === 1 ? (['tooLittle', 'coinPile', 'claimsExact'] as const) : (['tooLittle', 'claimsExact', 'coinPile', 'wantsCoins', 'complaint', 'tooLittle', 'claimsExact'] as const))
   }
 
   const startCash = () => {
@@ -228,6 +228,7 @@ export const useCheckout = create<State & Actions>((set, get) => {
       const want = s.forced === 'bigNote' ? 'bigNote' : 'roundCoins'
       for (let i = 0; i < 60 && (pay.style !== want || (s.forced === 'coins' && !pay.lateCoins.length)); i++) pay = generateCashPayment(due, s.rng, 3)
     }
+    if (!s.forced && s.level >= 2 && chance(s.rng, s.level === 2 ? 0.15 : 0.25)) c.shortCoins = true
     let trick: Trick = { ...NO_TRICK, kind: c.shortCoins || s.forced === 'bigNote' || s.forced === 'coins' ? null : pickCashTrick() }
     let line = pay.style === 'exact' ? 'cash_exact' : pay.style === 'roundCoins' ? 'cash_round' : pay.style === 'noteAndCoins' ? 'cash_fiver'
       : pay.style === 'bigNote' ? (pay.pieces[0] === 20000 ? 'cash_big_200' : pay.pieces[0] === 10000 ? 'cash_big_100' : 'cash_big_50') : 'pay_bar'
@@ -324,7 +325,7 @@ export const useCheckout = create<State & Actions>((set, get) => {
         say('forgot')
         return later(() => { say('forgot_phone'); later(() => runTerminal(due), 1200) }, 2200)
       }
-      const wantSplit = isForced('split') || (!s.forced && s.level >= 2 && chance(s.rng, 0.18))
+      const wantSplit = isForced('split') || (!s.forced && s.level >= 2 && chance(s.rng, 0.4))
       const splitCash = due > 3000 ? 2000 : due > 1500 ? 1000 : due > 700 ? 500 : 0
       if (wantSplit && splitCash) {
         set({ trick: { ...NO_TRICK, kind: 'split', splitCash }, counter: [], tendered: 0, entered: null, hand: 'money', payment: null, emptyDenoms: [] })
@@ -364,15 +365,15 @@ export const useCheckout = create<State & Actions>((set, get) => {
             sfx.drawer()
             go('cashbackGive', 'cashback_give')
           } else bye()
-        }, 1000)
+        }, 900)
       }
     }, 2400)
   }
 
-  const bye = (line = 'bye') => {
+  const bye = (line?: string) => {
     set({ step: 'bye', hand: null, cam: 'counter', drawerOpen: false, tray: [] })
-    later(() => say(line), 400)
-    later(finishCustomer, 2400)
+    if (line === 'complaint_sorry' || line === 'danke_schoen') later(() => say(line), 300)
+    later(finishCustomer, line ? 2000 : 1300)
   }
 
   const finishCustomer = () => {
@@ -399,6 +400,20 @@ export const useCheckout = create<State & Actions>((set, get) => {
     }, 1600)
   }
 
+  /** Товары пробиваются сами, одна позиция за другой. */
+  const autoScan = () => {
+    const s = get()
+    if (s.step !== 'scan') return
+    const it = s.belt[0]
+    if (!it) {
+      if (total() <= 0) return bye('na_gut')
+      set({ step: 'cash', warn: null, payment: null, counter: [] })
+      return later(startPayment, 700)
+    }
+    addLinesFor(it, it.qty, it.weightG ? `${(it.weightG / 1000).toLocaleString('de-DE', { minimumFractionDigits: 3 })} kg` : undefined)
+    later(autoScan, 520)
+  }
+
   const startExchange = () => {
     say('exchange')
     later(() => {
@@ -422,7 +437,7 @@ export const useCheckout = create<State & Actions>((set, get) => {
 
     startShift: ({ forced, count }) => {
       const level = getSettings().level
-      const n = count ?? (level === 1 ? 4 : level === 2 ? 6 : 8)
+      const n = count ?? (level === 1 ? 6 : level === 2 ? 8 : 10)
       set({ level, forced, total: n, idx: 0, results: [], rng: seededRng(Date.now() % 1e9) })
       get().nextCustomer()
     },
@@ -431,10 +446,23 @@ export const useCheckout = create<State & Actions>((set, get) => {
       const s = get()
       const lvl = s.forced === 'ageMinor' || s.forced === 'age' ? (Math.max(2, s.level) as 2 | 3) : s.level
       const c = generateCustomer(s.idx + 1, lvl, s.rng, s.forced)
+      // только расчёт: без Payback, пакетов, сторно, возраста и лишних разговоров
+      c.payback = null
+      c.wantsTuete = false
+      c.stornoUid = null
+      c.event = null
+      c.birth = null
+      c.items = c.items.filter((i) => !i.product.age)
+      if (!c.items.length) c.items = generateCustomer(s.idx + 1, 1, s.rng).items.filter((i) => !i.product.age)
+      const cardForced = s.forced === 'split' || s.forced === 'cashback' || s.forced === 'declined'
+      if (!s.forced) {
+        // в основном наличные — именно там вся сложность
+        c.pay = chance(s.rng, s.level === 1 ? 0.08 : 0.15) ? 'card' : 'cash'
+        c.cashback = c.pay === 'card' && chance(s.rng, 0.4) ? c.cashback || pick(s.rng, [2000, 5000, 10000]) : 0
+      } else if (!cardForced) c.pay = 'cash'
       if (s.forced === 'exchange') {
         c.items = []
         c.pfandbon = 0
-        c.payback = null
       }
       const belt = [...c.items]
       if (c.pfandbon) belt.push({ uid: 'pfandbon', product: PFANDBON(c.pfandbon), qty: 1 })
@@ -448,16 +476,10 @@ export const useCheckout = create<State & Actions>((set, get) => {
       })
       later(() => {
         set({ phase: 'here' })
-        say(c.persona.greeting)
-        later(() => {
-          if (s.forced === 'exchange') return startExchange()
-          if (c.payback) {
-            set({ hand: c.payback === 'app' ? 'phone' : 'payback' })
-            return go('paybackReply', c.payback === 'card' ? 'payback_card' : 'payback_app')
-          }
-          go('scan', scanIntro())
-        }, 1400)
-      }, 2200)
+        if (s.forced === 'exchange') return startExchange()
+        set({ step: 'scan', warn: null, feedback: null })
+        later(autoScan, 400)
+      }, 1800)
     },
 
     scanPayback: () => {
@@ -636,7 +658,7 @@ export const useCheckout = create<State & Actions>((set, get) => {
       }
       if (tendered === due && !pay?.lateCoins.length) {
         award(true, 10)
-        return bye('danke')
+        return bye()
       }
       set({ cam: 'drawer', tray: [], step: 'change' })
     },

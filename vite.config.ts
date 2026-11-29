@@ -11,11 +11,14 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,mp3,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,webmanifest}'],
         globIgnores: ['**/*.wasm'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           { urlPattern: /\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'wasm', expiration: { maxEntries: 4 } } },
+          // озвучка: кэшируется при первом проигрывании, обновление сайта от неё не зависит
+          { urlPattern: /\/audio\/.*\.mp3$/, handler: 'CacheFirst', options: { cacheName: 'voices', expiration: { maxEntries: 600 } } },
+          { urlPattern: /\/audio\/manifest\.json$/, handler: 'NetworkFirst', options: { cacheName: 'voice-manifest' } },
         ],
       },
       includeAssets: ['icon.svg'],

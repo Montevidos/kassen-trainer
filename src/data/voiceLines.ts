@@ -73,7 +73,6 @@ export const CUSTOMER_VOICE: Record<string, VoiceLine> = {
   exchange: { de: 'Hallo! Können Sie mir einen Fünfziger wechseln?', ru: 'Здравствуйте! Можете разменять пятьдесят евро?' },
   danke: { de: 'Danke!', ru: 'Спасибо!' },
   danke_schoen: { de: 'Danke schön!', ru: 'Большое спасибо!' },
-  gerne: { de: 'Gerne.', ru: 'Пожалуйста.' },
   bon_yes: { de: 'Ja, gerne.', ru: 'Да, пожалуйста.' },
   bon_no: { de: 'Nein danke, brauche ich nicht.', ru: 'Нет, спасибо, не нужно.' },
   bye: { de: 'Danke, Ihnen auch! Tschüss!', ru: 'Спасибо, и вам! Пока!' },

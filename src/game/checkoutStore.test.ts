@@ -20,14 +20,7 @@ function playCustomer(): string[] {
     if (s.step === 'summary') break
     switch (s.step) {
       case 'paybackReply': s.scanPayback(); break
-      case 'scan': {
-        if (s.scanningUid || s.feedback) break
-        if (s.pluFor) { s.enterPlu(s.pluFor.product.plu!); break }
-        if (s.belt.length) { s.scanItem(s.belt[0].uid); break }
-        if (s.customer!.wantsTuete && !s.lines.some((l) => l.kind === 'tuete')) s.addTuete()
-        s.pressSumme()
-        break
-      }
+      case 'scan': break // пробивается само
       case 'ageDecide': {
         if (s.feedback) break
         const need = Math.max(...s.customer!.items.filter((i) => i.product.age).map((i) => i.product.age!))
@@ -72,10 +65,10 @@ describe('checkout store — идеальный кассир доходит до
   beforeEach(() => vi.useFakeTimers())
 
   for (const level of [1, 2, 3] as const) {
-    it(`уровень ${level}: 40 смен по 3 покупателя`, () => {
+    it(`уровень ${level}: 30 смен по 4 покупателя`, () => {
       setSettings({ level })
-      for (let run = 0; run < 40; run++) {
-        S().startShift({ count: 3 })
+      for (let run = 0; run < 30; run++) {
+        S().startShift({ count: 4 })
         playCustomer()
         expect(S().step).toBe('summary')
         const mistakes = S().results.flatMap((r) => r.mistakes)
@@ -85,7 +78,7 @@ describe('checkout store — идеальный кассир доходит до
     })
   }
 
-  const forced: ForcedScenario[] = ['tooLittle', 'claimsExact', 'coinPile', 'wantsCoins', 'split', 'complaint', 'exchange', 'shortCoins', 'coins', 'bigNote', 'age', 'ageMinor', 'storno', 'pfandbon', 'cashback', 'declined', 'plu', 'forgot']
+  const forced: ForcedScenario[] = ['tooLittle', 'claimsExact', 'coinPile', 'wantsCoins', 'split', 'complaint', 'exchange', 'shortCoins', 'coins', 'bigNote', 'cashback', 'declined']
   for (const f of forced) {
     it(`ситуация ${f}`, () => {
       setSettings({ level: 2 })
@@ -94,7 +87,6 @@ describe('checkout store — идеальный кассир доходит до
         const seen = playCustomer()
         expect(S().step, seen.join('>')).toBe('summary')
         expect(S().results[0].mistakes, seen.join('>')).toEqual([])
-        if (f === 'storno') expect(seen).toContain('storno')
         if (f === 'split') expect(seen, seen.join('>')).toContain('splitCard')
         if (f === 'complaint') expect(seen, seen.join('>') + ' trick=' + S().trick.kind).toContain('complaint')
         if (f === 'exchange') expect(seen).toContain('exchange')

@@ -295,11 +295,6 @@
   "voice": "F1"
  },
  {
-  "id": "c-F1-gerne",
-  "text": "Gerne.",
-  "voice": "F1"
- },
- {
   "id": "c-F1-bon_yes",
   "text": "Ja, gerne.",
   "voice": "F1"
@@ -607,11 +602,6 @@
  {
   "id": "c-M1-danke_schoen",
   "text": "Danke schön!",
-  "voice": "M1"
- },
- {
-  "id": "c-M1-gerne",
-  "text": "Gerne.",
   "voice": "M1"
  },
  {
@@ -925,11 +915,6 @@
   "voice": "F2"
  },
  {
-  "id": "c-F2-gerne",
-  "text": "Gerne.",
-  "voice": "F2"
- },
- {
   "id": "c-F2-bon_yes",
   "text": "Ja, gerne.",
   "voice": "F2"
@@ -1237,11 +1222,6 @@
  {
   "id": "c-M2-danke_schoen",
   "text": "Danke schön!",
-  "voice": "M2"
- },
- {
-  "id": "c-M2-gerne",
-  "text": "Gerne.",
   "voice": "M2"
  },
  {

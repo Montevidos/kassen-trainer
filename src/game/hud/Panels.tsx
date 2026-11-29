@@ -86,38 +86,10 @@ export function BottomPanel() {
         </div>
       )
     case 'scan':
-      if (s.pluFor) {
-        return (
-          <div className={panel}>
-            {warn}
-            <Feedback kind="info">
-              <b>{s.pluFor.product.emoji} {s.pluFor.product.de}</b> — без штрихкода.
-              {s.pluFor.weightG && <> Весы: <b className="font-mono">{(s.pluFor.weightG / 1000).toLocaleString('de-DE', { minimumFractionDigits: 3 })} kg</b>.</>}
-              {' '}Введи PLU{hint && <> (<b>{s.pluFor.product.plu}</b>)</>}.
-            </Feedback>
-            <details className="text-sm bg-stone-50 rounded-xl px-3 py-1.5" open={level <= 2}>
-              <summary className="font-semibold">Шпаргалка PLU</summary>
-              <div className="grid grid-cols-2 gap-x-3 mt-1">
-                {PLU_LIST.map((x) => <div key={x.id} className="flex justify-between"><span>{x.emoji} {x.de}</span><b className="font-mono">{x.plu}</b></div>)}
-              </div>
-            </details>
-            <Keypad label="PLU" mode="int" confirm="Ввести код" onConfirm={s.enterPlu} />
-            <Btn variant="ghost" className="w-full py-2" onClick={s.cancelPlu}>Отмена</Btn>
-          </div>
-        )
-      }
       return (
-        <div className={panel}>
-          {warn}
-          {c.wantsTuete && !s.lines.some((l) => l.kind === 'tuete') && <div className="text-xs bg-sun/40 rounded-lg px-2.5 py-1.5">🛍️ Покупатель просил пакет</div>}
-          <div className="text-xs text-stone-500 text-center">
-            {s.belt.length ? `Тапай товары на ленте — они проедут через сканер (${s.belt.reduce((a, b) => a + b.qty, 0)} шт.)` : 'Лента пуста — нажми SUMME'}
-          </div>
-          <div className="grid grid-cols-4 gap-1.5">
-            <button onClick={s.addTuete} className="rounded-xl bg-white border border-stone-300 py-2.5 text-sm font-semibold active:bg-stone-100">🛍️ Tüte</button>
-            <button onClick={s.cycleMult} className={`rounded-xl border py-2.5 text-sm font-semibold ${s.mult > 1 ? 'bg-sun border-amber-400' : 'bg-white border-stone-300'}`}>× {s.mult}</button>
-            <button onClick={s.pressSumme} className="col-span-2 rounded-xl bg-emerald-600 text-white py-2.5 font-bold active:bg-emerald-700">SUMME</button>
-          </div>
+        <div className={`${panel} text-center`}>
+          <div className="text-sm text-stone-600">🛒 Товары пробиваются… ({s.lines.filter((l) => l.kind === 'item').length} поз.)</div>
+          <div className="lcd rounded-lg py-1.5 text-xl font-bold mt-1">{formatEuro(s.amountDue())}</div>
         </div>
       )
     case 'ageDecide': {
@@ -170,6 +142,10 @@ export function BottomPanel() {
       const fresh = sum(s.counter) - s.tendered
       return (
         <div className={panel}>
+          <div className="flex items-baseline justify-between">
+            <span className="text-sm text-stone-600">К оплате</span>
+            <span className="text-2xl font-extrabold font-mono">{formatEuro(s.amountDue())}</span>
+          </div>
           {warn}
           {fb}
           {s.trick.kind === 'wantsCoins' && <div className="text-xs bg-sun/40 rounded-lg px-2.5 py-1.5">🪙 Покупатель просит сдачу <b>только монетами</b></div>}

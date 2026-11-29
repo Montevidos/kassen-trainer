@@ -14,11 +14,6 @@ export const SITUATIONS: { id: ForcedScenario; emoji: string; title: string; tex
   { id: 'bigNote', emoji: '💶', title: 'Крупная купюра', text: 'Сотня или двести на маленькую покупку: проверить купюру и дать сдачу.' },
   { id: 'cashback', emoji: '🏧', title: 'Снять наличные', text: 'Оплата картой + выдача наличных из кассы.' },
   { id: 'declined', emoji: '❌', title: 'Карта отклонена', text: 'Покупатель переходит на наличные.' },
-  { id: 'pfandbon', emoji: '🧾', title: 'Pfandbon', text: 'Чек за бутылки уменьшает сумму.' },
-  { id: 'storno', emoji: '↩️', title: 'Сторно', text: 'Покупатель передумал — найти позицию.' },
-  { id: 'age', emoji: '🍺', title: 'Проверка возраста', text: 'Алкоголь или сигареты: посчитать возраст по удостоверению.' },
-  { id: 'ageMinor', emoji: '🚫', title: 'Несовершеннолетний', text: 'Возраст на самой границе — 16 или 18 лет.' },
-  { id: 'plu', emoji: '🍌', title: 'Весовой товар и выпечка', text: 'Товар без штрихкода: весы и PLU-код.' },
 ]
 
 export function Situations({ onBack, onPick }: { onBack: () => void; onPick: (id: ForcedScenario) => void }) {

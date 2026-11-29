@@ -365,16 +365,6 @@
   "sec": 2.02,
   "warnings": 0
  },
- "c-F1-gerne": {
-  "key": "bf06e8af8a48",
-  "text": "Gerne.",
-  "voice": "F1",
-  "sec": 0.98,
-  "warnings": 1,
-  "retry": 1,
-  "qa": "best-effort",
-  "heard": "Gau ne."
- },
  "c-F1-bon_yes": {
   "key": "1fb9a4cbef7d",
   "text": "Ja, gerne.",
@@ -406,11 +396,11 @@
   "key": "2f8b1495c968",
   "text": "Hallo!",
   "voice": "M1",
-  "sec": 1.2,
+  "sec": 1.08,
   "warnings": 0,
-  "retry": 1,
-  "qa": "best-effort",
-  "heard": "Hallo, Hallo."
+  "retry": 2,
+  "qa": "ok",
+  "heard": "Hallo!"
  },
  "c-M1-guten_tag": {
   "key": "9183da2e9b17",
@@ -869,16 +859,6 @@
   "retry": 0,
   "qa": "ok",
   "heard": "Danke schön!"
- },
- "c-M1-gerne": {
-  "key": "7aaf25682510",
-  "text": "Gerne.",
-  "voice": "M1",
-  "sec": 4.32,
-  "warnings": 0,
-  "retry": 0,
-  "qa": "best-effort",
-  "heard": "derne Barbeid Spar."
  },
  "c-M1-bon_yes": {
   "key": "35acd849bc33",
@@ -1390,16 +1370,6 @@
   "qa": "ok",
   "heard": "Danke schön!"
  },
- "c-F2-gerne": {
-  "key": "74750ed0bfae",
-  "text": "Gerne.",
-  "voice": "F2",
-  "sec": 0.94,
-  "warnings": 1,
-  "retry": 0,
-  "qa": "ok",
-  "heard": "Gerne."
- },
  "c-F2-bon_yes": {
   "key": "0316198641be",
   "text": "Ja, gerne.",
@@ -1909,16 +1879,6 @@
   "retry": 0,
   "qa": "ok",
   "heard": "Dankeschön!"
- },
- "c-M2-gerne": {
-  "key": "f9eb6d5155f4",
-  "text": "Gerne.",
-  "voice": "M2",
-  "sec": 0.76,
-  "warnings": 1,
-  "retry": 0,
-  "qa": "best-effort",
-  "heard": "GALNA"
  },
  "c-M2-bon_yes": {
   "key": "c56ba338a6a3",
@@ -2489,5 +2449,1505 @@
   "retry": 0,
   "qa": "ok",
   "heard": "Das macht 6, euer O67."
+ },
+ "n-669": {
+  "key": "7d6ad6a3bab4",
+  "text": "Das macht sechs Euro neunundsechzig.",
+  "voice": "F1",
+  "sec": 2.62,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 6,69€."
+ },
+ "n-671": {
+  "key": "1c76254c3070",
+  "text": "Das macht sechs Euro einundsiebzig.",
+  "voice": "M1",
+  "sec": 2.52,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 6,1 Euro, 71."
+ },
+ "n-786": {
+  "key": "46ee554fd7fa",
+  "text": "Das macht sieben Euro sechsundachtzig.",
+  "voice": "F2",
+  "sec": 2.94,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht die im Eur 86."
+ },
+ "n-833": {
+  "key": "599d65290e3d",
+  "text": "Das macht acht Euro dreiunddreißig.",
+  "voice": "M2",
+  "sec": 2.44,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 8,33 €."
+ },
+ "n-847": {
+  "key": "d6af2242f8f4",
+  "text": "Das macht acht Euro siebenundvierzig.",
+  "voice": "F1",
+  "sec": 2.9,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 8,37 Euro."
+ },
+ "n-849": {
+  "key": "17c6e6b17faf",
+  "text": "Das macht acht Euro neunundvierzig.",
+  "voice": "M1",
+  "sec": 2.6,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 8,49 €."
+ },
+ "n-855": {
+  "key": "3cda1d03a825",
+  "text": "Das macht acht Euro fünfundfünfzig.",
+  "voice": "F2",
+  "sec": 3.02,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Es macht 8,55 Euro."
+ },
+ "n-962": {
+  "key": "b6111414afbf",
+  "text": "Das macht neun Euro zweiundsechzig.",
+  "voice": "M2",
+  "sec": 2.44,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 9,62 €."
+ },
+ "n-964": {
+  "key": "57445d1c38ef",
+  "text": "Das macht neun Euro vierundsechzig.",
+  "voice": "F1",
+  "sec": 2.5,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 9,64 €."
+ },
+ "n-1005": {
+  "key": "3fde3f455d7e",
+  "text": "Das macht zehn Euro fünf.",
+  "voice": "M1",
+  "sec": 2.12,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 10 Euro 5."
+ },
+ "n-1064": {
+  "key": "0078e093f0e5",
+  "text": "Das macht zehn Euro vierundsechzig.",
+  "voice": "F2",
+  "sec": 3.38,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 10,64 Euro."
+ },
+ "n-1188": {
+  "key": "5eb7c4f02acd",
+  "text": "Das macht elf Euro achtundachtzig.",
+  "voice": "M2",
+  "sec": 2.52,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 11 Euro, 18 Euro."
+ },
+ "n-1199": {
+  "key": "246cfbc0dfc1",
+  "text": "Das macht elf Euro neunundneunzig.",
+  "voice": "F1",
+  "sec": 2.74,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 11,99 €."
+ },
+ "n-1204": {
+  "key": "671c16682be7",
+  "text": "Das macht zwölf Euro vier.",
+  "voice": "M1",
+  "sec": 2.96,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 12 Euro 4."
+ },
+ "n-1227": {
+  "key": "060adf9e0ffa",
+  "text": "Das macht zwölf Euro siebenundzwanzig.",
+  "voice": "F2",
+  "sec": 2.46,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 12,27 Euro."
+ },
+ "n-1249": {
+  "key": "c1b80f27ffc3",
+  "text": "Das macht zwölf Euro neunundvierzig.",
+  "voice": "M2",
+  "sec": 2.92,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 12,49 €."
+ },
+ "n-1279": {
+  "key": "9c5bed653276",
+  "text": "Das macht zwölf Euro neunundsiebzig.",
+  "voice": "F1",
+  "sec": 3.46,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 12,59 Euro."
+ },
+ "n-1442": {
+  "key": "a6c653237ac0",
+  "text": "Das macht vierzehn Euro zweiundvierzig.",
+  "voice": "M1",
+  "sec": 2.8,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 14 Euro 42."
+ },
+ "n-1472": {
+  "key": "891f015f4db9",
+  "text": "Das macht vierzehn Euro zweiundsiebzig.",
+  "voice": "F2",
+  "sec": 2.78,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 14 Euro 72."
+ },
+ "n-1479": {
+  "key": "5dc7345d7751",
+  "text": "Das macht vierzehn Euro neunundsiebzig.",
+  "voice": "M2",
+  "sec": 3.04,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 14,79 €."
+ },
+ "n-1481": {
+  "key": "263281630ae6",
+  "text": "Das macht vierzehn Euro einundachtzig.",
+  "voice": "F1",
+  "sec": 2.7,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 14 Euro 81."
+ },
+ "n-1499": {
+  "key": "2206d562f58f",
+  "text": "Das macht vierzehn Euro neunundneunzig.",
+  "voice": "M1",
+  "sec": 2.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 14,99€."
+ },
+ "n-1630": {
+  "key": "6c08387bd12b",
+  "text": "Das macht sechzehn Euro dreißig.",
+  "voice": "F2",
+  "sec": 3.5,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 16,30€. Aber ich..."
+ },
+ "n-1671": {
+  "key": "fdc29b8aa99f",
+  "text": "Das macht sechzehn Euro einundsiebzig.",
+  "voice": "M2",
+  "sec": 3.08,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 16,71 Euro."
+ },
+ "n-1766": {
+  "key": "9c319ef3ec73",
+  "text": "Das macht siebzehn Euro sechsundsechzig.",
+  "voice": "F1",
+  "sec": 3.1,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 17 Euro, 66."
+ },
+ "n-1889": {
+  "key": "1964b968a796",
+  "text": "Das macht achtzehn Euro neunundachtzig.",
+  "voice": "M1",
+  "sec": 3.16,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 18,9€ und 80€."
+ },
+ "n-1941": {
+  "key": "b9723a251cd4",
+  "text": "Das macht neunzehn Euro einundvierzig.",
+  "voice": "F2",
+  "sec": 3.14,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 19,41 Euro."
+ },
+ "n-2026": {
+  "key": "8a8c917c4405",
+  "text": "Das macht zwanzig Euro sechsundzwanzig.",
+  "voice": "M2",
+  "sec": 3.32,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 20 Euro, 26, aber"
+ },
+ "n-2029": {
+  "key": "27fc5072a3e4",
+  "text": "Das macht zwanzig Euro neunundzwanzig.",
+  "voice": "F1",
+  "sec": 3.5,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 20 Euro 29."
+ },
+ "n-2049": {
+  "key": "e7b2a6707bcf",
+  "text": "Das macht zwanzig Euro neunundvierzig.",
+  "voice": "M1",
+  "sec": 2.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 20,49 Euro."
+ },
+ "n-2068": {
+  "key": "adde44029731",
+  "text": "Das macht zwanzig Euro achtundsechzig.",
+  "voice": "F2",
+  "sec": 3.38,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 20,8 Euro."
+ },
+ "n-2083": {
+  "key": "bd0ea6d3803a",
+  "text": "Das macht zwanzig Euro dreiundachtzig.",
+  "voice": "M2",
+  "sec": 3.0,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 20 Euro 83."
+ },
+ "n-2084": {
+  "key": "89fc900a3b17",
+  "text": "Das macht zwanzig Euro vierundachtzig.",
+  "voice": "F1",
+  "sec": 3.06,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 20 Euro 84."
+ },
+ "n-2104": {
+  "key": "1de12d5ca93f",
+  "text": "Das macht einundzwanzig Euro vier.",
+  "voice": "M1",
+  "sec": 2.68,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 21 Euro 4."
+ },
+ "n-2128": {
+  "key": "87e1cff784df",
+  "text": "Das macht einundzwanzig Euro achtundzwanzig.",
+  "voice": "F2",
+  "sec": 3.5,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 21,28 Euro."
+ },
+ "n-2173": {
+  "key": "c458098867a8",
+  "text": "Das macht einundzwanzig Euro dreiundsiebzig.",
+  "voice": "M2",
+  "sec": 3.0,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 21 Euro 73."
+ },
+ "n-2213": {
+  "key": "88935caea2d9",
+  "text": "Das macht zweiundzwanzig Euro dreizehn.",
+  "voice": "F1",
+  "sec": 3.58,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 22 Euro 13."
+ },
+ "n-2244": {
+  "key": "501229f7fda7",
+  "text": "Das macht zweiundzwanzig Euro vierundvierzig.",
+  "voice": "M1",
+  "sec": 3.28,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 22,44 Euro."
+ },
+ "n-2293": {
+  "key": "aef8f0131b3a",
+  "text": "Das macht zweiundzwanzig Euro dreiundneunzig.",
+  "voice": "F2",
+  "sec": 3.42,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 22,93 Euro."
+ },
+ "n-2307": {
+  "key": "252727c83522",
+  "text": "Das macht dreiundzwanzig Euro sieben.",
+  "voice": "M2",
+  "sec": 2.52,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 23 Euro 7."
+ },
+ "n-2335": {
+  "key": "13e5e3eacc35",
+  "text": "Das macht dreiundzwanzig Euro fünfunddreißig.",
+  "voice": "F1",
+  "sec": 3.18,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 23 Euro 35."
+ },
+ "n-2349": {
+  "key": "0be1a6f65dc4",
+  "text": "Das macht dreiundzwanzig Euro neunundvierzig.",
+  "voice": "M1",
+  "sec": 3.48,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "das macht 23,49 Euro."
+ },
+ "n-2366": {
+  "key": "0b47fdbd2074",
+  "text": "Das macht dreiundzwanzig Euro sechsundsechzig.",
+  "voice": "F2",
+  "sec": 3.82,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 23 Euro 66."
+ },
+ "n-2417": {
+  "key": "20a187a11c3e",
+  "text": "Das macht vierundzwanzig Euro siebzehn.",
+  "voice": "M2",
+  "sec": 3.12,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 24,17 Euro."
+ },
+ "n-2432": {
+  "key": "e605a79b2773",
+  "text": "Das macht vierundzwanzig Euro zweiunddreißig.",
+  "voice": "F1",
+  "sec": 3.42,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 24 Euro 32."
+ },
+ "n-2437": {
+  "key": "7ac6d01aab4f",
+  "text": "Das macht vierundzwanzig Euro siebenunddreißig.",
+  "voice": "M1",
+  "sec": 4.72,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 24 Euro, 37."
+ },
+ "n-2463": {
+  "key": "149ec51eaadb",
+  "text": "Das macht vierundzwanzig Euro dreiundsechzig.",
+  "voice": "F2",
+  "sec": 3.58,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 24 Euro, 63."
+ },
+ "n-2469": {
+  "key": "ebaf80d88c1b",
+  "text": "Das macht vierundzwanzig Euro neunundsechzig.",
+  "voice": "M2",
+  "sec": 3.4,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 24 Euro, 69."
+ },
+ "n-2490": {
+  "key": "8d5cf37d934d",
+  "text": "Das macht vierundzwanzig Euro neunzig.",
+  "voice": "F1",
+  "sec": 2.98,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Es macht 24,90 Euro."
+ },
+ "n-2552": {
+  "key": "c275575c88ff",
+  "text": "Das macht fünfundzwanzig Euro zweiundfünfzig.",
+  "voice": "M1",
+  "sec": 4.2,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "das macht 25 Euro, 22 Euro."
+ },
+ "n-2558": {
+  "key": "3faa50c8a7e6",
+  "text": "Das macht fünfundzwanzig Euro achtundfünfzig.",
+  "voice": "F2",
+  "sec": 3.54,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 25 Euro 58."
+ },
+ "n-2648": {
+  "key": "13d56d8d1d86",
+  "text": "Das macht sechsundzwanzig Euro achtundvierzig.",
+  "voice": "M2",
+  "sec": 3.4,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 26,48 Euro."
+ },
+ "n-2654": {
+  "key": "85b851a9b6bd",
+  "text": "Das macht sechsundzwanzig Euro vierundfünfzig.",
+  "voice": "F1",
+  "sec": 4.38,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 26 Euro 54."
+ },
+ "n-2711": {
+  "key": "5f6ab28395b2",
+  "text": "Das macht siebenundzwanzig Euro elf.",
+  "voice": "M1",
+  "sec": 2.76,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 27,11 Euro."
+ },
+ "n-2787": {
+  "key": "4e1b9b9fa67a",
+  "text": "Das macht siebenundzwanzig Euro siebenundachtzig.",
+  "voice": "F2",
+  "sec": 3.7,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 27 Euro, 87."
+ },
+ "n-2843": {
+  "key": "311de3d73d8c",
+  "text": "Das macht achtundzwanzig Euro dreiundvierzig.",
+  "voice": "M2",
+  "sec": 3.48,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 28 Euro 43."
+ },
+ "n-2876": {
+  "key": "e5efe9965dfe",
+  "text": "Das macht achtundzwanzig Euro sechsundsiebzig.",
+  "voice": "F1",
+  "sec": 3.54,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 28 Euro 76."
+ },
+ "n-2897": {
+  "key": "9b84f64361ad",
+  "text": "Das macht achtundzwanzig Euro siebenundneunzig.",
+  "voice": "M1",
+  "sec": 4.0,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "das macht 28 Euro 97."
+ },
+ "n-2899": {
+  "key": "d1dea397a0f6",
+  "text": "Das macht achtundzwanzig Euro neunundneunzig.",
+  "voice": "F2",
+  "sec": 4.02,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 28 Euro 99."
+ },
+ "n-2923": {
+  "key": "74a77396dbed",
+  "text": "Das macht neunundzwanzig Euro dreiundzwanzig.",
+  "voice": "M2",
+  "sec": 3.4,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 29 Euro 23."
+ },
+ "n-3153": {
+  "key": "d01ad6785719",
+  "text": "Das macht einunddreißig Euro dreiundfünfzig.",
+  "voice": "F1",
+  "sec": 3.18,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 31 Euro 43."
+ },
+ "n-3221": {
+  "key": "5bd471da796e",
+  "text": "Das macht zweiunddreißig Euro einundzwanzig.",
+  "voice": "M1",
+  "sec": 3.4,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 32 Euro 21."
+ },
+ "n-3406": {
+  "key": "c912d725c57b",
+  "text": "Das macht vierunddreißig Euro sechs.",
+  "voice": "F2",
+  "sec": 2.94,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 34 Euro 6."
+ },
+ "n-3442": {
+  "key": "51fe1f4a07cf",
+  "text": "Das macht vierunddreißig Euro zweiundvierzig.",
+  "voice": "M2",
+  "sec": 3.28,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 34 Euro 42."
+ },
+ "n-3532": {
+  "key": "fb0d26e6edc7",
+  "text": "Das macht fünfunddreißig Euro zweiunddreißig.",
+  "voice": "F1",
+  "sec": 3.34,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 35 Euro, 32 Euro."
+ },
+ "n-3576": {
+  "key": "52bdac215466",
+  "text": "Das macht fünfunddreißig Euro sechsundsiebzig.",
+  "voice": "M1",
+  "sec": 4.04,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 35 Euro 76."
+ },
+ "n-3779": {
+  "key": "redo",
+  "text": "Das macht siebenunddreißig Euro neunundsiebzig.",
+  "voice": "F2",
+  "sec": 3.98,
+  "warnings": 0,
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Das macht 37,39,79. Eint!"
+ },
+ "n-3838": {
+  "key": "3d7a0e160745",
+  "text": "Das macht achtunddreißig Euro achtunddreißig.",
+  "voice": "M2",
+  "sec": 3.08,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 38 Euro, 38."
+ },
+ "n-3999": {
+  "key": "9e129a1855c2",
+  "text": "Das macht neununddreißig Euro neunundneunzig.",
+  "voice": "F1",
+  "sec": 3.22,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "das macht 39 Euro 99"
+ },
+ "n-4028": {
+  "key": "b7a9f53e84c5",
+  "text": "Das macht vierzig Euro achtundzwanzig.",
+  "voice": "M1",
+  "sec": 3.28,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 40 Euro 28."
+ },
+ "n-4073": {
+  "key": "317ff1d19d18",
+  "text": "Das macht vierzig Euro dreiundsiebzig.",
+  "voice": "F2",
+  "sec": 3.46,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 40 Euro 73."
+ },
+ "n-4090": {
+  "key": "448a70643430",
+  "text": "Das macht vierzig Euro neunzig.",
+  "voice": "M2",
+  "sec": 2.48,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 40 Euro 90."
+ },
+ "n-4351": {
+  "key": "7f8dbc974207",
+  "text": "Das macht dreiundvierzig Euro einundfünfzig.",
+  "voice": "F1",
+  "sec": 3.02,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 43 Euro 51."
+ },
+ "n-4368": {
+  "key": "06aa906afccc",
+  "text": "Das macht dreiundvierzig Euro achtundsechzig.",
+  "voice": "M1",
+  "sec": 3.56,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "das macht 43,68 €."
+ },
+ "n-4539": {
+  "key": "b51a4bd8fb53",
+  "text": "Das macht fünfundvierzig Euro neununddreißig.",
+  "voice": "F2",
+  "sec": 3.34,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 45 Euro 39."
+ },
+ "n-4586": {
+  "key": "a7ee6c892846",
+  "text": "Das macht fünfundvierzig Euro sechsundachtzig.",
+  "voice": "M2",
+  "sec": 3.0,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 45 Euro, 86."
+ },
+ "n-4629": {
+  "key": "a6a8ce8f045d",
+  "text": "Das macht sechsundvierzig Euro neunundzwanzig.",
+  "voice": "F1",
+  "sec": 4.1,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 46 Euro 29."
+ },
+ "n-4999": {
+  "key": "6c8e627d16c9",
+  "text": "Das macht neunundvierzig Euro neunundneunzig.",
+  "voice": "M1",
+  "sec": 3.56,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 49 Euro 99."
+ },
+ "n-5124": {
+  "key": "67d7525b2ba1",
+  "text": "Das macht einundfünfzig Euro vierundzwanzig.",
+  "voice": "F2",
+  "sec": 3.26,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 51 Euro, 24."
+ },
+ "n-5129": {
+  "key": "f9961d008e28",
+  "text": "Das macht einundfünfzig Euro neunundzwanzig.",
+  "voice": "M2",
+  "sec": 3.4,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 51,29 €."
+ },
+ "n-5139": {
+  "key": "redo",
+  "text": "Das macht einundfünfzig Euro neununddreißig.",
+  "voice": "F1",
+  "sec": 3.26,
+  "warnings": 1,
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Es macht 31 Euro 39."
+ },
+ "n-5249": {
+  "key": "b1cf332d5126",
+  "text": "Das macht zweiundfünfzig Euro neunundvierzig.",
+  "voice": "M1",
+  "sec": 3.68,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 52,49 Euro."
+ },
+ "n-5554": {
+  "key": "e411cab9cf33",
+  "text": "Das macht fünfundfünfzig Euro vierundfünfzig.",
+  "voice": "F2",
+  "sec": 4.18,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 54 Euro."
+ },
+ "n-5813": {
+  "key": "b576613dec55",
+  "text": "Das macht achtundfünfzig Euro dreizehn.",
+  "voice": "M2",
+  "sec": 2.88,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 58 Euro 13."
+ },
+ "n-5820": {
+  "key": "93c312db65de",
+  "text": "Das macht achtundfünfzig Euro zwanzig.",
+  "voice": "F1",
+  "sec": 2.98,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 58 Euro 20."
+ },
+ "n-5978": {
+  "key": "dc795de298af",
+  "text": "Das macht neunundfünfzig Euro achtundsiebzig.",
+  "voice": "M1",
+  "sec": 3.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 59,8,7 Euro."
+ },
+ "n-6079": {
+  "key": "42657590496e",
+  "text": "Das macht sechzig Euro neunundsiebzig.",
+  "voice": "F2",
+  "sec": 3.18,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 60,59 Euro."
+ },
+ "n-6249": {
+  "key": "0fd0d755fcbc",
+  "text": "Das macht zweiundsechzig Euro neunundvierzig.",
+  "voice": "M2",
+  "sec": 3.48,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 62 Euro, 49."
+ },
+ "n-6280": {
+  "key": "45039d7af331",
+  "text": "Das macht zweiundsechzig Euro achtzig.",
+  "voice": "F1",
+  "sec": 2.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 62,80€."
+ },
+ "n-6295": {
+  "key": "3b4234b01fd5",
+  "text": "Das macht zweiundsechzig Euro fünfundneunzig.",
+  "voice": "M1",
+  "sec": 3.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 62 Euro 95."
+ },
+ "n-6502": {
+  "key": "e223c0ba937c",
+  "text": "Das macht fünfundsechzig Euro zwei.",
+  "voice": "F2",
+  "sec": 3.3,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Es macht 65 Euro zwei."
+ },
+ "n-6737": {
+  "key": "e1bbb7f5ab38",
+  "text": "Das macht siebenundsechzig Euro siebenunddreißig.",
+  "voice": "M2",
+  "sec": 3.48,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 67 Euro 37."
+ },
+ "n-6884": {
+  "key": "031df0303807",
+  "text": "Das macht achtundsechzig Euro vierundachtzig.",
+  "voice": "F1",
+  "sec": 4.38,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 68 Euro, 84."
+ },
+ "n-6952": {
+  "key": "331191d19951",
+  "text": "Das macht neunundsechzig Euro zweiundfünfzig.",
+  "voice": "M1",
+  "sec": 3.88,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 69 Euro 52."
+ },
+ "n-7066": {
+  "key": "51b01b85b1e6",
+  "text": "Das macht siebzig Euro sechsundsechzig.",
+  "voice": "F2",
+  "sec": 3.38,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 70,06 Euro."
+ },
+ "n-7222": {
+  "key": "dc6b28974520",
+  "text": "Das macht zweiundsiebzig Euro zweiundzwanzig.",
+  "voice": "M2",
+  "sec": 3.08,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 72 Euro 22."
+ },
+ "n-7233": {
+  "key": "7b1939d8924c",
+  "text": "Das macht zweiundsiebzig Euro dreiunddreißig.",
+  "voice": "F1",
+  "sec": 4.18,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht es 72 Euro 33."
+ },
+ "n-7399": {
+  "key": "46eb5ed5969f",
+  "text": "Das macht dreiundsiebzig Euro neunundneunzig.",
+  "voice": "M1",
+  "sec": 3.64,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 73 Euro 99."
+ },
+ "n-7601": {
+  "key": "2a1a49000082",
+  "text": "Das macht sechsundsiebzig Euro eins.",
+  "voice": "F2",
+  "sec": 2.22,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 76 Euro 1."
+ },
+ "n-7676": {
+  "key": "abe946ebdd2f",
+  "text": "Das macht sechsundsiebzig Euro sechsundsiebzig.",
+  "voice": "M2",
+  "sec": 3.6,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 76 Euro, 76."
+ },
+ "n-7775": {
+  "key": "f435681a953b",
+  "text": "Das macht siebenundsiebzig Euro fünfundsiebzig.",
+  "voice": "F1",
+  "sec": 4.14,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 77 Euro, 75."
+ },
+ "n-7995": {
+  "key": "cfb91bbea670",
+  "text": "Das macht neunundsiebzig Euro fünfundneunzig.",
+  "voice": "M1",
+  "sec": 4.16,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 79 Euro, 95."
+ },
+ "n-7999": {
+  "key": "8a7c6c1f1ccf",
+  "text": "Das macht neunundsiebzig Euro neunundneunzig.",
+  "voice": "F2",
+  "sec": 3.3,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 79 Euro, 99."
+ },
+ "n-8213": {
+  "key": "8a5afa341465",
+  "text": "Das macht zweiundachtzig Euro dreizehn.",
+  "voice": "M2",
+  "sec": 2.64,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 82 Euro 13."
+ },
+ "n-8669": {
+  "key": "redo",
+  "text": "Das macht sechsundachtzig Euro neunundsechzig.",
+  "voice": "F1",
+  "sec": 4.78,
+  "warnings": 0,
+  "retry": 1,
+  "qa": "best-effort",
+  "heard": "Das macht 86,69 €. Ein Einterd?"
+ },
+ "n-8940": {
+  "key": "3063f82b6ecf",
+  "text": "Das macht neunundachtzig Euro vierzig.",
+  "voice": "M1",
+  "sec": 3.96,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Das macht 89,40€."
+ },
+ "n-9089": {
+  "key": "34cf26bf007e",
+  "text": "Das macht neunzig Euro neunundachtzig.",
+  "voice": "F2",
+  "sec": 3.74,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 90,89 Euro. Mach!"
+ },
+ "n-9256": {
+  "key": "7bf66d53e4e2",
+  "text": "Das macht zweiundneunzig Euro sechsundfünfzig.",
+  "voice": "M2",
+  "sec": 3.04,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "das macht 92,56 Euro."
+ },
+ "n-9357": {
+  "key": "c7caf49a6531",
+  "text": "Das macht dreiundneunzig Euro siebenundfünfzig.",
+  "voice": "F1",
+  "sec": 3.7,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 93.000 Euro 57."
+ },
+ "n-9382": {
+  "key": "4cebed338fc0",
+  "text": "Das macht dreiundneunzig Euro zweiundachtzig.",
+  "voice": "M1",
+  "sec": 4.2,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 93 Euro, 82."
+ },
+ "n-9389": {
+  "key": "919597663f29",
+  "text": "Das macht dreiundneunzig Euro neunundachtzig.",
+  "voice": "F2",
+  "sec": 4.82,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 93,89 Euro, aber..."
+ },
+ "n-9595": {
+  "key": "8f604b1be00d",
+  "text": "Das macht fünfundneunzig Euro fünfundneunzig.",
+  "voice": "M2",
+  "sec": 3.8,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 95 Euro 95."
+ },
+ "n-9703": {
+  "key": "54972e03336d",
+  "text": "Das macht siebenundneunzig Euro drei.",
+  "voice": "F1",
+  "sec": 2.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 97 Euro 3."
+ },
+ "n-9833": {
+  "key": "47fc06ecedf8",
+  "text": "Das macht achtundneunzig Euro dreiunddreißig.",
+  "voice": "M1",
+  "sec": 3.44,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das macht 98 Euro 33."
+ },
+ "c-F1-too_little_rest": {
+  "key": "77861bd5e186",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "F1",
+  "sec": 3.26,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh Entschuldigung, hier ist der Rest."
+ },
+ "c-F1-claims_exact": {
+  "key": "fd1151418d50",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "F1",
+  "sec": 2.46,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das passt genau, oder?"
+ },
+ "c-F1-coin_pile": {
+  "key": "8b0227d010dc",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "F1",
+  "sec": 4.7,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle mit kleinen Geld. Ich habe so viele Münzen."
+ },
+ "c-F1-wants_coins": {
+  "key": "b1342fd6001a",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "F1",
+  "sec": 5.22,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Und das Rückgeld bitte nur in Münzen. Ich brauche Kleingeld."
+ },
+ "c-F1-split_5": {
+  "key": "c21fa3eea105",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "F1",
+  "sec": 3.34,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 5 Euro bar und den Westmiddkarte."
+ },
+ "c-F1-split_10": {
+  "key": "2b3438c9ab3f",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "F1",
+  "sec": 3.5,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Zahle ziehen, eurobar und den Rest mit Karte."
+ },
+ "c-F1-split_20": {
+  "key": "eca816c7456e",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "F1",
+  "sec": 3.94,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 20 Euro bar und dienen Rest mit Karte."
+ },
+ "c-F1-complaint": {
+  "key": "ef6039c6ee48",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "F1",
+  "sec": 3.7,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment mal, sie haben mir zu wenig ausgegeben."
+ },
+ "c-F1-complaint_sorry": {
+  "key": "9c5368aa3b19",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "F1",
+  "sec": 2.82,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach so, stimmt. Entschuldigung."
+ },
+ "c-F1-complaint_thanks": {
+  "key": "481dec7e1573",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "F1",
+  "sec": 2.1,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke, jetzt stimmt es."
+ },
+ "c-F1-exchange": {
+  "key": "aa6a6acbc6fd",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
+  "voice": "F1",
+  "sec": 2.58,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Können Sie mir einen 50er wechseln?"
+ },
+ "c-M1-too_little_rest": {
+  "key": "2f81158cea0a",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "M1",
+  "sec": 2.84,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh Entschuldigung, hier ist der Rest."
+ },
+ "c-M1-claims_exact": {
+  "key": "94027c914e68",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "M1",
+  "sec": 2.36,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, das passt genau, oder?"
+ },
+ "c-M1-coin_pile": {
+  "key": "6bf72108bfdd",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "M1",
+  "sec": 4.16,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle mit kleinen Geld, ich habe so viele Münzen."
+ },
+ "c-M1-wants_coins": {
+  "key": "c5ff062060b1",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "M1",
+  "sec": 4.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld."
+ },
+ "c-M1-split_5": {
+  "key": "ff74e6eb8400",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "M1",
+  "sec": 3.28,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 5 Euro Bar und den Rest mit Karte."
+ },
+ "c-M1-split_10": {
+  "key": "ca4e6fc706db",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "M1",
+  "sec": 4.6,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 10 Euro bar und den Rest mit Karte."
+ },
+ "c-M1-split_20": {
+  "key": "06b443169712",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "M1",
+  "sec": 4.72,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 20 Euro bar und den Rest mit Karte."
+ },
+ "c-M1-complaint": {
+  "key": "0f3f88098231",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "M1",
+  "sec": 3.84,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Moment mal, sie haben mir zu wenig rausgegeben."
+ },
+ "c-M1-complaint_sorry": {
+  "key": "85a597562bcd",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "M1",
+  "sec": 2.4,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach so, stimmt, Entschuldigung."
+ },
+ "c-M1-complaint_thanks": {
+  "key": "bdb85efaa98e",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "M1",
+  "sec": 1.8,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke! Jetzt stimmt es."
+ },
+ "c-M1-exchange": {
+  "key": "8b0136b2393a",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
+  "voice": "M1",
+  "sec": 3.08,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo, können Sie mir einen franziger Wechseln?"
+ },
+ "c-F2-too_little_rest": {
+  "key": "7180bf32a937",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "F2",
+  "sec": 3.5,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Entschuldigung, hier ist der Rest."
+ },
+ "c-F2-claims_exact": {
+  "key": "aa63de80e930",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "F2",
+  "sec": 2.98,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Das passt genau, oder?"
+ },
+ "c-F2-coin_pile": {
+  "key": "365ff70453d9",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "F2",
+  "sec": 3.74,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ah, ich zahle mit Kleingeld, ich habe so viele Münzen."
+ },
+ "c-F2-wants_coins": {
+  "key": "234fb08ab6ac",
+  "text": "Bar. Und das Rückgeld bitte nur in Münzen, ich brauche Kleingeld.",
+  "voice": "F2",
+  "sec": 4.34,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "war und das Rückgelt bitte nur in Münzen, ich brauche Kleingeld."
+ },
+ "c-F2-split_5": {
+  "key": "b9a31a44d40a",
+  "text": "Ich zahle fünf Euro bar und den Rest mit Karte.",
+  "voice": "F2",
+  "sec": 3.74,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 5 Euro bauen den Rest mit Karte."
+ },
+ "c-F2-split_10": {
+  "key": "635d7b44c99c",
+  "text": "Ich zahle zehn Euro bar und den Rest mit Karte.",
+  "voice": "F2",
+  "sec": 4.02,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 10 Euro bar und den Rest mit Karte."
+ },
+ "c-F2-split_20": {
+  "key": "84194312189e",
+  "text": "Ich zahle zwanzig Euro bar und den Rest mit Karte.",
+  "voice": "F2",
+  "sec": 3.62,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ich zahle 20 Euro bar und den Rest mit Karte."
+ },
+ "c-F2-complaint": {
+  "key": "c76a461269fb",
+  "text": "Moment mal, Sie haben mir zu wenig rausgegeben!",
+  "voice": "F2",
+  "sec": 3.14,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "best-effort",
+  "heard": "Moment mal, sie haben mir zu wenig Haus gegeben."
+ },
+ "c-F2-complaint_sorry": {
+  "key": "56903ec17b9e",
+  "text": "Ach so, stimmt. Entschuldigung!",
+  "voice": "F2",
+  "sec": 3.14,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ach so, stimmt, Entschuldigung."
+ },
+ "c-F2-complaint_thanks": {
+  "key": "eb505b1bd7ac",
+  "text": "Danke, jetzt stimmt es.",
+  "voice": "F2",
+  "sec": 2.3,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Danke, jetzt stimmt es."
+ },
+ "c-F2-exchange": {
+  "key": "076d440372bd",
+  "text": "Hallo! Können Sie mir einen Fünfziger wechseln?",
+  "voice": "F2",
+  "sec": 3.54,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Hallo, können Sie mir einen 50er wechseln?"
+ },
+ "c-M2-too_little_rest": {
+  "key": "992ed3e5fd1b",
+  "text": "Oh, Entschuldigung! Hier ist der Rest.",
+  "voice": "M2",
+  "sec": 2.72,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Oh, entschuldigung, hier ist der West."
+ },
+ "c-M2-claims_exact": {
+  "key": "daf8e26d9773",
+  "text": "Bar. Das passt genau, oder?",
+  "voice": "M2",
+  "sec": 2.36,
+  "warnings": 1,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Ba, das passt genauer oder?"
+ },
+ "c-M2-coin_pile": {
+  "key": "22d927986b10",
+  "text": "Bar. Ich zahle mit Kleingeld, ich hab so viele Münzen.",
+  "voice": "M2",
+  "sec": 3.84,
+  "warnings": 0,
+  "retry": 0,
+  "qa": "ok",
+  "heard": "Bar, ich zahle mit Kleingeld, ich hab so viele Münzen."
  }
 }
