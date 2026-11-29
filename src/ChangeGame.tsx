@@ -164,7 +164,7 @@ function Drawer({ onTake, flash, empty }: { onTake: (d: number) => void; flash: 
 }
 
 // ---------- экран ----------
-type Phase = 'decide' | 'wait' | 'give' | 'ask' | 'complaint' | 'done'
+type Phase = 'count' | 'wait' | 'give' | 'ask' | 'complaint' | 'done'
 type Fb = { kind: 'ok' | 'close' | 'fail' | 'info'; text: string } | null
 
 export default function ChangeGame() {
@@ -178,7 +178,8 @@ export default function ChangeGame() {
   const firstRef = useRef(true)
   const [counter, setCounter] = useState<number[]>(round.given) // деньги покупателя на столе
   const [typed, setTyped] = useState<number | null>(null) // что «введено» в кассу (для табло)
-  const [phase, setPhase] = useState<Phase>('give')
+  const [phase, setPhase] = useState<Phase>('count')
+  const [countedLen, setCountedLen] = useState(0) // сколько первых купюр/монет уже введено в кассу
   const [tray, setTray] = useState<number[]>([])
   const [lastGiven, setLastGiven] = useState<number[]>([])
   const [fb, setFb] = useState<Fb>(null)
@@ -212,19 +213,14 @@ export default function ChangeGame() {
     setFirstTry(true)
     firstRef.current = true
     setLastGiven([])
-    if (round.kind === 'tooLittle' || round.kind === 'claimsExact') {
-      setPhase('decide')
-      setTyped(null)
-    } else {
+    setCountedLen(0)
+    if (round.kind === 'exchange') {
       setPhase('give')
-      setTyped(sum(round.given))
-    }
-    if (round.later.length) {
-      timers.current.push(window.setTimeout(() => {
-        sfx.coin()
-        setCounter((c) => [...c, ...round.later])
-        setNotice(`Покупатель доложил ${describePieces(round.later)} уже после ввода. Касса посчитала сдачу без них — посчитай сама: ${formatEuro(sum(round.given) + sum(round.later))} − ${formatEuro(round.total)}.`)
-      }, 1800))
+      setTyped(5000)
+    } else {
+      // как на кассе: сначала посчитать деньги покупателя и ввести сумму
+      setPhase('count')
+      setTyped(null)
     }
     return () => timers.current.forEach(clearTimeout)
   }, [round])
@@ -249,37 +245,46 @@ export default function ChangeGame() {
     setPhase('done')
   }
 
-  // «дал меньше» / «passt genau»: решить, хватает ли денег
-  const decide = (enough: boolean) => {
-    const short = onCounter < round.total
-    if (enough === !short) {
-      sfx.ok()
-      if (!short) {
-        setTyped(onCounter)
-        setPhase('give')
-        return
-      }
-    } else {
+  // посчитала деньги на столе и ввела сумму в кассу
+  const enterCount = (v: number) => {
+    const fresh = counter.slice(countedLen)
+    const expected = sum(fresh)
+    if (v !== expected) {
       sfx.error()
       miss()
-      setFb({ kind: 'fail', text: short ? `Нет, не хватает! На столе ${formatEuro(onCounter)}, а нужно ${formatEuro(round.total)} — не хватает ${formatEuro(round.total - onCounter)}. Покупатель докладывает…` : 'Денег хватает — посчитай ещё раз.' })
-      if (!short) return
+      setFb({ kind: 'fail', text: `Неверно — ${countedLen ? 'пересчитай, сколько покупатель доложил' : 'пересчитай деньги на столе'}.` })
+      return
     }
-    // покупатель докладывает
-    if (enough === !short) setFb({ kind: 'info', text: `Верно, не хватает ${formatEuro(round.total - onCounter)}. Покупатель: «Oh, Entschuldigung!» — и докладывает.` })
-    setPhase('wait')
-    setTyped(null)
-    timers.current.push(window.setTimeout(() => {
-      sfx.coin()
-      const all = [...counter, ...round.rest]
-      setCounter(all)
-      setTyped(sum(all))
-      if (sum(all) === round.total) finishRound(true, 'Теперь ровно — сдачи нет. Верно!')
-      else {
-        setPhase('give')
-        setFb(null)
-      }
-    }, 1800))
+    sfx.key()
+    const t = (typed ?? 0) + v
+    setTyped(t)
+    setCountedLen(counter.length)
+    if (t < round.total) {
+      // касса показывает остаток — покупатель докладывает
+      setFb({ kind: 'info', text: `Касса: REST ${formatEuro(round.total - t)} — не хватает. Покупатель: «Oh, Entschuldigung!» — и докладывает.` })
+      setPhase('wait')
+      timers.current.push(window.setTimeout(() => {
+        sfx.coin()
+        setCounter((c) => [...c, ...(round.rest.length ? round.rest : [5000])])
+        setPhase('count')
+      }, 1700))
+      return
+    }
+    if (t === round.total) {
+      sfx.ok()
+      finishRound(true, 'Ровно, без сдачи — верно!')
+      return
+    }
+    sfx.drawer()
+    setFb(null)
+    setPhase('give')
+    if (round.later.length) {
+      timers.current.push(window.setTimeout(() => {
+        sfx.coin()
+        setCounter((c) => [...c, ...round.later])
+        setNotice(`Покупатель доложил ${describePieces(round.later)} уже после ввода. Касса посчитала сдачу без них — посчитай сама.`)
+      }, 1500))
+    }
   }
 
   const take = (d: number) => {
@@ -395,7 +400,7 @@ export default function ChangeGame() {
           ) : (
             <>
               <div className="flex justify-between text-lg"><span>SUMME</span><b className="tabular-nums">{formatEuro(round.total)}</b></div>
-              <div className="flex justify-between text-sm opacity-80"><span>BAR gegeben</span><span className="tabular-nums">{typed !== null ? formatEuro(typed) : '— посчитай деньги'}</span></div>
+              <div className="flex justify-between text-sm opacity-80"><span>BAR gegeben</span><span className="tabular-nums">{typed !== null ? formatEuro(typed) : '— введи сама'}</span></div>
               <div className="flex justify-between text-xl text-sun font-bold">
                 <span>{lcdChange !== null && lcdChange < 0 ? 'REST' : 'RÜCKGELD'}</span>
                 {lcdChange === null ? <span className="text-sm">—</span>
@@ -410,7 +415,15 @@ export default function ChangeGame() {
             <span>Покупатель дал:</span>
             {round.kind !== 'normal' && <span className="font-semibold">⚡ {KIND_LABEL[round.kind]}</span>}
           </div>
-          <MoneyRow pieces={counter} small />
+          {countedLen > 0 && countedLen < counter.length ? (
+            <div className="flex flex-wrap items-center gap-x-2">
+              <div className="opacity-40"><MoneyRow pieces={counter.slice(0, countedLen)} small /></div>
+              <span className="text-[11px] text-amber-900 font-semibold">+ доложил:</span>
+              <MoneyRow pieces={counter.slice(countedLen)} small />
+            </div>
+          ) : (
+            <MoneyRow pieces={counter} small />
+          )}
           {round.line && (
             <div className="text-xs mt-1 text-amber-950"><b>«{round.line.de}»</b> <span className="opacity-70">— {round.line.ru}</span></div>
           )}
@@ -447,14 +460,8 @@ export default function ChangeGame() {
       <div className="shrink-0 safe-bottom px-2 pt-1.5 max-w-lg mx-auto w-full space-y-1.5">
         {fb && <div className={`rounded-xl border px-3 py-1.5 text-sm ${fbColor}`}>{fb.text}</div>}
 
-        {phase === 'decide' && (
-          <>
-            <div className="text-xs text-stone-300 text-center">Посчитай деньги на столе. Хватает?</div>
-            <div className="grid grid-cols-2 gap-1.5">
-              <button onClick={() => decide(true)} className="rounded-xl bg-emerald-600 text-white py-3.5 font-bold">Хватает</button>
-              <button onClick={() => decide(false)} className="rounded-xl bg-brand text-white py-3.5 font-bold">Не хватает</button>
-            </div>
-          </>
+        {phase === 'count' && (
+          <CountPad key={`${n}-${countedLen}`} label={countedLen ? 'Сколько доложил покупатель?' : 'Посчитай деньги покупателя и введи сумму'} onEnter={enterCount} />
         )}
 
         {phase === 'ask' && (
@@ -508,6 +515,35 @@ export default function ChangeGame() {
           <input type="checkbox" checked={showChange} onChange={(e) => { setShowChange(e.target.checked); save('kt.cg.show', e.target.checked) }} />
           Касса показывает сдачу (выключи — считай сама)
         </label>
+      </div>
+    </div>
+  )
+}
+
+/** Клавиатура кассы: цифры заполняют сумму справа (2-0-0-2 → 20,02 €). */
+function CountPad({ label, onEnter }: { label: string; onEnter: (v: number) => void }) {
+  const [digits, setDigits] = useState('')
+  const value = parseInt(digits || '0', 10)
+  const press = (k: string) => {
+    sfx.key()
+    if (k === 'C') return setDigits('')
+    if (k === '⌫') return setDigits((d) => d.slice(0, -1))
+    setDigits((d) => (d + k).replace(/^0+/, '').slice(0, 6))
+  }
+  return (
+    <div className="rounded-xl bg-stone-800 p-2 space-y-1.5">
+      <div className="lcd rounded-lg px-3 py-1.5 flex justify-between items-baseline">
+        <span className="text-[11px] opacity-80 leading-tight pr-2">{label}</span>
+        <span className="text-xl tabular-nums whitespace-nowrap">{formatEuro(value)}</span>
+      </div>
+      <div className="grid grid-cols-6 gap-1">
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '00', '⌫'].map((k) => (
+          <button key={k} onClick={() => press(k)} className={`rounded-lg py-2.5 text-lg font-semibold active:scale-95 ${k === '⌫' ? 'bg-stone-400 text-stone-900' : 'bg-stone-100 text-stone-900'}`}>{k}</button>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-1">
+        <button onClick={() => press('C')} className="rounded-lg py-2.5 font-bold bg-red-300 text-red-950">C</button>
+        <button onClick={() => { onEnter(value); setDigits('') }} className="col-span-2 rounded-lg py-2.5 font-bold bg-emerald-600 text-white">BAR ⏎</button>
       </div>
     </div>
   )

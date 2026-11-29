@@ -89,6 +89,52 @@ export function notesFor(total: number, rng: Rng, level: Level): number[] {
   return out.sort((a, b) => b - a)
 }
 
+/**
+ * Оплата «из кошелька»: разные купюры и монеты, как люди реально кладут на стол
+ * (например, 20 + 10 + 2 € + 50 ct за 31,40). Покупатель кладёт крупное, пока не хватит,
+ * и не кладёт лишнего.
+ */
+export function messyPay(total: number, rng: Rng, level: Level): number[] {
+  const maxNote = level === 1 ? 2000 : 5000
+  const wallet: number[] = []
+  const add = (d: number, max: number) => {
+    for (let i = rand(rng, 0, max); i > 0; i--) wallet.push(d)
+  }
+  ;[5000, 2000, 1000, 500].filter((d) => d <= maxNote).forEach((d) => add(d, d >= 2000 ? 2 : 2))
+  ;[200, 100, 50, 20, 10, 5, 2, 1].forEach((d) => add(d, d >= 50 ? 3 : 2))
+  wallet.sort((a, b) => b - a)
+  if (sum(wallet) < total) return []
+  const out: number[] = []
+  if (rng() < 0.65) {
+    // «поближе к сумме»: купюры, не превышая суммы, потом добирает монетами
+    const notes = wallet.filter((d) => d >= 500)
+    const coins = wallet.filter((d) => d < 500)
+    for (const d of notes) if (sum(out) + d <= total) out.push(d)
+    for (const d of coins) {
+      if (sum(out) >= total) break
+      out.push(d)
+    }
+    if (sum(out) < total) {
+      // монет не хватило — добавляет купюру
+      const left = notes.filter((d) => !out.includes(d) || notes.filter((x) => x === d).length > out.filter((x) => x === d).length)
+      const n = [...left].reverse().find((d) => sum(out) + d >= total)
+      if (!n) return []
+      out.push(n)
+    }
+  } else {
+    // кладёт по убыванию, пока не хватит
+    for (const d of wallet) {
+      if (sum(out) >= total) break
+      out.push(d)
+    }
+  }
+  // лишнее мелкое забирает обратно
+  for (let i = out.length - 1; i >= 0; i--) {
+    if (sum(out) - out[i] >= total) out.splice(i, 1)
+  }
+  return out
+}
+
 const base = (kind: Kind, total: number, given: number[]): Round => ({ kind, total, given, later: [], rest: [], empty: [], askOptions: [], line: null })
 
 /** Какие мелкие монеты «кончились», чтобы эту сдачу нельзя было собрать. */
@@ -106,13 +152,19 @@ function emptyFor(change: number): number[] {
 
 export function makeRound(rng: Rng, level: Level, force?: Kind): Round {
   const kind = force ?? pickKind(rng, level)
+  const wantMixed = rng() >= 0.45 // половина покупателей платит смесью купюр и монет
   for (let attempt = 0; attempt < 200; attempt++) {
     const total = randomTotal(rng, level)
     const notes = notesFor(total, rng, level)
     const cents = total % 100
     switch (kind) {
-      case 'normal':
-        return base(kind, total, notes)
+      case 'normal': {
+        // примерно половина — одной купюрой, половина — смесью купюр и монет
+        if (!wantMixed) return base(kind, total, notes)
+        const mixed = messyPay(total, rng, level)
+        if (mixed.length < 2 || sum(mixed) <= total) continue
+        return base(kind, total, mixed)
+      }
       case 'coinsIn': {
         // 7,52 → 10,02 (сдача без мелочи) или 7,52 → 12,52 (сдача пятёркой)
         if (cents === 0) continue
@@ -138,7 +190,9 @@ export function makeRound(rng: Rng, level: Level, force?: Kind): Round {
         return { ...base(kind, total, notes), empty, askOptions: [...new Set(opts)].sort((a, b) => a - b) }
       }
       case 'tooLittle': {
-        const partial = total >= 500 ? optimalChange(Math.floor(total / 500) * 500, NOTES) : optimalChange(Math.floor(total / 100) * 100, COINS)
+        const mixed = messyPay(total, rng, level)
+        const partial = mixed.length > 2 && rng() < 0.5 ? mixed.slice(0, -1) // самую мелкую часть «забыл»
+          : total >= 500 ? optimalChange(Math.floor(total / 500) * 500, NOTES) : optimalChange(Math.floor(total / 100) * 100, COINS)
         if (!partial.length || sum(partial) >= total) continue
         return { ...base(kind, total, partial), rest: notesFor(total - sum(partial), rng, 1), line: { de: 'So, bitte schön.', ru: 'Вот, пожалуйста.' } }
       }
@@ -162,8 +216,11 @@ export function makeRound(rng: Rng, level: Level, force?: Kind): Round {
         const big = total < 1500 ? (rng() < 0.5 ? 10000 : 5000) : rng() < 0.5 ? 20000 : 10000
         return { ...base(kind, total, [big]), line: { de: big >= 10000 ? 'Ich hab leider nur einen großen Schein.' : 'Ich hab nur einen Fünfziger.', ru: 'У меня, к сожалению, только крупная купюра.' } }
       }
-      case 'complaint':
-        return base(kind, total, notes)
+      case 'complaint': {
+        const mixed = rng() < 0.5 ? messyPay(total, rng, level) : notes
+        if (sum(mixed) <= total) continue
+        return base(kind, total, mixed)
+      }
     }
   }
   return base('normal', 1349, [2000])

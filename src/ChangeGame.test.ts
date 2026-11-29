@@ -6,16 +6,20 @@ const KINDS: Kind[] = ['normal', 'coinsIn', 'late', 'shortDrawer', 'tooLittle', 
 
 describe('раунды тренажёра сдачи', () => {
   for (const level of [1, 2, 3] as const) {
-    it(`уровень ${level}: обычно платят купюрами, сдача с мелочью`, () => {
+    it(`уровень ${level}: платят то одной купюрой, то смесью — сдача с мелочью`, () => {
       const rng = seededRng(level * 7)
       let withCoins = 0
+      let mixed = 0
       for (let i = 0; i < 2000; i++) {
         const r = makeRound(rng, level, 'normal')
         expect(sum(r.given)).toBeGreaterThan(r.total)
-        expect(r.given.every((d) => d >= 500)).toBe(true)
+        // ничего лишнего: без любой купюры/монеты денег уже не хватило бы
+        for (const d of r.given) expect(sum(r.given) - d).toBeLessThan(r.total)
         if ((sum(r.given) - r.total) % 500 !== 0) withCoins++
+        if (r.given.length >= 2) mixed++
       }
-      expect(withCoins / 2000).toBeGreaterThan(0.9)
+      expect(withCoins / 2000).toBeGreaterThan(0.75)
+      expect(mixed / 2000).toBeGreaterThan(0.35)
     })
   }
 
