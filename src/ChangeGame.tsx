@@ -170,6 +170,7 @@ type Fb = { kind: 'ok' | 'close' | 'fail' | 'info'; text: string } | null
 export default function ChangeGame() {
   const [level, setLevel] = useState<Level>(() => load('kt.cg.level', 1))
   const [showChange, setShowChange] = useState<boolean>(() => load('kt.cg.show', true))
+  const [calcInput, setCalcInput] = useState<boolean>(() => load('kt.cg.calc', false))
   const rng = useMemo(() => seededRng(Date.now() % 1e9), [])
   const [round, setRound] = useState<Round>(() => makeRound(rng, level, DEV_KIND))
   const [n, setN] = useState(1)
@@ -418,6 +419,10 @@ export default function ChangeGame() {
               <input type="checkbox" className="w-5 h-5" checked={showChange} onChange={(e) => { setShowChange(e.target.checked); save('kt.cg.show', e.target.checked) }} />
               Касса подсказывает, сколько сдачи
             </label>
+            <label className="flex items-center gap-3 text-sm">
+              <input type="checkbox" className="w-5 h-5" checked={calcInput} onChange={(e) => { setCalcInput(e.target.checked); save('kt.cg.calc', e.target.checked) }} />
+              Ввод как на калькуляторе (20 = 20 €). Выключено — как на кассе: 2000 = 20,00 €
+            </label>
             <button onClick={() => setSettingsOpen(false)} className="w-full rounded-xl bg-stone-200 py-2.5 font-semibold">Закрыть</button>
           </div>
         </div>
@@ -473,7 +478,7 @@ export default function ChangeGame() {
           </Canvas>
         ) : phase === 'count' ? (
           <div className="h-full flex items-end px-3 pb-2 max-w-lg mx-auto">
-            <CountPad key={`${n}-${countedLen}`} onEnter={enterCount} />
+            <CountPad key={`${n}-${countedLen}`} onEnter={enterCount} calc={calcInput} />
           </div>
         ) : phase === 'ask' ? (
           <div className="h-full flex flex-col justify-end gap-2 px-3 pb-2 max-w-lg mx-auto">
@@ -541,11 +546,13 @@ export default function ChangeGame() {
 }
 
 /** Клавиатура кассы: цифры заполняют сумму справа (2-0-0-2 → 20,02 €). */
-function CountPad({ onEnter }: { onEnter: (v: number) => void }) {
-  // как на калькуляторе: «5» = 5 €, «12,49» = 12,49 €
+function CountPad({ onEnter, calc }: { onEnter: (v: number) => void; calc: boolean }) {
+  // как на кассе: цифры без запятой, «2000» = 20,00 €; кнопки купюр сразу проводят оплату.
+  // calc=true — как на калькуляторе: «20» = 20 €, запятая для центов.
   const [text, setText] = useState('')
   const toCents = (t: string) => {
     if (!t) return 0
+    if (!calc) return parseInt(t, 10)
     const [e, c = ''] = t.split(',')
     return parseInt(e || '0', 10) * 100 + parseInt((c + '00').slice(0, 2), 10)
   }
@@ -553,22 +560,35 @@ function CountPad({ onEnter }: { onEnter: (v: number) => void }) {
     sfx.key()
     if (k === '⌫') return setText((t) => t.slice(0, -1))
     setText((t) => {
+      if (!calc) return (t + k).replace(/^0+/, '').slice(0, 6)
       if (k === ',') return t.includes(',') ? t : (t || '0') + ','
       const [e, c] = t.split(',')
-      if (c !== undefined && c.length >= 2) return t // не больше двух цифр после запятой
+      if (c !== undefined && c.length >= 2) return t
       if (c === undefined && e.replace(/^0+/, '').length >= 4) return t
       return (t === '0' ? '' : t) + k
     })
   }
+  const display = calc ? `${text || '0'} €` : formatEuro(toCents(text))
+  const submit = (v: number) => {
+    onEnter(v)
+    setText('')
+  }
   return (
     <div className="w-full space-y-2">
-      <div className="lcd rounded-2xl px-4 py-2 text-right text-3xl tabular-nums">{text || '0'} €</div>
+      <div className="lcd rounded-2xl px-4 py-2 text-right text-3xl tabular-nums">{display}</div>
+      {!calc && (
+        <div className="grid grid-cols-4 gap-2">
+          {[500, 1000, 2000, 5000].map((d) => (
+            <button key={d} onClick={() => { sfx.key(); submit(d) }} className="rounded-2xl py-3 font-bold bg-sky-200 text-sky-950 active:scale-95">{d / 100} €</button>
+          ))}
+        </div>
+      )}
       <div className="grid grid-cols-3 gap-2">
-        {['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map((k) => (
-          <button key={k} onClick={() => press(k)} className="rounded-2xl py-3.5 text-2xl font-semibold bg-stone-100 active:scale-95">{k}</button>
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9', calc ? ',' : '00', '0', '⌫'].map((k) => (
+          <button key={k} onClick={() => press(k)} className="rounded-2xl py-3 text-2xl font-semibold bg-stone-100 active:scale-95">{k}</button>
         ))}
       </div>
-      <button onClick={() => { onEnter(toCents(text)); setText('') }} className="w-full rounded-2xl py-4 text-lg font-bold bg-emerald-600 text-white">Готово</button>
+      <button onClick={() => submit(toCents(text))} className="w-full rounded-2xl py-4 text-lg font-bold bg-emerald-600 text-white">{calc ? 'Готово' : 'BAR'}</button>
     </div>
   )
 }
