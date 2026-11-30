@@ -542,22 +542,33 @@ export default function ChangeGame() {
 
 /** Клавиатура кассы: цифры заполняют сумму справа (2-0-0-2 → 20,02 €). */
 function CountPad({ onEnter }: { onEnter: (v: number) => void }) {
-  const [digits, setDigits] = useState('')
-  const value = parseInt(digits || '0', 10)
+  // как на калькуляторе: «5» = 5 €, «12,49» = 12,49 €
+  const [text, setText] = useState('')
+  const toCents = (t: string) => {
+    if (!t) return 0
+    const [e, c = ''] = t.split(',')
+    return parseInt(e || '0', 10) * 100 + parseInt((c + '00').slice(0, 2), 10)
+  }
   const press = (k: string) => {
     sfx.key()
-    if (k === '⌫') return setDigits((d) => d.slice(0, -1))
-    setDigits((d) => (d + k).replace(/^0+/, '').slice(0, 6))
+    if (k === '⌫') return setText((t) => t.slice(0, -1))
+    setText((t) => {
+      if (k === ',') return t.includes(',') ? t : (t || '0') + ','
+      const [e, c] = t.split(',')
+      if (c !== undefined && c.length >= 2) return t // не больше двух цифр после запятой
+      if (c === undefined && e.replace(/^0+/, '').length >= 4) return t
+      return (t === '0' ? '' : t) + k
+    })
   }
   return (
     <div className="w-full space-y-2">
-      <div className="lcd rounded-2xl px-4 py-2 text-right text-3xl tabular-nums">{formatEuro(value)}</div>
+      <div className="lcd rounded-2xl px-4 py-2 text-right text-3xl tabular-nums">{text || '0'} €</div>
       <div className="grid grid-cols-3 gap-2">
-        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '00'].map((k) => (
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map((k) => (
           <button key={k} onClick={() => press(k)} className="rounded-2xl py-3.5 text-2xl font-semibold bg-stone-100 active:scale-95">{k}</button>
         ))}
       </div>
-      <button onClick={() => { onEnter(value); setDigits('') }} className="w-full rounded-2xl py-4 text-lg font-bold bg-emerald-600 text-white">Готово</button>
+      <button onClick={() => { onEnter(toCents(text)); setText('') }} className="w-full rounded-2xl py-4 text-lg font-bold bg-emerald-600 text-white">Готово</button>
     </div>
   )
 }
